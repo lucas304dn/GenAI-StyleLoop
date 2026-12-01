@@ -1,0 +1,85 @@
+{
+  "source": "https://huggingface.co/datasets/wargoninnovation/clothingdatasetsecondhand",
+  "original_dataset": "https://doi.org/10.5281/zenodo.13788681",
+  "credit": "Farrukh Nauman, RISE, Wargön Innovation, and Myrorna",
+  "license": "https://creativecommons.org/licenses/by/4.0/",
+  "items": [
+    {
+      "scene": "casual-night-out",
+      "slot": "top",
+      "type": "T-shirt",
+      "colors": [
+        "Blue",
+        "White"
+      ],
+      "file": "casual-night-out-top.png",
+      "transparent_background": false,
+      "row": 69,
+      "original_filename": "front_2023_07_20_06_21_25.png"
+    },
+    {
+      "scene": "casual-night-out",
+      "slot": "bottom",
+      "type": "Jeans",
+      "colors": [
+        "Blue"
+      ],
+      "file": "casual-night-out-bottom.png",
+      "transparent_background": false,
+      "row": 93,
+      "original_filename": "front_2024_01_05_12_19_37.png"
+    },
+    {
+      "scene": "smart-casual-dinner",
+      "slot": "top",
+      "type": "Shirt",
+      "colors": [
+        "Blue",
+        "White",
+        "Red",
+        "Multicolor"
+      ],
+      "file": "smart-casual-dinner-top.png",
+      "transparent_background": false,
+      "row": 82,
+      "original_filename": "front_2023_03_20_10_36_14.png"
+    },
+    {
+      "scene": "smart-casual-dinner",
+      "slot": "bottom",
+      "type": "Trousers",
+      "colors": [
+        "Black",
+        "White"
+      ],
+      "file": "smart-casual-dinner-bottom.png",
+      "transparent_background": false,
+      "row": 278,
+      "original_filename": "front_2023_08_09_12_16_56.png"
+    },
+    {
+      "scene": "surprise-me",
+      "slot": "top",
+      "type": "Sweater",
+      "colors": [
+        "Orange"
+      ],
+      "file": "surprise-me-top.png",
+      "transparent_background": false,
+      "row": 355,
+      "original_filename": "front_2023_12_05_10_04_11.png"
+    },
+    {
+      "scene": "surprise-me",
+      "slot": "bottom",
+      "type": "Trousers",
+      "colors": [
+        "Beige"
+      ],
+      "file": "surprise-me-bottom.png",
+      "transparent_background": false,
+      "row": 59,
+      "original_filename": "front_2023_09_01_05_28_14.png"
+    }
+  ]
+}

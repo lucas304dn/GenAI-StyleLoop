@@ -1,0 +1,360 @@
+<div id="styleloop-flow-plan" aria-label="StyleLoop Studio flow">
+  <header class="sf-header">
+    <span class="sf-logo">StyleLoop</span>
+    <nav aria-label="StyleLoop sections">
+      <button type="button" data-page="studio" aria-current="page">Studio</button>
+      <button type="button" data-page="outfits">Outfits</button>
+      <span>Items</span><span>Inspiration</span>
+    </nav>
+  </header>
+
+  <section class="sf-start" data-screen="start">
+    <h1>Build your own outfit</h1>
+    <p>Mix pieces from your wardrobe. Lock what you love, try a few combinations, and save the look that feels like you.</p>
+    <form class="sf-start-form">
+      <label for="sf-occasion">What are you dressing for?</label>
+      <textarea id="sf-occasion" rows="2" maxlength="240" placeholder="I’m going out with friends tonight. Something casual."></textarea>
+      <div class="sf-actions">
+        <button type="button" data-surprise>Surprise me</button>
+        <button type="submit" class="sf-primary">Send ↑</button>
+      </div>
+      <div class="sf-examples" aria-label="Example occasions">
+        <button type="button" data-example="casual">Casual night out</button>
+        <button type="button" data-example="dinner">Smart-casual dinner</button>
+      </div>
+      <p class="sf-note" data-start-note role="status" hidden>Try one of the example occasions to continue this demo.</p>
+    </form>
+  </section>
+
+  <section class="sf-studio" data-screen="studio" aria-label="Outfit Studio" hidden>
+    <aside class="sf-chat" aria-label="Stylist chat">
+      <div class="sf-chat-head">
+        <h2>Stylist</h2>
+        <button type="button" data-collapse aria-label="Minimize chat" aria-controls="sf-chat-body" aria-expanded="true">‹</button>
+      </div>
+      <div id="sf-chat-body" class="sf-chat-body">
+        <div class="sf-messages" role="log" aria-label="Conversation"></div>
+        <form class="sf-chat-form">
+          <div class="sf-replies" aria-label="Suggested replies"></div>
+          <label class="sf-visually-hidden" for="sf-message">Message the stylist</label>
+          <div class="sf-composer">
+            <input id="sf-message" maxlength="160" placeholder="Ask for a change…" autocomplete="off">
+            <button type="submit" class="sf-primary" aria-label="Send message">↑</button>
+          </div>
+          <p class="sf-note" data-chat-note role="status" hidden>Try the suggested reply to continue this demo.</p>
+        </form>
+      </div>
+    </aside>
+
+    <section class="sf-board" aria-label="Outfit board">
+      <h2>Outfit board</h2>
+      <div class="sf-look" data-board></div>
+    </section>
+
+    <section class="sf-picker" aria-label="Outfit controls">
+      <div class="sf-picker-head"><h2>Wardrobe</h2><button type="button" data-new-look>New look</button></div>
+      <div data-rows></div>
+      <div class="sf-actions">
+        <button type="button" data-shuffle>Shuffle</button>
+        <button type="button" class="sf-primary" data-save>Save look</button>
+      </div>
+      <p class="sf-note" data-save-note role="status" hidden>Saved to Outfits.</p>
+    </section>
+  </section>
+
+  <section class="sf-outfits" data-screen="outfits" hidden>
+    <h2>Outfits</h2>
+    <div data-saved></div>
+  </section>
+</div>
+
+<style>
+  @import url('https://fonts.googleapis.com/css2?family=DynaPuff:wght@700&family=IBM+Plex+Mono:wght@400;500;600&display=swap');
+
+  html:has(#styleloop-flow-plan),
+  body:has(#styleloop-flow-plan) { margin: 0; padding: 0; background: #191820; }
+  #styleloop-flow-plan {
+    --sf-background: #191820;
+    --sf-surface: #262532;
+    --sf-ink: #f2eff5;
+    --sf-subtle: #c4bdce;
+    --sf-line: #625c6d;
+    --sf-accent: #d4829e;
+    display: flex; flex-direction: column; min-block-size: 100dvh;
+    color: var(--sf-ink); background: var(--sf-background); color-scheme: dark;
+    font: 14px/1.45 'IBM Plex Mono', Consolas, monospace;
+  }
+  #styleloop-flow-plan * { box-sizing: border-box; }
+  #styleloop-flow-plan [hidden] { display: none !important; }
+  #styleloop-flow-plan > [data-screen] { flex: 1 0 auto; }
+  #styleloop-flow-plan h1, #styleloop-flow-plan h2, #styleloop-flow-plan p { margin: 0; }
+  #styleloop-flow-plan h2 { font-size: 13px; font-weight: 500; text-transform: uppercase; }
+  #styleloop-flow-plan button, #styleloop-flow-plan input, #styleloop-flow-plan textarea {
+    min-width: 0; border: 1px solid var(--sf-line); border-radius: 4px; background: var(--sf-background);
+    color: inherit; font: inherit; padding: 7px 9px;
+  }
+  #styleloop-flow-plan button { font-size: 12px; min-height: 34px; }
+  #styleloop-flow-plan button:disabled { opacity: 0.45; }
+  #styleloop-flow-plan input, #styleloop-flow-plan textarea { width: 100%; }
+  #styleloop-flow-plan input::placeholder, #styleloop-flow-plan textarea::placeholder { color: var(--sf-subtle); }
+  #styleloop-flow-plan textarea { resize: vertical; }
+  #styleloop-flow-plan .sf-primary, #styleloop-flow-plan [aria-pressed="true"] { background: var(--sf-accent); border-color: var(--sf-accent); color: #20121b; font-weight: 600; }
+  #styleloop-flow-plan .sf-header { display: flex; align-items: center; justify-content: space-between; flex-wrap: wrap; gap: 8px; padding: 13px 20px; border-bottom: 1px solid var(--sf-line); }
+  #styleloop-flow-plan .sf-logo { font: 700 28px/1.12 'DynaPuff', 'Arial Rounded MT Bold', system-ui, sans-serif; letter-spacing: -0.07em; text-shadow: 2px 3px var(--sf-accent); transform: rotate(-3deg); }
+  #styleloop-flow-plan nav { display: flex; align-items: center; flex-wrap: wrap; gap: 4px 8px; font-size: 12px; text-transform: uppercase; }
+  #styleloop-flow-plan nav button { text-transform: inherit; border-color: transparent; }
+  #styleloop-flow-plan nav [aria-current="page"] { background: var(--sf-surface); }
+  #styleloop-flow-plan nav span { padding: 7px 5px; }
+  #styleloop-flow-plan .sf-start { display: grid; align-content: center; justify-items: center; gap: 16px; padding: clamp(35px, 7vw, 72px) 18px; text-align: center; }
+  #styleloop-flow-plan h1 { font-size: clamp(28px, 5vw, 48px); line-height: 1.05; letter-spacing: -0.06em; text-transform: uppercase; text-wrap: balance; }
+  #styleloop-flow-plan .sf-start > p { max-width: 59ch; color: var(--sf-subtle); font: 16px/1.5 system-ui, sans-serif; }
+  #styleloop-flow-plan .sf-start-form { display: grid; width: min(100%, 560px); gap: 9px; margin-top: 12px; text-align: start; }
+  #styleloop-flow-plan .sf-actions, #styleloop-flow-plan .sf-examples, #styleloop-flow-plan .sf-replies { display: flex; flex-wrap: wrap; gap: 6px; }
+  #styleloop-flow-plan .sf-start-form .sf-actions { justify-content: flex-end; }
+  #styleloop-flow-plan .sf-examples button { background: transparent; border-style: dashed; }
+  #styleloop-flow-plan .sf-studio { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 2fr) minmax(0, 1fr); gap: 10px; padding: 12px; }
+  #styleloop-flow-plan .sf-studio[data-minimized="true"] { grid-template-columns: 58px minmax(0, 1fr) minmax(170px, 25%); }
+  #styleloop-flow-plan .sf-chat, #styleloop-flow-plan .sf-board, #styleloop-flow-plan .sf-picker { min-width: 0; padding: 12px; border: 1px solid var(--sf-line); }
+  #styleloop-flow-plan .sf-board, #styleloop-flow-plan .sf-chat { display: flex; flex-direction: column; background: var(--sf-surface); }
+  #styleloop-flow-plan .sf-chat-head, #styleloop-flow-plan .sf-picker-head, #styleloop-flow-plan .sf-slot-head { display: flex; align-items: center; justify-content: space-between; flex-wrap: wrap; gap: 4px; }
+  #styleloop-flow-plan .sf-studio[data-minimized="true"] .sf-chat { padding-inline: 5px; }
+  #styleloop-flow-plan .sf-studio[data-minimized="true"] .sf-chat h2 { display: none; }
+  #styleloop-flow-plan .sf-chat-body { display: grid; flex: 1; grid-template-rows: 1fr auto; min-height: 300px; }
+  #styleloop-flow-plan .sf-messages, #styleloop-flow-plan .sf-chat-form { display: grid; align-content: end; gap: 9px; padding-top: 10px; }
+  #styleloop-flow-plan .sf-bubble { width: fit-content; max-width: 100%; padding: 8px 10px; border-radius: 5px; background: var(--sf-background); font: 14px/1.4 system-ui, sans-serif; overflow-wrap: anywhere; }
+  #styleloop-flow-plan .sf-bubble[data-role="you"] { justify-self: end; border: 1px solid var(--sf-line); }
+  #styleloop-flow-plan .sf-bubble small { display: block; margin-bottom: 3px; color: var(--sf-subtle); font: 11px/1.3 'IBM Plex Mono', Consolas, monospace; text-transform: uppercase; }
+  #styleloop-flow-plan .sf-composer { display: grid; grid-template-columns: minmax(0, 1fr) auto; gap: 5px; }
+  #styleloop-flow-plan .sf-note { font-size: 12px; color: var(--sf-subtle); }
+  #styleloop-flow-plan .sf-look { display: grid; justify-items: center; align-content: center; min-height: 290px; gap: 12px; padding: 10px; }
+  #styleloop-flow-plan [data-board] { flex: 1; }
+  #styleloop-flow-plan .sf-garment { display: block; width: min(100%, 126px); height: 85px; background: var(--cloth); }
+  #styleloop-flow-plan .sf-top { clip-path: polygon(0 19%, 32% 0, 41% 11%, 59% 11%, 68% 0, 100% 19%, 88% 49%, 76% 41%, 76% 100%, 24% 100%, 24% 41%, 12% 49%); }
+  #styleloop-flow-plan .sf-bottom { width: min(90%, 90px); height: 112px; clip-path: polygon(8% 0, 92% 0, 100% 100%, 58% 100%, 50% 34%, 42% 100%, 0 100%); }
+  #styleloop-flow-plan .sf-shoes { height: 45px; clip-path: polygon(2% 68%, 17% 56%, 33% 19%, 53% 24%, 65% 47%, 91% 55%, 98% 73%, 96% 94%, 4% 94%); }
+  #styleloop-flow-plan .sf-row { display: grid; gap: 5px; padding: 10px 0; border-bottom: 1px solid var(--sf-line); }
+  #styleloop-flow-plan .sf-row-value { overflow-wrap: anywhere; text-align: center; }
+  #styleloop-flow-plan .sf-row-actions { display: grid; grid-template-columns: auto minmax(0, 1fr) auto; align-items: center; gap: 4px; }
+  #styleloop-flow-plan .sf-picker .sf-actions, #styleloop-flow-plan [data-save-note] { margin-top: 12px; }
+  #styleloop-flow-plan .sf-outfits { padding: 25px; }
+  #styleloop-flow-plan [data-saved] { display: flex; flex-wrap: wrap; gap: 12px; margin-top: 12px; }
+  #styleloop-flow-plan [data-saved] button { width: 145px; background: var(--sf-surface); }
+  #styleloop-flow-plan [data-saved] .sf-look { min-height: 0; gap: 4px; }
+  #styleloop-flow-plan [data-saved] .sf-garment { max-width: 60px; max-height: 44px; }
+  #styleloop-flow-plan [data-saved] .sf-shoes { height: 25px; }
+  #styleloop-flow-plan .sf-visually-hidden { position: absolute; width: 1px; height: 1px; margin: -1px; overflow: hidden; clip-path: inset(50%); }
+  @media (max-width: 685px) {
+    #styleloop-flow-plan .sf-studio, #styleloop-flow-plan .sf-studio[data-minimized="true"] { grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); }
+    #styleloop-flow-plan .sf-chat { grid-column: 1 / -1; grid-row: 2; }
+    #styleloop-flow-plan .sf-chat-body { min-height: auto; }
+  }
+  @media (max-width: 390px) {
+    #styleloop-flow-plan .sf-studio, #styleloop-flow-plan .sf-studio[data-minimized="true"] { grid-template-columns: minmax(0, 1fr); }
+    #styleloop-flow-plan .sf-chat { grid-row: auto; }
+    #styleloop-flow-plan .sf-board { grid-row: 1; }
+    #styleloop-flow-plan .sf-picker { grid-row: 2; }
+  }
+</style>
+
+<script>
+(() => {
+  const root = document.getElementById('styleloop-flow-plan');
+  const find = (selector) => root.querySelector(selector);
+  const wardrobe = [
+    { slot: 'Top', shape: 'top', choices: [['Navy stripe tee', 'repeating-linear-gradient(#65768c 0 7px, #b8bac5 7px 11px)'], ['Olive shirt', '#788064'], ['Rust knit', '#ae7358']] },
+    { slot: 'Bottom', shape: 'bottom', choices: [['Blue jeans', '#567293'], ['Black trousers', '#55515c'], ['Tan chinos', '#a58c6d']] },
+    { slot: 'Shoes', shape: 'shoes', choices: [['White trainers', '#dad5cd'], ['Brown loafers', '#90694d'], ['Black boots', '#625764']] },
+  ];
+  const scenes = {
+    casual: {
+      example: 'I’m going out with friends tonight. Something casual.', look: [0, 0, 0],
+      intro: 'I started with a striped tee, jeans, and trainers for an easy night out.',
+      steps: [
+        { reply: 'Make it a little dressier.', change: [1, 1, 1] },
+        { reply: 'Try white trainers.', change: [null, null, 0] },
+      ],
+    },
+    dinner: {
+      example: 'I’m going to a smart-casual dinner.', look: [1, 1, 1],
+      intro: 'The olive shirt, tailored trousers, and loafers give you a smart-casual starting point.',
+      steps: [
+        { reply: 'Make it more relaxed.', change: [0, 0, 0] },
+        { reply: 'Try the rust knit.', change: [2, null, null] },
+      ],
+    },
+    surprise: {
+      look: [2, 2, 2], intro: 'Here’s a starting look with a rust knit, tan chinos, and black boots.',
+      steps: [
+        { reply: 'Try a different top.', change: [0, null, null] },
+        { reply: 'Try brown loafers.', change: [null, null, 1] },
+      ],
+    },
+  };
+  const studio = find('[data-screen="studio"]');
+  const occasion = find('#sf-occasion');
+  const startNote = find('[data-start-note]');
+  const message = find('#sf-message');
+  const note = find('[data-chat-note]');
+  const saved = [];
+  const locks = [false, false, false];
+  let look = [0, 0, 0];
+  let scene = null;
+  let stepIndex = 0;
+
+  function show(screen) {
+    root.querySelectorAll('[data-screen]').forEach(panel => { panel.hidden = panel.dataset.screen !== screen; });
+    root.querySelectorAll('[data-page]').forEach(button => {
+      if (button.dataset.page === (screen === 'start' ? 'studio' : screen)) button.setAttribute('aria-current', 'page');
+      else button.removeAttribute('aria-current');
+    });
+  }
+
+  function pieces(choices) {
+    return wardrobe.map(({ shape, choices: items }, index) => {
+      const [name, color] = items[choices[index]];
+      return `<span role="img" aria-label="${name}" class="sf-garment sf-${shape}" style="--cloth:${color}"></span>`;
+    }).join('');
+  }
+
+  function renderLook() {
+    find('[data-board]').innerHTML = pieces(look);
+    root.querySelectorAll('[data-row]').forEach((row, index) => {
+      row.querySelector('.sf-row-value').textContent = wardrobe[index].choices[look[index]][0];
+      const lock = row.querySelector('[data-lock]');
+      lock.textContent = locks[index] ? 'Locked' : 'Lock';
+      lock.setAttribute('aria-pressed', String(locks[index]));
+      row.querySelectorAll('[data-step]').forEach(button => { button.disabled = locks[index]; });
+    });
+    find('[data-shuffle]').disabled = locks.every(Boolean);
+    const alreadySaved = saved.some(outfit => outfit.every((choice, index) => choice === look[index]));
+    find('[data-save]').textContent = alreadySaved ? 'Look saved' : 'Save look';
+    find('[data-save-note]').hidden = !alreadySaved;
+  }
+
+  function addMessage(role, text) {
+    const bubble = document.createElement('p');
+    const label = document.createElement('small');
+    bubble.className = 'sf-bubble';
+    bubble.dataset.role = role;
+    label.textContent = role === 'you' ? 'You' : 'Stylist';
+    bubble.append(label, text);
+    find('.sf-messages').append(bubble);
+  }
+
+  function setChat(open) {
+    studio.dataset.minimized = String(!open);
+    find('#sf-chat-body').hidden = !open;
+    const toggle = find('[data-collapse]');
+    toggle.textContent = open ? '‹' : 'Chat';
+    toggle.setAttribute('aria-expanded', String(open));
+    toggle.setAttribute('aria-label', open ? 'Minimize chat' : 'Expand chat');
+  }
+
+  function renderReply() {
+    const step = scene.steps[stepIndex];
+    find('.sf-replies').innerHTML = step ? `<button type="button" data-fill-reply>${step.reply}</button>` : '';
+    message.disabled = !step;
+    find('.sf-composer button').disabled = !step;
+    message.value = '';
+    note.textContent = step ? 'Try the suggested reply to continue this demo.' : 'Keep editing the outfit or save your look.';
+    note.hidden = Boolean(step);
+  }
+
+  function start(nextScene, context) {
+    scene = nextScene;
+    stepIndex = 0;
+    look = [...nextScene.look];
+    locks.fill(false);
+    find('.sf-messages').replaceChildren();
+    if (context) addMessage('you', context);
+    addMessage('stylist', nextScene.intro);
+    renderReply();
+    setChat(true);
+    renderLook();
+    show('studio');
+    message.focus({ preventScroll: true });
+  }
+
+  function openOutfits() {
+    find('[data-saved]').innerHTML = saved.length
+      ? saved.map((choices, index) => `<button type="button" data-load="${index}"><span class="sf-look">${pieces(choices)}</span>Open look ${index + 1}</button>`).join('')
+      : '<p>Save a look in Studio to see it here.</p>';
+    show('outfits');
+  }
+
+  find('[data-rows]').innerHTML = wardrobe.map(({ slot }, index) => `<div class="sf-row" data-row="${index}">
+    <div class="sf-slot-head"><h2>${slot}</h2><button type="button" data-lock aria-label="Lock ${slot.toLowerCase()}" aria-pressed="false">Lock</button></div>
+    <div class="sf-row-actions">
+      <button type="button" data-step="-1" aria-label="Previous ${slot.toLowerCase()}">‹</button>
+      <span class="sf-row-value"></span>
+      <button type="button" data-step="1" aria-label="Next ${slot.toLowerCase()}">›</button>
+    </div></div>`).join('');
+
+  find('.sf-start-form').addEventListener('submit', event => {
+    event.preventDefault();
+    const context = occasion.value.trim();
+    if (!context) { occasion.focus(); return; }
+    if (/dinner|smart.casual/i.test(context)) start(scenes.dinner, context);
+    else if (/night out|friends|casual/i.test(context)) start(scenes.casual, context);
+    else { startNote.hidden = false; return; }
+    startNote.hidden = true;
+  });
+
+  find('.sf-chat-form').addEventListener('submit', event => {
+    event.preventDefault();
+    const normalize = (text) => text.trim().toLowerCase().replace(/[.!?]+$/, '');
+    const step = scene?.steps[stepIndex];
+    if (!step || !normalize(message.value)) return;
+    if (normalize(message.value) !== normalize(step.reply)) { note.hidden = false; return; }
+
+    const changes = [];
+    const kept = [];
+    step.change.forEach((choice, index) => {
+      if (choice === null || choice === look[index]) return;
+      const items = wardrobe[index].choices;
+      if (locks[index]) kept.push(items[look[index]][0].toLowerCase());
+      else {
+        look[index] = choice;
+        changes.push(items[choice][0].toLowerCase());
+      }
+    });
+    addMessage('you', message.value.trim());
+    const updated = changes.length ? `I switched in ${changes.join(', ')}.` : 'The board still shows your current combination.';
+    addMessage('stylist', kept.length ? `${updated} I kept the ${kept.join(', ')} locked.` : updated);
+    stepIndex += 1;
+    renderReply();
+    renderLook();
+  });
+
+  root.addEventListener('click', event => {
+    const button = event.target.closest('button');
+    if (!button || button.disabled) return;
+    const row = button.closest('[data-row]');
+    if (button.dataset.example) { occasion.value = scenes[button.dataset.example].example; startNote.hidden = true; occasion.focus(); }
+    else if (button.hasAttribute('data-surprise')) start(scenes.surprise);
+    else if (button.hasAttribute('data-new-look')) { scene = null; occasion.value = ''; startNote.hidden = true; show('start'); occasion.focus(); }
+    else if (button.dataset.page === 'outfits') openOutfits();
+    else if (button.dataset.page === 'studio') show(scene ? 'studio' : 'start');
+    else if (button.hasAttribute('data-collapse')) setChat(button.getAttribute('aria-expanded') !== 'true');
+    else if (button.hasAttribute('data-fill-reply')) { message.value = scene.steps[stepIndex].reply; note.hidden = true; message.focus(); }
+    else if (button.hasAttribute('data-save')) {
+      if (!saved.some(outfit => outfit.every((choice, index) => choice === look[index]))) saved.push([...look]);
+      renderLook();
+    } else if (button.hasAttribute('data-load')) {
+      start({ look: saved[Number(button.dataset.load)], intro: 'Here’s your saved outfit. You can try different pieces from the wardrobe.', steps: [] });
+      find('[data-page="studio"]').focus();
+    } else if (button.hasAttribute('data-shuffle')) {
+      look = look.map((choice, index) => locks[index] ? choice : (choice + 1) % wardrobe[index].choices.length);
+      renderLook();
+    } else if (row) {
+      const index = Number(row.dataset.row);
+      if (button.hasAttribute('data-lock')) locks[index] = !locks[index];
+      else if (!locks[index]) {
+        const count = wardrobe[index].choices.length;
+        look[index] = (look[index] + Number(button.dataset.step) + count) % count;
+      }
+      renderLook();
+    }
+  });
+})();
+</script>
