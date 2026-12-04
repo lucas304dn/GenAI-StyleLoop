@@ -1,0 +1,65 @@
+# StyleLoop: a creativity support tool for building outfits
+
+StyleLoop helps people who aren't fashion experts explore outfit ideas. You say where you're going, and a stylist chat suggests and explains changes. You lock the pieces you love, shuffle, and save looks.
+
+It combines three computational systems:
+
+| System | Role |
+|---|---|
+| **Generative AI**: a free LLM on OpenRouter (NVIDIA Nemotron 3.5, falling back to Gemma 4) | Gives the stylist a voice. It writes a short in-character reaction to what you said, placed before the facts the rules decided. A rule-based critic rejects any reaction that names garments, colours or scores, so the LLM can never contradict the board. |
+| **Rule-based styling model** | Each garment has a formality, warmth and colour label. Outfits are scored against the occasion. This system powers "more formal / casual / warmer / swap X / surprise me", the shuffle, the 1–10 rating and the style meter. |
+| **Deterministic dialogue manager** | 5 occasions × 5 turns with 2 suggested replies each. Free text is keyword-matched, so behaviour is reproducible. |
+
+The wardrobe has 49 garments from the [Polyvore Outfits dataset](https://huggingface.co/datasets/Marqo/polyvore) (Han et al. 2017; Vasileva et al. 2018), used for research.
+
+## Run locally
+Requirements: Python 3.9+. The app itself needs no packages.
+
+```bash
+python app/dev_server.py        # http://localhost:8000
+```
+
+The stylist works without a key, using its scripted lines. To turn on the LLM:
+1. Create a free account at https://openrouter.ai and create an API key. Free models cost nothing.
+2. Put it in `app/.env`: `OPENROUTER_API_KEY=sk-or-...` (the file is git-ignored).
+3. Optional: `OPENROUTER_MODELS=model-a:free,model-b:free` overrides the fallback list.
+
+The chat header shows `live AI` or `scripted`.
+
+To rebuild the wardrobe (needs Pillow): `python scripts/fetch_wardrobe.py`.
+
+FashionCLIP validation of the hand labels (needs torch, transformers, scipy, pandas): `python scripts/fashionclip_tags.py` writes `analysis/fashionclip/`. Result: slot 98%, colour 76%, formality ρ=0.80, warmth ρ=0.76.
+
+## User study mode
+Open `/?study=1`. The tester does two tasks, one with the AI stylist and one alone (the baseline). Condition order and occasion are randomised. At the end they get a session code to paste into the questionnaire. Protocol and questionnaire: [docs/STUDY.md](docs/STUDY.md).
+
+Analysis (needs pandas, scipy, matplotlib):
+```bash
+python analysis/analyze_results.py analysis/responses.csv   # -> analysis/out/
+```
+
+## Deploy (free, for testers)
+Live: **https://styleloop-five.vercel.app** (study mode: `/?study=1`). It runs on a Vercel Hobby account, which is free.
+
+To redeploy, copy `app/` to a folder outside git first. Vercel Hobby blocks deploys whose last git commit has another author. Then run `npx vercel link --project styleloop --scope perso-nal` and `npx vercel deploy --prod --scope perso-nal` there. `.vercelignore` keeps `.env` and `dev_server.py` out of the upload. `OPENROUTER_API_KEY` is stored as a Vercel environment variable, and `app/api/stylist.py` runs as a Python serverless function, so the key never reaches the browser.
+
+Note: OpenRouter free models allow **50 requests a day per account** without credits (about 6 testers). Give several keys, one per teammate, comma-separated: `OPENROUTER_API_KEY=key1,key2,key3`. On a rate limit the app moves to the next key. If all are used up, it quietly falls back to the scripted lines.
+
+## Repository layout
+```
+app/                 the tool (index.html, wardrobe.json, img/, api/stylist.py, dev_server.py)
+scripts/             data pipeline (fetch_wardrobe.py)
+analysis/            questionnaire analysis
+docs/                course guidelines, study protocol + questionnaire
+clothes/, wardrobe-sample/, styleloop-*.html   early prototypes (Dec 1)
+```
+
+## Milestones & task allocation
+| Date | Milestone | Who |
+|---|---|---|
+| 26–30 Oct | Proposal slides + presentation | all |
+| 1 Dec | UI prototype (HTML flow, layout preview, first garment photos) | _fill in_ |
+| 4 Dec | Rebuilt app: Polyvore wardrobe, 5 longer scripted occasions, rule-based styling model, OpenRouter LLM stylist, study mode, questionnaire + analysis | _fill in_ |
+| 5–6 Dec | User testing | _fill in_ |
+| 8 Dec | Demo/results slides | _fill in_ |
+| 23 Dec | Final report | _fill in_ |
