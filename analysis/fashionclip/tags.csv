@@ -1,0 +1,50 @@
+key,name,slot,clip_slot,colour,clip_colour,formality,clip_formality,warmth,clip_warmth
+leather-jacket,Black leather jacket,outer,outer,black,black,3,1.68,2,2.73
+denim-jacket,Hooded denim jacket,outer,outer,blue,blue,2,1.12,2,2.66
+suede-varsity,Tan suede varsity jacket,outer,outer,brown,brown,2,2.48,2,2.92
+camo-jacket,Khaki camo field jacket,outer,outer,green,navy,1,1.44,2,2.88
+parka,Olive parka with fur hood,outer,outer,green,brown,1,1.71,3,2.94
+navy-blazer,Navy blazer,outer,outer,navy,navy,4,4.97,1,2.69
+check-blazer,Houndstooth blazer,outer,outer,grey,brown,4,3.43,1,2.82
+grey-overcoat,Grey wool overcoat,outer,outer,grey,grey,5,4.88,3,2.63
+duffle-coat,Navy shearling duffle coat,outer,outer,navy,navy,3,3.54,3,2.95
+navy-tee,Navy tee,top,top,navy,navy,1,1.47,1,2.51
+striped-tee,Breton striped tee,top,top,black,navy,2,1.48,1,2.01
+oxford-shirt,White oxford shirt,top,top,white,white,3,2.72,1,1.97
+flannel,Red check flannel shirt,top,top,red,red,2,1.8,2,2.99
+denim-shirt,Denim shirt,top,top,blue,blue,2,2.74,1,2.76
+dress-shirt,Crisp white dress shirt,top,top,white,white,5,3.85,1,1.52
+burgundy-shirt,Burgundy slim shirt,top,top,red,red,4,3.44,1,2.73
+camel-knit,Camel crew knit,top,top,brown,brown,3,2.46,3,2.97
+navy-sweater,Navy V-neck sweater,top,top,navy,navy,3,2.73,2,2.92
+black-hoodie,Black zip hoodie,top,outer,black,navy,1,2.23,2,2.99
+green-polo,Green polo,top,top,green,green,2,2.56,1,1.88
+dark-jeans,Dark straight jeans,bottom,bottom,blue,navy,2,2.56,2,2.83
+light-jeans,Light-wash skinny jeans,bottom,bottom,blue,blue,1,2.15,2,2.53
+black-jeans,Black jeans,bottom,bottom,black,black,2,3.05,2,2.94
+olive-chinos,Olive utility chinos,bottom,bottom,green,green,2,2.13,2,2.86
+rust-chinos,Rust chinos,bottom,bottom,red,brown,2,2.59,2,2.94
+check-trousers,Charcoal check trousers,bottom,bottom,grey,grey,4,3.25,2,2.77
+navy-trousers,Navy pleated wool trousers,bottom,bottom,navy,navy,5,4.65,2,2.94
+black-trousers,Black slim trousers,bottom,bottom,black,black,4,3.77,2,2.96
+chino-shorts,Khaki chino shorts,bottom,bottom,brown,green,1,2.89,1,1.92
+denim-shorts,Frayed denim shorts,bottom,bottom,blue,blue,1,2.11,1,1.27
+white-lowtops,White canvas low-tops,shoes,shoes,white,white,1,2.16,1,1.34
+old-skool,Black skate shoes,shoes,shoes,black,black,1,1.32,1,1.85
+black-hightops,Black canvas high-tops,shoes,shoes,black,black,1,1.12,1,2.94
+maroon-hightops,Maroon suede high-tops,shoes,shoes,red,brown,2,1.47,1,2.74
+camel-derbies,Camel suede derbies,shoes,shoes,brown,brown,3,2.94,1,2.03
+black-derbies,Black leather derbies,shoes,shoes,black,black,5,4.15,1,2.39
+brown-derbies,Brown dress shoes,shoes,shoes,brown,brown,4,3.05,1,2.2
+work-boots,Brown lace-up boots,shoes,shoes,brown,brown,2,2.57,3,2.83
+suede-boots,Navy suede chukka boots,shoes,shoes,navy,navy,3,2.92,2,2.71
+chelsea-boots,Black Chelsea boots,shoes,shoes,black,navy,3,2.85,2,2.98
+black-beanie,Black slouchy beanie,extra,extra,black,black,1,1.1,3,3.0
+olive-beanie,Olive knit beanie,extra,extra,green,green,1,1.51,3,2.99
+cap,Pinstripe snapback,extra,extra,white,navy,1,1.0,1,2.45
+wayfarers,Black sunglasses,extra,extra,black,black,2,2.78,1,1.78
+tortoise-shades,Tortoiseshell sunglasses,extra,extra,brown,brown,3,2.6,1,2.23
+burgundy-watch,Burgundy leather watch,extra,extra,red,brown,4,2.78,1,2.74
+steel-watch,Minimal steel watch,extra,extra,grey,grey,4,2.73,1,1.98
+stripe-scarf,Striped wool scarf,extra,extra,green,green,3,2.46,3,2.99
+black-scarf,Black ribbed scarf,extra,extra,black,black,4,2.79,3,3.0
