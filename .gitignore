@@ -2,3 +2,9 @@ data/
 .DS_Store
 __pycache__/
 *.pyc
+app/.env
+.env
+.playwright-mcp/
+analysis/out/
+models/
+.vercel/
