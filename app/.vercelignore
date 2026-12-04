@@ -1,0 +1,5 @@
+.env
+.env.local
+.vercel/
+dev_server.py
+__pycache__/

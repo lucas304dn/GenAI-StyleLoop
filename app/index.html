@@ -1,0 +1,604 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>StyleLoop</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=DynaPuff:wght@700&family=IBM+Plex+Mono:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --bg: #191820; --surface: #262532; --ink: #f2eff5; --subtle: #c4bdce; --line: #625c6d; --accent: #d4829e;
+    color-scheme: dark;
+  }
+  * { box-sizing: border-box; }
+  [hidden] { display: none !important; }
+  html, body { margin: 0; background: var(--bg); color: var(--ink); font: 14px/1.45 'IBM Plex Mono', Consolas, monospace; }
+  body { display: flex; flex-direction: column; min-height: 100dvh; }
+  h1, h2, p { margin: 0; }
+  h2 { font-size: 13px; font-weight: 500; text-transform: uppercase; }
+  button, input, textarea { min-width: 0; border: 1px solid var(--line); border-radius: 4px; background: var(--bg); color: inherit; font: inherit; padding: 7px 9px; }
+  button { font-size: 12px; min-height: 34px; cursor: pointer; }
+  button:disabled { opacity: .45; cursor: default; }
+  button:not(:disabled):hover { border-color: var(--subtle); }
+  input, textarea { width: 100%; }
+  input::placeholder, textarea::placeholder { color: var(--subtle); }
+  textarea { resize: vertical; }
+  .primary, [aria-pressed="true"] { background: var(--accent); border-color: var(--accent); color: #20121b; font-weight: 600; }
+  header { display: flex; align-items: center; justify-content: space-between; flex-wrap: wrap; gap: 8px; padding: 13px 20px; border-bottom: 1px solid var(--line); }
+  .logo { font: 700 28px/1.12 'DynaPuff', 'Arial Rounded MT Bold', system-ui, sans-serif; letter-spacing: -.07em; text-shadow: 2px 3px var(--accent); transform: rotate(-3deg); }
+  nav { display: flex; gap: 4px 8px; font-size: 12px; text-transform: uppercase; }
+  nav button { text-transform: inherit; border-color: transparent; }
+  nav [aria-current="page"] { background: var(--surface); }
+  main { flex: 1 0 auto; display: flex; flex-direction: column; }
+  main > section { flex: 1 0 auto; }
+  .center { display: grid; align-content: center; justify-items: center; gap: 16px; padding: clamp(35px, 7vw, 72px) 18px; text-align: center; }
+  h1 { font-size: clamp(28px, 5vw, 48px); line-height: 1.05; letter-spacing: -.06em; text-transform: uppercase; text-wrap: balance; }
+  .lede { max-width: 60ch; color: var(--subtle); font: 16px/1.5 system-ui, sans-serif; }
+  .start-form { display: grid; width: min(100%, 580px); gap: 9px; margin-top: 12px; text-align: start; }
+  .row-flex { display: flex; flex-wrap: wrap; gap: 6px; }
+  .start-form .actions { justify-content: flex-end; }
+  .examples button { background: transparent; border-style: dashed; }
+  .note { font-size: 12px; color: var(--subtle); }
+  .studio { display: grid; grid-template-columns: minmax(0, 1.1fr) minmax(0, 2fr) minmax(0, 1fr); gap: 10px; padding: 12px; }
+  .studio.solo { grid-template-columns: minmax(0, 2fr) minmax(0, 1fr); }
+  .studio.solo .chat { display: none; }
+  .panel { min-width: 0; padding: 12px; border: 1px solid var(--line); }
+  .chat, .board { display: flex; flex-direction: column; background: var(--surface); }
+  .head { display: flex; align-items: center; justify-content: space-between; flex-wrap: wrap; gap: 4px; }
+  .messages { display: grid; align-content: start; gap: 9px; padding: 10px 0; overflow-y: auto; flex: 1 1 0; min-height: 260px; max-height: 62dvh; }
+  .bubble { width: fit-content; max-width: 100%; padding: 8px 10px; border-radius: 5px; background: var(--bg); font: 14px/1.4 system-ui, sans-serif; overflow-wrap: anywhere; animation: pop .18s ease-out; }
+  .bubble[data-role="you"] { justify-self: end; border: 1px solid var(--line); }
+  .bubble small { display: block; margin-bottom: 3px; color: var(--subtle); font: 11px/1.3 'IBM Plex Mono', monospace; text-transform: uppercase; }
+  .typing { color: var(--subtle); }
+  @keyframes pop { from { opacity: 0; transform: translateY(4px); } }
+  .composer { display: grid; grid-template-columns: minmax(0, 1fr) auto; gap: 5px; }
+  .chat form { display: grid; gap: 7px; }
+  .look { display: grid; grid-template-columns: 1fr 1.2fr 1fr; grid-template-areas: "outer top extra" "outer bottom shoes"; align-items: center; justify-items: center; gap: 6px; min-height: 380px; padding: 14px; background: #f7f5f2; border-radius: 3px; isolation: isolate; flex: 1; margin-top: 10px; }
+  .look .slot { display: grid; place-items: center; width: 100%; height: 100%; min-height: 0; }
+  .look img { display: block; max-width: 100%; object-fit: contain; mix-blend-mode: multiply; transition: opacity .2s; }
+  .s-outer { grid-area: outer; } .s-outer img { max-height: 260px; }
+  .s-top { grid-area: top; } .s-top img { max-height: 190px; }
+  .s-bottom { grid-area: bottom; } .s-bottom img { max-height: 210px; }
+  .s-shoes { grid-area: shoes; } .s-shoes img { max-height: 110px; }
+  .s-extra { grid-area: extra; } .s-extra img { max-height: 100px; }
+  .look .empty { color: #b6afa8; font-size: 11px; text-transform: uppercase; }
+  .meter { display: grid; grid-template-columns: auto 1fr auto; gap: 4px 10px; align-items: center; margin-top: 10px; font-size: 11px; color: var(--subtle); }
+  .bar { position: relative; height: 6px; background: var(--bg); border-radius: 3px; }
+  .bar i { position: absolute; inset: 0 auto 0 0; background: var(--accent); border-radius: 3px; transition: width .3s; }
+  .bar b { position: absolute; top: -3px; width: 2px; height: 12px; background: var(--ink); }
+  .wr { display: grid; gap: 5px; padding: 9px 0; border-bottom: 1px solid var(--line); }
+  .wr-actions { display: grid; grid-template-columns: auto minmax(0, 1fr) auto; align-items: center; gap: 4px; }
+  .wr-value { text-align: center; overflow-wrap: anywhere; font-size: 12px; }
+  .wr-count { color: var(--subtle); font-size: 11px; text-align: center; }
+  .picker .actions { margin-top: 12px; }
+  .outfits { padding: 25px; }
+  .saved { display: flex; flex-wrap: wrap; gap: 12px; margin-top: 12px; }
+  .saved button { width: 170px; background: var(--surface); display: grid; gap: 6px; }
+  .saved .look { min-height: 150px; padding: 6px; margin: 0; }
+  .saved .look img { max-height: 60px !important; }
+  .task { padding: 10px 14px; margin: 12px 12px 0; border: 1px dashed var(--accent); display: flex; justify-content: space-between; align-items: center; gap: 10px; flex-wrap: wrap; }
+  .code { font-size: 15px; padding: 10px 14px; background: var(--surface); border: 1px solid var(--line); user-select: all; overflow-wrap: anywhere; max-width: 680px; }
+  .vh { position: absolute; width: 1px; height: 1px; margin: -1px; overflow: hidden; clip-path: inset(50%); }
+  @media (max-width: 860px) {
+    .studio, .studio.solo { grid-template-columns: minmax(0, 1fr); }
+    .messages { max-height: 40dvh; min-height: 160px; }
+  }
+</style>
+</head>
+<body>
+<header>
+  <span class="logo">StyleLoop</span>
+  <nav aria-label="Sections">
+    <button type="button" data-page="studio" aria-current="page">Studio</button>
+    <button type="button" data-page="outfits">Outfits</button>
+  </nav>
+</header>
+
+<main>
+  <!-- Study intro (only with ?study=1) -->
+  <section class="center" data-screen="study-intro" hidden>
+    <h1>Thanks for testing StyleLoop</h1>
+    <p class="lede">You'll put together <b>two outfits</b> for two occasions, about 4–5 minutes each. In one you'll have an AI stylist to chat with, in the other you'll work on your own. There are no wrong answers: play around until you're happy with the look, then press <b>“I'm happy with this look”</b>. At the end you'll get a short code and a questionnaire.</p>
+    <button type="button" class="primary" data-study-next>Start task 1 →</button>
+  </section>
+
+  <section class="center" data-screen="study-end" hidden>
+    <h1>Done, thank you!</h1>
+    <p class="lede">Please copy this code and paste it into the questionnaire. It only contains what you did in the app (no personal data).</p>
+    <p class="code" data-code></p>
+    <div class="row-flex"><button type="button" data-copy>Copy code</button><a data-form target="_blank" rel="noopener"><button type="button" class="primary">Open questionnaire →</button></a></div>
+  </section>
+
+  <section class="center" data-screen="start">
+    <h1>Build your own outfit</h1>
+    <p class="lede">Tell the stylist where you're going. Mix pieces from your wardrobe, lock what you love, ask for changes, and save the look that feels like you.</p>
+    <form class="start-form">
+      <label for="occasion">What are you dressing for?</label>
+      <textarea id="occasion" rows="2" maxlength="240" placeholder="Drinks with friends tonight, something casual."></textarea>
+      <div class="row-flex actions">
+        <button type="button" data-surprise>Surprise me</button>
+        <button type="submit" class="primary">Send ↑</button>
+      </div>
+      <div class="row-flex examples" aria-label="Example occasions"></div>
+    </form>
+  </section>
+
+  <section data-screen="studio" hidden>
+    <div class="task" data-task hidden>
+      <span data-task-text></span>
+      <button type="button" class="primary" data-task-done>I'm happy with this look →</button>
+    </div>
+    <div class="studio">
+      <aside class="panel chat" aria-label="Stylist chat">
+        <div class="head"><h2>Stylist</h2><span class="note" data-ai-status></span></div>
+        <div class="messages" role="log" aria-label="Conversation" aria-live="polite"></div>
+        <form class="chat-form">
+          <div class="row-flex" data-replies aria-label="Suggested replies"></div>
+          <label class="vh" for="msg">Message the stylist</label>
+          <div class="composer">
+            <input id="msg" maxlength="160" placeholder="Ask for a change…" autocomplete="off">
+            <button type="submit" class="primary" aria-label="Send message">↑</button>
+          </div>
+        </form>
+      </aside>
+
+      <section class="panel board" aria-label="Outfit board">
+        <div class="head"><h2>Outfit board</h2><span class="note" data-occasion-label></span></div>
+        <div class="look" data-board></div>
+        <div class="meter" data-meter></div>
+      </section>
+
+      <section class="panel picker" aria-label="Wardrobe">
+        <div class="head"><h2>Wardrobe</h2><button type="button" data-new-look>New look</button></div>
+        <div data-rows></div>
+        <div class="row-flex actions">
+          <button type="button" data-shuffle>Shuffle</button>
+          <button type="button" class="primary" data-save>Save look</button>
+        </div>
+      </section>
+    </div>
+  </section>
+
+  <section class="outfits" data-screen="outfits" hidden>
+    <h2>Outfits</h2>
+    <div class="saved" data-saved></div>
+  </section>
+</main>
+
+<script>
+(async () => {
+  // ---- config ---------------------------------------------------------------
+  const FORM_URL = 'https://docs.google.com/forms/d/e/1FAIpQLSfOf-2MQ8dCYoW9g6R_qQ96KYs_YjAEPlRyEp2aSN4PYTcghQ/viewform';   // Google Form for the user study
+  const LLM_TIMEOUT_MS = 9000;
+
+  // ---- data -----------------------------------------------------------------
+  const SLOTS = ['outer', 'top', 'bottom', 'shoes', 'extra'];
+  const SLOT_LABEL = { outer: 'Layer', top: 'Top', bottom: 'Bottom', shoes: 'Shoes', extra: 'Extra' };
+  const OPTIONAL = new Set(['outer', 'extra']);
+  const ACCENTS = new Set(['red', 'green']);
+  const { items } = await (await fetch('wardrobe.json')).json();
+  const byKey = Object.fromEntries(items.map(i => [i.key, i]));
+  const bySlot = Object.fromEntries(SLOTS.map(s => [s, items.filter(i => i.slot === s).map(i => i.key)]));
+  SLOTS.forEach(s => { if (OPTIONAL.has(s)) bySlot[s].unshift(null); });
+  const nameOf = k => (k ? byKey[k].name : 'nothing');
+
+  // Deterministic conversations. Each step offers two replies; `set` is the garment change,
+  // `op` a rule-based operation, `say` the scripted stylist line (the LLM only rewrites it).
+  const R = (label, set, say, kw = []) => ({ label, set, say, kw });
+  const OP = (label, op, kw = []) => ({ label, op, kw });
+  const SCENES = {
+    casual: {
+      label: 'Drinks with friends', example: 'Drinks with friends tonight, something casual.',
+      match: /friend|drink|bar|pub|casual|night out|party|hang/i, target: { f: 2, w: 2 },
+      look: { outer: null, top: 'navy-tee', bottom: 'dark-jeans', shoes: 'white-lowtops', extra: null },
+      intro: 'Easy night out. I started you on a navy tee, dark jeans and white low-tops: clean, simple, hard to get wrong. Want to push it somewhere?',
+      steps: [
+        [R('Make it a bit edgier', { outer: 'leather-jacket', shoes: 'chelsea-boots' }, 'Edgier it is.', ['edg', 'rock', 'tough', 'cool']),
+         R('Keep it super relaxed', { top: 'black-hoodie', shoes: 'old-skool' }, 'Relaxed mode on, comfort first.', ['relax', 'chill', 'comfy', 'comfort'])],
+        [R('Swap the jeans', { bottom: 'black-jeans' }, 'Darker denim tightens the whole thing up.', ['jean', 'denim', 'trouser', 'pant']),
+         R('Give it some colour', { bottom: 'rust-chinos' }, 'A bit of colour down low keeps it fun.', ['colour', 'color', 'pop', 'bright'])],
+        [R('Add an accessory', { extra: 'black-beanie' }, 'One small extra goes a long way.', ['access', 'hat', 'beanie', 'extra']),
+         R('Try a different top', { top: 'striped-tee' }, 'Stripes are basically a personality in shirt form.', ['top', 'tee', 'shirt'])],
+        [R('It might get cold later', { outer: 'suede-varsity' }, 'Planning ahead, I like it.', ['cold', 'warm', 'chilly', 'later']),
+         R('Try other shoes', { shoes: 'maroon-hightops' }, 'These add a nice hit of colour without trying too hard.', ['shoe', 'sneaker', 'trainer'])],
+        [OP('Rate my outfit', 'rate', ['rate', 'score', 'good']),
+         R('Is this too much?', {}, 'Not at all, it reads relaxed but intentional. Lock anything you love and hit Save look.', ['too much', 'overdress'])],
+      ],
+    },
+    dinner: {
+      label: 'Smart-casual dinner date', example: 'A smart-casual dinner date on Saturday.',
+      match: /dinner|date|restaurant|smart|anniversary/i, target: { f: 3.5, w: 2 },
+      look: { outer: 'navy-blazer', top: 'oxford-shirt', bottom: 'navy-trousers', shoes: 'brown-derbies', extra: 'steel-watch' },
+      intro: 'Dinner date, nice. I started sharp: navy blazer, white oxford shirt, pleated navy trousers, brown dress shoes and a minimal watch. Too much or just right?',
+      steps: [
+        [R('Make it more relaxed', { outer: null, bottom: 'dark-jeans', shoes: 'camel-derbies' }, 'Dressing it down a notch so it looks effortless.', ['relax', 'casual', 'less', 'down']),
+         R('Make it more striking', { top: 'burgundy-shirt', outer: 'check-blazer' }, "Let's make it memorable.", ['strik', 'bold', 'memorable', 'stand out'])],
+        [R('Swap the trousers', { bottom: 'check-trousers' }, 'A subtle check adds texture.', ['trouser', 'pant', 'jean']),
+         R('Try a knit instead of a shirt', { top: 'camel-knit' }, 'A knit feels softer and more approachable across the table.', ['knit', 'sweater', 'jumper'])],
+        [R('Which shoes go best?', { shoes: 'suede-boots' }, 'Chukkas sit right between smart and casual.', ['shoe', 'boot']),
+         R('Make it darker, all black', { outer: 'leather-jacket', bottom: 'black-trousers', shoes: 'black-derbies' }, 'Going moody and monochrome.', ['dark', 'black', 'moody'])],
+        [R('Change the accessory', { extra: 'burgundy-watch' }, 'A leather strap is warmer than steel.', ['access', 'watch', 'extra']),
+         R("It's a rooftop, might get chilly", { outer: 'grey-overcoat', extra: 'black-scarf' }, 'Rooftop-proofed.', ['cold', 'chilly', 'warm', 'roof'])],
+        [OP('Rate my outfit', 'rate', ['rate', 'score']),
+         R('Would my date like it?', {}, 'If they like someone who made an effort without overdoing it, yes. Save it and go have fun.', ['date', 'like it', 'impress'])],
+      ],
+    },
+    interview: {
+      label: 'Interview at a design studio', example: 'A job interview at a small design studio.',
+      match: /interview|job|work|office|meeting|presentation|internship/i, target: { f: 3.5, w: 2 },
+      look: { outer: 'check-blazer', top: 'dress-shirt', bottom: 'black-trousers', shoes: 'black-derbies', extra: 'steel-watch' },
+      intro: "Interview at a creative studio: start polished, then dial in personality. Houndstooth blazer, crisp white shirt, black trousers, black derbies and a steel watch. How formal is the place?",
+      steps: [
+        [R("It's creative, less corporate", { top: 'navy-sweater', shoes: 'camel-derbies' }, 'Softer and more studio-friendly, still clearly made an effort.', ['creative', 'corporate', 'less', 'relax']),
+         R('As professional as possible', { outer: 'navy-blazer', bottom: 'navy-trousers' }, 'Navy on navy reads confident and serious.', ['professional', 'formal', 'serious'])],
+        [R('Show a bit of personality', { top: 'striped-tee' }, 'A Breton tee under a blazer says you have taste without shouting.', ['personal', 'fun', 'unique']),
+         R('Keep it safe', { top: 'oxford-shirt' }, 'The oxford is the safest bet in menswear.', ['safe', 'classic'])],
+        [R('Different shoes', { shoes: 'chelsea-boots' }, 'Chelsea boots are sleek and a little bit cool.', ['shoe', 'boot']),
+         R('Swap the trousers', { bottom: 'dark-jeans' }, 'Dark jeans are smart enough for most studios.', ['trouser', 'pant', 'jean'])],
+        [R('What about the watch?', { extra: 'burgundy-watch' }, 'A burgundy strap is a quiet detail people notice.', ['watch', 'access']),
+         R('Drop the accessory', { extra: null }, 'Less is more.', ['drop', 'remove', 'no accessor'])],
+        [OP('Rate my outfit', 'rate', ['rate', 'score']),
+         R('Any last tips?', {}, 'Iron the shirt, check your shoes are clean and arrive five minutes early. The outfit has done its job.', ['tip', 'advice'])],
+      ],
+    },
+    festival: {
+      label: 'Outdoor concert day', example: 'An outdoor concert in the park this summer.',
+      match: /festival|concert|gig|park|summer|beach|picnic|outdoor/i, target: { f: 1, w: 1 },
+      look: { outer: null, top: 'striped-tee', bottom: 'denim-shorts', shoes: 'white-lowtops', extra: 'wayfarers' },
+      intro: 'Outdoor concert, love it. Light and easy to start: striped tee, frayed denim shorts, white low-tops and black sunglasses. What vibe are you going for?',
+      steps: [
+        [R('Make it more colourful', { top: 'green-polo', bottom: 'chino-shorts' }, 'Brighter and sunnier.', ['colour', 'color', 'bright', 'fun']),
+         R("More rock'n'roll", { top: 'navy-tee', shoes: 'black-hightops' }, 'Darker and a bit grungier.', ['rock', 'grung', 'punk', 'edg'])],
+        [R('Change the sunglasses', { extra: 'tortoise-shades' }, 'Tortoiseshell is softer than black.', ['sunglass', 'shade', 'glass']),
+         R('A cap instead', { extra: 'cap' }, 'A cap keeps the sun off and looks the part.', ['cap', 'hat'])],
+        [R('It could rain', { outer: 'denim-jacket', shoes: 'work-boots' }, 'Festival-proof: a layer and shoes that survive mud.', ['rain', 'mud', 'wet', 'cold']),
+         R('Try other shoes', { shoes: 'maroon-hightops' }, 'High-tops give it more attitude.', ['shoe', 'sneaker'])],
+        [R('Swap the shorts', { bottom: 'light-jeans' }, 'Light jeans if it is warm but not scorching.', ['short', 'jean', 'pant']),
+         OP('Surprise me', 'surprise', ['surprise', 'random', 'wild'])],
+        [OP('Rate my outfit', 'rate', ['rate', 'score']),
+         R('Will I be comfy all day?', {}, 'Breathable top, soft shoes and nothing to babysit. You will be fine.', ['comf', 'all day'])],
+      ],
+    },
+    cold: {
+      label: 'Cold, rainy day on campus', example: 'A cold, rainy day of lectures on campus.',
+      match: /cold|rain|winter|campus|uni|class|lecture|snow|commute/i, target: { f: 2, w: 3 },
+      look: { outer: 'parka', top: 'camel-knit', bottom: 'dark-jeans', shoes: 'work-boots', extra: 'olive-beanie' },
+      intro: 'Cold and rainy: warmth first. A parka, camel knit, dark jeans, lace-up boots and a beanie. Shall we make it feel more like you?',
+      steps: [
+        [R("I don't love the parka", { outer: 'duffle-coat' }, 'A duffle coat is just as warm and a lot more charming.', ['parka', 'coat', 'jacket']),
+         R('Make it a bit sharper', { outer: 'grey-overcoat', shoes: 'chelsea-boots' }, 'Sharper, but still weatherproof.', ['sharp', 'smart', 'formal'])],
+        [R('Different jumper', { top: 'navy-sweater' }, 'Navy is calmer than camel.', ['jumper', 'sweater', 'knit', 'top']),
+         R('Something with a pattern', { top: 'flannel' }, 'A check flannel adds warmth and pattern.', ['pattern', 'flannel', 'check'])],
+        [R('A scarf instead of the beanie', { extra: 'stripe-scarf' }, 'A scarf frames the face better.', ['scarf']),
+         R('Black beanie instead', { extra: 'black-beanie' }, 'Black goes with everything.', ['beanie', 'hat', 'black'])],
+        [R('Change the trousers', { bottom: 'olive-chinos' }, 'Olive works nicely with autumn colours.', ['trouser', 'pant', 'jean', 'chino']),
+         R('Warmer colours', { bottom: 'rust-chinos' }, 'Rust warms the whole outfit up.', ['warm colour', 'warmer colo', 'rust'])],
+        [OP('Rate my outfit', 'rate', ['rate', 'score']),
+         R('Will I stay dry?', {}, 'Mostly: the boots and the coat do the heavy lifting. Bring an umbrella for the trousers.', ['dry', 'wet', 'rain'])],
+      ],
+    },
+    surprise: {
+      label: 'Surprise look', target: { f: 2.5, w: 2 }, look: null,
+      intro: 'Here is something you might not have picked yourself. Keep what sparks something, and I will reshuffle the rest.',
+      steps: [
+        [OP('Surprise me again', 'surprise', ['surprise', 'again', 'random']), OP('Make it more formal', 'formal')],
+        [OP('More casual', 'casual'), OP('Warmer', 'warmer')],
+        [OP('Swap the shoes', 'slot:shoes'), OP('Swap the top', 'slot:top')],
+        [OP('Rate my outfit', 'rate'), OP('Surprise me', 'surprise')],
+      ],
+    },
+  };
+  const FREE_PLAY = [OP('Surprise me', 'surprise'), OP('More formal', 'formal'), OP('More casual', 'casual'), OP('Warmer', 'warmer'), OP('Rate my outfit', 'rate')];
+
+  // ---- rule-based styling system -------------------------------------------
+  const val = (k, field, fallback) => (k ? byKey[k][field] : fallback);
+  function metrics(look) {
+    const present = SLOTS.filter(s => look[s]).map(s => byKey[look[s]]);
+    const f = present.reduce((a, i) => a + i.formality, 0) / present.length;
+    const w = Math.max(val(look.outer, 'warmth', 0), val(look.top, 'warmth', 1)) + (look.extra && byKey[look.extra].warmth === 3 ? 0.3 : 0);
+    const accents = new Set(present.map(i => i.colour).filter(c => ACCENTS.has(c)));
+    return { f, w: Math.min(3, w), accents: accents.size };
+  }
+  function itemScore(slot, key, look, target) {
+    const trial = { ...look, [slot]: key };
+    const m = metrics(trial);
+    return -2 * Math.abs(m.f - target.f) - 1.5 * Math.abs(m.w - target.w) - (m.accents > 1 ? 1.5 : 0);
+  }
+  function bestFor(slot, look, target, exclude = []) {
+    return bySlot[slot].filter(k => !exclude.includes(k))
+      .map(k => [k, itemScore(slot, k, look, target)]).sort((a, b) => b[1] - a[1])[0]?.[0];
+  }
+  function rating(look, target) {
+    const m = metrics(look);
+    const score = Math.max(1, Math.min(10, Math.round(10 - 2 * Math.abs(m.f - target.f) - 1.5 * Math.abs(m.w - target.w) - (m.accents > 1 ? 1.5 : 0))));
+    const tips = [];
+    if (m.f < target.f - 0.6) tips.push('it could be a little more formal');
+    if (m.f > target.f + 0.6) tips.push('it is a bit dressier than the occasion needs');
+    if (m.w < target.w - 0.6) tips.push('you might be cold');
+    if (m.w > target.w + 0.6) tips.push('you might be too warm');
+    if (m.accents > 1) tips.push('two accent colours are competing');
+    return { score, text: `For ${state.scene.label.toLowerCase()} I'd give it ${score}/10: ${tips.length ? tips.join(', and ') + '.' : 'the formality, warmth and colours all fit.'}` };
+  }
+
+  // ---- state ---------------------------------------------------------------
+  const $ = s => document.querySelector(s);
+  const $$ = s => [...document.querySelectorAll(s)];
+  const state = { scene: null, step: 0, look: {}, target: { f: 2, w: 2 }, locks: {}, occasion: '', solo: false, history: [] };
+  const saved = [];
+  const params = new URLSearchParams(location.search);
+  const study = params.has('study') ? { tasks: [], i: -1, log: null } : null;
+  let aiOn = null;
+
+  function show(screen) {
+    $$('[data-screen]').forEach(p => { p.hidden = p.dataset.screen !== screen; });
+    $$('[data-page]').forEach(b => {
+      if (b.dataset.page === (screen === 'outfits' ? 'outfits' : 'studio')) b.setAttribute('aria-current', 'page');
+      else b.removeAttribute('aria-current');
+    });
+    $('nav').hidden = Boolean(study);
+  }
+
+  function boardHTML(look) {
+    return SLOTS.map(s => `<div class="slot s-${s}">${look[s] ? `<img src="${byKey[look[s]].img}" alt="${byKey[look[s]].name}">` : (s === 'extra' || s === 'outer' ? '' : '<span class="empty">—</span>')}</div>`).join('');
+  }
+
+  function render() {
+    $('[data-board]').innerHTML = boardHTML(state.look);
+    $$('[data-row]').forEach(row => {
+      const s = row.dataset.row, list = bySlot[s], idx = list.indexOf(state.look[s]);
+      row.querySelector('.wr-value').textContent = state.look[s] ? byKey[state.look[s]].name : 'None';
+      row.querySelector('.wr-count').textContent = `${idx + 1} / ${list.length}`;
+      const lock = row.querySelector('[data-lock]');
+      lock.textContent = state.locks[s] ? 'Locked' : 'Lock';
+      lock.setAttribute('aria-pressed', String(Boolean(state.locks[s])));
+      row.querySelectorAll('[data-step]').forEach(b => { b.disabled = Boolean(state.locks[s]); });
+    });
+    const m = metrics(state.look), t = state.target;
+    const bar = (v, max, tv) => `<div class="bar"><i style="width:${(v / max) * 100}%"></i><b style="left:calc(${(tv / max) * 100}% - 1px)" title="ideal"></b></div>`;
+    $('[data-meter]').innerHTML = `<span>Formality</span>${bar(m.f, 5, t.f)}<span>${m.f.toFixed(1)}/5</span>
+      <span>Warmth</span>${bar(m.w, 3, t.w)}<span>${m.w.toFixed(1)}/3</span>
+      <span>Palette</span><span>${m.accents > 1 ? 'two accent colours compete' : m.accents ? 'one accent colour, balanced' : 'all neutrals'}</span><span>${m.accents > 1 ? '!' : '✓'}</span>`;
+    const isSaved = saved.some(o => SLOTS.every(s => o[s] === state.look[s]));
+    $('[data-save]').textContent = isSaved ? 'Look saved' : 'Save look';
+    $('[data-shuffle]').disabled = SLOTS.every(s => state.locks[s]);
+  }
+
+  // ---- chat ------------------------------------------------------------------
+  function bubble(role, text) {
+    const p = document.createElement('p');
+    p.className = 'bubble'; p.dataset.role = role;
+    const small = document.createElement('small'); small.textContent = role === 'you' ? 'You' : 'Stylist';
+    p.append(small, document.createTextNode(text));
+    $('.messages').append(p);
+    $('.messages').scrollTop = 1e6;
+    return p;
+  }
+
+  // hint = scripted flavour line (the LLM may replace it), facts = what the rule system decided (always shown).
+  async function stylistSay(hint, facts, userText = '') {
+    const p = bubble('stylist', '…');
+    p.classList.add('typing');
+    let text = [hint, facts].filter(Boolean).join(' ');
+    if (aiOn !== false) {
+      try {
+        const ctrl = new AbortController();
+        const timer = setTimeout(() => ctrl.abort(), LLM_TIMEOUT_MS);
+        const res = await fetch('api/stylist', {
+          method: 'POST', headers: { 'Content-Type': 'application/json' }, signal: ctrl.signal,
+          body: JSON.stringify({ hint, facts, user: userText, occasion: state.occasion || state.scene.label, outfit: SLOTS.filter(s => state.look[s]).map(s => byKey[state.look[s]].name) }),
+        });
+        clearTimeout(timer);
+        const data = await res.json();
+        if (data.text) { text = data.text; aiOn = true; } else if (aiOn === null) aiOn = false;
+      } catch { if (aiOn === null) aiOn = false; }
+      $('[data-ai-status]').textContent = aiOn ? 'live AI' : 'scripted';
+    }
+    p.classList.remove('typing');
+    p.lastChild.textContent = text;
+    state.history.push({ role: 'stylist', text });
+    $('.messages').scrollTop = 1e6;
+  }
+
+  function options() {
+    return state.scene.steps[state.step] || FREE_PLAY;
+  }
+
+  function renderReplies() {
+    $('[data-replies]').innerHTML = options().map((o, i) => `<button type="button" data-reply="${i}">${o.label}</button>`).join('');
+  }
+
+  // Apply a garment change, respecting locks. Returns a sentence describing it.
+  function apply(set) {
+    const changed = [], kept = [];
+    Object.entries(set).forEach(([s, k]) => {
+      if (state.look[s] === k) return;
+      if (state.locks[s]) { kept.push(nameOf(state.look[s]).toLowerCase()); return; }
+      state.look[s] = k;
+      changed.push(k ? `the ${byKey[k].name.toLowerCase()}` : `no ${SLOT_LABEL[s].toLowerCase()}`);
+    });
+    const list = a => a.length > 1 ? a.slice(0, -1).join(', ') + ' and ' + a.at(-1) : a[0];
+    let out = changed.length ? `I switched in ${list(changed)}.` : '';
+    if (kept.length) out += ` I left your locked ${list(kept)} alone.`;
+    return out.trim();
+  }
+
+  function runOp(op) {
+    const t = state.target, unlocked = SLOTS.filter(s => !state.locks[s]);
+    if (op === 'rate') return rating(state.look, state.scene.target).text;
+    if (op.startsWith('slot:')) {
+      const s = op.slice(5);
+      if (state.locks[s]) return `Your ${SLOT_LABEL[s].toLowerCase()} is locked, unlock it and I will find another.`;
+      return apply({ [s]: bestFor(s, state.look, t, [state.look[s]]) }) || 'That is already the best match I have.';
+    }
+    if (op === 'surprise') {
+      const set = {};
+      unlocked.forEach(s => {
+        const ranked = bySlot[s].filter(k => k !== state.look[s]).map(k => [k, itemScore(s, k, state.look, t) + Math.random() * 3]).sort((a, b) => b[1] - a[1]);
+        set[s] = ranked[0][0];
+      });
+      return 'Shaking things up. ' + (apply(set) || 'Everything is locked, so nothing moved.');
+    }
+    const shift = { formal: ['f', 1], casual: ['f', -1], warmer: ['w', 1], cooler: ['w', -1] }[op];
+    const [dim, d] = shift;
+    state.target = { ...t, [dim]: Math.max(dim === 'f' ? 1 : 0.5, Math.min(dim === 'f' ? 5 : 3, t[dim] + d)) };
+    // Re-pick the two unlocked slots that move the outfit most towards the new target.
+    // Only candidates that move in the asked direction (e.g. "more formal" never picks a less formal piece).
+    const field = dim === 'f' ? 'formality' : 'warmth';
+    const moves = unlocked.map(s => {
+      const cur = val(state.look[s], field, 0);
+      const wrongWay = bySlot[s].filter(k => Math.sign(val(k, field, 0) - cur) !== d);
+      const k = bestFor(s, state.look, state.target, wrongWay);
+      return k === undefined ? [s, k, 0] : [s, k, itemScore(s, k, state.look, state.target) - itemScore(s, state.look[s], state.look, state.target)];
+    }).filter(m => m[2] > 0).sort((a, b) => b[2] - a[2]).slice(0, 2);
+    const words = { formal: 'Dressing it up.', casual: 'Dressing it down.', warmer: 'Adding warmth.', cooler: 'Making it lighter.' }[op];
+    return `${words} ${apply(Object.fromEntries(moves.map(m => [m[0], m[1]]))) || 'This is already as far as the wardrobe goes in that direction.'}`;
+  }
+
+  function matchText(text) {
+    const t = text.toLowerCase();
+    const opts = options();
+    const hit = opts.find(o => o.label.toLowerCase() === t.replace(/[.!?]+$/, '')) || opts.find(o => o.kw.some(k => t.includes(k)));
+    if (hit) return hit;
+    const rules = [
+      [/\b(formal|dressy|dressier|smart|elegant|fancy|sharp)|\bdress.{0,5}up\b/, 'formal'], [/\b(casual|relax|chill|comfy)|\bdress.{0,5}down\b/, 'casual'],
+      [/\b(warm|cold|rain|winter|freez)/, 'warmer'], [/\b(hot|summer|lighter|cooler|sunny)\b/, 'cooler'], [/\b(surprise|random|wild|crazy|shuffle)/, 'surprise'],
+      [/\b(rate|score)\b|how (do|does) (i|it) look/, 'rate'],
+      [/\b(shoe|sneaker|boot|trainer)/, 'slot:shoes'], [/\b(jacket|coat|blazer|layer)/, 'slot:outer'], [/\b(top|shirt|tee|t-shirt|sweater|jumper|hoodie|knit)s?\b/, 'slot:top'],
+      [/\b(pant|trouser|jean|short|chino|bottom)/, 'slot:bottom'], [/\b(hat|beanie|cap|scarf|watch|glasses|sunglasses|accessor)/, 'slot:extra'],
+    ];
+    const rule = rules.find(([re]) => re.test(t));
+    return rule ? { label: text, op: rule[1], free: true } : null;
+  }
+
+  async function handle(option, userText) {
+    bubble('you', userText);
+    state.history.push({ role: 'you', text: userText });
+    if (study) study.log.chat++;
+    if (!option) {
+      await stylistSay('', "I didn't quite catch that. I can make it more formal or casual, warmer, swap a single piece, or surprise you. Or pick one of the suggestions below.", userText);
+      return;
+    }
+    let hint = option.say || '', facts = option.op ? runOp(option.op) : apply(option.set);
+    if (!facts) [hint, facts] = ['', hint];
+    if (!option.free && state.scene.steps[state.step]) state.step++;
+    render();
+    renderReplies();
+    await stylistSay(hint, facts, userText);
+  }
+
+  // ---- flow ------------------------------------------------------------------
+  function startScene(scene, occasion = '', { solo = false } = {}) {
+    state.scene = scene; state.step = 0; state.target = { ...scene.target }; state.locks = {}; state.occasion = occasion; state.solo = solo; state.history = [];
+    state.look = scene.look ? { ...scene.look } : Object.fromEntries(SLOTS.map(s => [s, bySlot[s][Math.floor(Math.random() * bySlot[s].length)]]));
+    document.querySelector('.studio').classList.toggle('solo', solo);
+    $('.messages').replaceChildren();
+    $('[data-occasion-label]').textContent = scene.label;
+    show('studio');
+    render();
+    if (!solo) {
+      if (occasion) bubble('you', occasion);
+      renderReplies();
+      stylistSay('', scene.intro, occasion);
+    }
+  }
+
+  function sceneFor(text) {
+    return ['dinner', 'interview', 'festival', 'cold', 'casual'].map(k => SCENES[k]).find(s => s.match.test(text)) || SCENES.casual;
+  }
+
+  // Study mode: two tasks, one with the stylist, one solo, order and occasion pairing randomised.
+  function nextTask() {
+    if (study.log) {
+      study.log.secs = Math.round((Date.now() - study.log.t0) / 1000);
+      study.log.rate = rating(state.look, state.scene.target).score;
+      study.log.final = SLOTS.map(s => state.look[s] || '-').join('+');
+      delete study.log.t0;
+      study.tasks.push(study.log);
+    }
+    study.i++;
+    if (study.i >= study.plan.length) {
+      const code = study.tasks.map(t => `${t.cond}:${t.scene}:${t.secs}s:c${t.chat}:m${t.manual}:s${t.shuffle}:l${t.locks}:sv${t.saves}:r${t.rate}:${t.final}`).join(' | ');
+      $('[data-code]').textContent = code;
+      $('[data-form]').href = FORM_URL;
+      show('study-end');
+      return;
+    }
+    const [cond, sceneKey] = study.plan[study.i];
+    const scene = SCENES[sceneKey];
+    study.log = { cond, scene: sceneKey, t0: Date.now(), chat: 0, manual: 0, shuffle: 0, locks: 0, saves: 0 };
+    $('[data-task]').hidden = false;
+    $('[data-task-text]').innerHTML = `<b>Task ${study.i + 1} of 2</b> · Dress for: <b>${scene.label}</b> · ${cond === 'ai' ? 'with the AI stylist (chat on the left)' : 'on your own (wardrobe + shuffle)'}`;
+    startScene(scene, cond === 'ai' ? scene.example : '', { solo: cond === 'solo' });
+  }
+
+  // ---- wiring ------------------------------------------------------------------
+  $('[data-rows]').innerHTML = SLOTS.map(s => `<div class="wr" data-row="${s}">
+    <div class="head"><h2>${SLOT_LABEL[s]}</h2><button type="button" data-lock aria-pressed="false">Lock</button></div>
+    <div class="wr-actions"><button type="button" data-step="-1" aria-label="Previous ${s}">‹</button><span class="wr-value"></span><button type="button" data-step="1" aria-label="Next ${s}">›</button></div>
+    <span class="wr-count"></span></div>`).join('');
+  $('.examples').innerHTML = Object.entries(SCENES).filter(([, s]) => s.example).map(([k, s]) => `<button type="button" data-example="${k}">${s.label}</button>`).join('');
+
+  $('.start-form').addEventListener('submit', e => {
+    e.preventDefault();
+    const text = $('#occasion').value.trim();
+    if (!text) return $('#occasion').focus();
+    startScene(sceneFor(text), text);
+  });
+
+  $('.chat-form').addEventListener('submit', e => {
+    e.preventDefault();
+    const text = $('#msg').value.trim();
+    if (!text) return;
+    $('#msg').value = '';
+    handle(matchText(text), text);
+  });
+
+  document.addEventListener('click', e => {
+    const b = e.target.closest('button');
+    if (!b || b.disabled) return;
+    const row = b.closest('[data-row]');
+    if (b.dataset.example) { $('#occasion').value = SCENES[b.dataset.example].example; $('#occasion').focus(); }
+    else if (b.hasAttribute('data-surprise')) startScene(SCENES.surprise, '');
+    else if (b.dataset.reply) { const o = options()[Number(b.dataset.reply)]; handle(o, o.label); }
+    else if (b.hasAttribute('data-new-look')) { if (study) return; $('#occasion').value = ''; show('start'); }
+    else if (b.dataset.page === 'outfits') {
+      $('[data-saved]').innerHTML = saved.length ? saved.map((o, i) => `<button type="button" data-load="${i}"><span class="look">${boardHTML(o.look)}</span>${o.label}</button>`).join('') : '<p class="note">Save a look in the Studio to see it here.</p>';
+      show('outfits');
+    }
+    else if (b.dataset.page === 'studio') show(state.scene ? 'studio' : 'start');
+    else if (b.hasAttribute('data-load')) { const o = saved[Number(b.dataset.load)]; startScene({ ...o.scene, look: o.look, intro: 'Here is your saved outfit. Want to keep tweaking it?' }, ''); }
+    else if (b.hasAttribute('data-save')) {
+      if (!saved.some(o => SLOTS.every(s => o.look[s] === state.look[s]))) saved.push({ look: { ...state.look }, scene: state.scene, label: state.scene.label });
+      if (study) study.log.saves++;
+      render();
+    }
+    else if (b.hasAttribute('data-shuffle')) {
+      runOp('surprise');
+      if (study) study.log.shuffle++;
+      render();
+    }
+    else if (b.hasAttribute('data-study-next') || b.hasAttribute('data-task-done')) nextTask();
+    else if (b.hasAttribute('data-copy')) navigator.clipboard.writeText($('[data-code]').textContent).then(() => { b.textContent = 'Copied ✓'; });
+    else if (row) {
+      const s = row.dataset.row;
+      if (b.hasAttribute('data-lock')) { state.locks[s] = !state.locks[s]; if (study && state.locks[s]) study.log.locks++; }
+      else if (!state.locks[s]) {
+        const list = bySlot[s], i = list.indexOf(state.look[s]);
+        state.look[s] = list[(i + Number(b.dataset.step) + list.length) % list.length];
+        if (study) study.log.manual++;
+      }
+      render();
+    }
+  });
+
+  if (study) {
+    const conds = Math.random() < 0.5 ? ['ai', 'solo'] : ['solo', 'ai'];
+    const scenes = Math.random() < 0.5 ? ['dinner', 'cold'] : ['cold', 'dinner'];
+    study.plan = conds.map((c, i) => [c, scenes[i]]);
+    show('study-intro');
+  } else show('start');
+})();
+</script>
+</body>
+</html>
