@@ -70,6 +70,72 @@ ITEMS = [
     ("extra", "steel-watch", "Minimal steel watch", 37741, 4, 1, "grey"),
     ("extra", "stripe-scarf", "Striped wool scarf", 38093, 3, 3, "green"),
     ("extra", "black-scarf", "Black ribbed scarf", 37743, 4, 3, "black"),
+    # added Dec 5
+    ("outer", "bomber-jacket", "Navy cotton bomber jacket", 51281, 2, 2, "navy"),
+    ("outer", "trench-coat", "Khaki trench coat", 80657, 4, 2, "brown"),
+    ("top", "white-linen-shirt", "White linen shirt", 85295, 2, 1, "white"),
+    ("top", "navy-cardigan", "Navy shawl-collar cardigan", 58135, 3, 3, "navy"),
+    ("top", "navy-casual-shirt", "Navy button-down shirt", 57449, 2, 1, "navy"),
+    ("bottom", "black-cargo", "Black cargo trousers", 84359, 2, 2, "black"),
+    ("bottom", "white-trousers", "White chino trousers", 73932, 3, 2, "white"),
+    ("bottom", "khaki-chinos", "Khaki pleated chinos", 66909, 2, 2, "brown"),
+    ("shoes", "navy-loafers", "Navy suede penny loafers", 68148, 3, 1, "navy"),
+    ("shoes", "navy-running", "Navy running sneakers", 80108, 1, 1, "navy"),
+    ("extra", "black-backpack", "Black canvas backpack", 80547, 1, 1, "black"),
+    ("extra", "bucket-hat", "Khaki bucket hat", 65052, 1, 1, "green"),
+]
+
+
+# Women's wardrobe, same format (keys prefixed "w-").
+WOMEN = [
+    ("outer", "w-trench-coat", "Beige trench coat", 14511, 4, 2, "brown"),
+    ("outer", "w-camel-coat", "Camel wool coat", 76138, 4, 3, "brown"),
+    ("outer", "w-black-coat", "Black belted wool coat", 14610, 5, 3, "black"),
+    ("outer", "w-rain-jacket", "Black waterproof rain jacket", 53467, 1, 2, "black"),
+    ("outer", "w-leather-jacket", "Black leather biker jacket", 69509, 3, 2, "black"),
+    ("outer", "w-denim-jacket", "Light denim jacket", 80090, 2, 2, "blue"),
+    ("outer", "w-navy-blazer", "Navy blazer", 6446, 4, 1, "navy"),
+    ("outer", "w-black-blazer", "Black blazer", 629, 4, 1, "black"),
+    ("outer", "w-grey-cardigan", "Grey cardigan", 9738, 2, 2, "grey"),
+    ("top", "w-white-blouse", "White blouse", 30368, 4, 1, "white"),
+    ("top", "w-olive-blouse", "Olive silk blouse", 81395, 3, 1, "green"),
+    ("top", "w-navy-tee", "Navy v-neck tee", 73243, 1, 1, "navy"),
+    ("top", "w-striped-tee", "Black striped tee", 13119, 2, 1, "black"),
+    ("top", "w-denim-shirt", "Denim shirt", 23869, 2, 1, "blue"),
+    ("top", "w-black-turtleneck", "Black fine-knit turtleneck", 75782, 4, 2, "black"),
+    ("top", "w-grey-cable-knit", "Grey cable-knit turtleneck", 70561, 2, 3, "grey"),
+    ("top", "w-red-jumper", "Red knit jumper", 67256, 2, 3, "red"),
+    ("top", "w-beige-turtleneck", "Beige turtleneck", 59779, 3, 2, "brown"),
+    ("bottom", "w-dark-jeans", "Dark skinny jeans", 33430, 2, 2, "navy"),
+    ("bottom", "w-light-jeans", "Light blue skinny jeans", 59337, 1, 2, "blue"),
+    ("bottom", "w-white-jeans", "White jeans", 92977, 2, 1, "white"),
+    ("bottom", "w-black-trousers", "Black tailored trousers", 12901, 4, 2, "black"),
+    ("bottom", "w-brown-pants", "Tan skinny trousers", 28576, 3, 2, "brown"),
+    ("bottom", "w-navy-pleated-skirt", "Navy pleated midi skirt", 80112, 4, 1, "navy"),
+    ("bottom", "w-white-skirt", "White full skirt", 38429, 3, 1, "white"),
+    ("bottom", "w-burgundy-skirt", "Burgundy midi skirt", 68217, 3, 2, "red"),
+    ("bottom", "w-navy-shorts", "Navy chino shorts", 72951, 2, 1, "navy"),
+    ("bottom", "w-olive-shorts", "Olive cuffed shorts", 80459, 1, 1, "green"),
+    ("shoes", "w-white-canvas", "White canvas sneakers", 8298, 1, 1, "white"),
+    ("shoes", "w-white-leather-sneakers", "White leather sneakers", 76993, 2, 1, "white"),
+    ("shoes", "w-black-pumps", "Black suede pumps", 57378, 4, 1, "black"),
+    ("shoes", "w-black-flats", "Black ankle-tie flats", 51934, 3, 1, "black"),
+    ("shoes", "w-red-loafers", "Red penny loafers", 21672, 3, 1, "red"),
+    ("shoes", "w-black-sandals", "Black block-heel sandals", 56242, 3, 1, "black"),
+    ("shoes", "w-tan-sandals", "Tan strappy sandals", 42161, 1, 1, "brown"),
+    ("shoes", "w-ankle-boots", "Black leather ankle boots", 32223, 3, 2, "black"),
+    ("shoes", "w-knee-boots", "Brown leather knee boots", 33072, 3, 3, "brown"),
+    ("shoes", "w-green-wellies", "Green rain boots", 63083, 1, 3, "green"),
+    ("extra", "w-navy-handbag", "Navy structured handbag", 55382, 4, 1, "navy"),
+    ("extra", "w-white-tote", "White tote bag", 51749, 2, 1, "white"),
+    ("extra", "w-brown-backpack", "Brown buckle backpack", 20594, 2, 1, "brown"),
+    ("extra", "w-straw-hat", "Straw fedora hat", 23929, 1, 1, "brown"),
+    ("extra", "w-camel-scarf", "Camel wool scarf", 68571, 2, 3, "brown"),
+    ("extra", "w-navy-scarf", "Navy windowpane scarf", 74990, 2, 3, "navy"),
+    ("extra", "w-burgundy-scarf", "Burgundy knit scarf", 92034, 2, 3, "red"),
+    ("extra", "w-sunglasses", "Black round sunglasses", 10956, 2, 1, "black"),
+    ("extra", "w-watch", "Gold and black leather watch", 20182, 4, 1, "brown"),
+    ("extra", "w-gold-necklace", "Gold layered necklace", 56479, 3, 1, "brown"),
 ]
 
 
@@ -80,7 +146,7 @@ def row(index, tries=5):
         except Exception:
             if attempt == tries - 1:
                 raise
-            time.sleep(5 * (attempt + 1))
+            time.sleep(15 * (attempt + 1))
 
 
 def _row(index):
@@ -91,17 +157,22 @@ def _row(index):
 
 def main():
     (APP / "img").mkdir(parents=True, exist_ok=True)
+    old = APP / "wardrobe.json"
+    known = {i["key"]: i for i in json.loads(old.read_text(encoding="utf-8"))["items"]} if old.exists() else {}
     items = []
-    for slot, key, name, index, formality, warmth, colour in ITEMS:
-        data = row(index)
+    for gender, (slot, key, name, index, formality, warmth, colour) in [("men", i) for i in ITEMS] + [("women", i) for i in WOMEN]:
         target = APP / "img" / f"{key}.jpg"
+        if key in known and target.exists():  # already downloaded: skip the API (it rate-limits)
+            data = {"item_ID": known[key]["polyvore_id"], "text": known[key]["polyvore_text"]}
+        else:
+            data = row(index)
         if not target.exists():
             with urlopen(data["image"]["src"], timeout=30) as response:
                 image = Image.open(BytesIO(response.read())).convert("RGB")
             image.thumbnail((420, 420))
             image.save(target, quality=85)
         items.append({
-            "key": key, "slot": slot, "name": name, "formality": formality, "warmth": warmth, "colour": colour,
+            "key": key, "gender": gender, "slot": slot, "name": name, "formality": formality, "warmth": warmth, "colour": colour,
             "img": f"img/{key}.jpg", "polyvore_id": data["item_ID"], "polyvore_text": data["text"],
         })
         print("saved", key, flush=True)

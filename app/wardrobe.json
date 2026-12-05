@@ -4,6 +4,7 @@
   "items": [
     {
       "key": "leather-jacket",
+      "gender": "men",
       "slot": "outer",
       "name": "Black leather jacket",
       "formality": 3,
@@ -15,6 +16,7 @@
     },
     {
       "key": "denim-jacket",
+      "gender": "men",
       "slot": "outer",
       "name": "Hooded denim jacket",
       "formality": 2,
@@ -26,6 +28,7 @@
     },
     {
       "key": "suede-varsity",
+      "gender": "men",
       "slot": "outer",
       "name": "Tan suede varsity jacket",
       "formality": 2,
@@ -37,6 +40,7 @@
     },
     {
       "key": "camo-jacket",
+      "gender": "men",
       "slot": "outer",
       "name": "Khaki camo field jacket",
       "formality": 1,
@@ -48,6 +52,7 @@
     },
     {
       "key": "parka",
+      "gender": "men",
       "slot": "outer",
       "name": "Olive parka with fur hood",
       "formality": 1,
@@ -59,6 +64,7 @@
     },
     {
       "key": "navy-blazer",
+      "gender": "men",
       "slot": "outer",
       "name": "Navy blazer",
       "formality": 4,
@@ -70,6 +76,7 @@
     },
     {
       "key": "check-blazer",
+      "gender": "men",
       "slot": "outer",
       "name": "Houndstooth blazer",
       "formality": 4,
@@ -81,6 +88,7 @@
     },
     {
       "key": "grey-overcoat",
+      "gender": "men",
       "slot": "outer",
       "name": "Grey wool overcoat",
       "formality": 5,
@@ -92,6 +100,7 @@
     },
     {
       "key": "duffle-coat",
+      "gender": "men",
       "slot": "outer",
       "name": "Navy shearling duffle coat",
       "formality": 3,
@@ -103,6 +112,7 @@
     },
     {
       "key": "navy-tee",
+      "gender": "men",
       "slot": "top",
       "name": "Navy tee",
       "formality": 1,
@@ -114,6 +124,7 @@
     },
     {
       "key": "striped-tee",
+      "gender": "men",
       "slot": "top",
       "name": "Breton striped tee",
       "formality": 2,
@@ -125,6 +136,7 @@
     },
     {
       "key": "oxford-shirt",
+      "gender": "men",
       "slot": "top",
       "name": "White oxford shirt",
       "formality": 3,
@@ -136,6 +148,7 @@
     },
     {
       "key": "flannel",
+      "gender": "men",
       "slot": "top",
       "name": "Red check flannel shirt",
       "formality": 2,
@@ -147,6 +160,7 @@
     },
     {
       "key": "denim-shirt",
+      "gender": "men",
       "slot": "top",
       "name": "Denim shirt",
       "formality": 2,
@@ -158,6 +172,7 @@
     },
     {
       "key": "dress-shirt",
+      "gender": "men",
       "slot": "top",
       "name": "Crisp white dress shirt",
       "formality": 5,
@@ -169,6 +184,7 @@
     },
     {
       "key": "burgundy-shirt",
+      "gender": "men",
       "slot": "top",
       "name": "Burgundy slim shirt",
       "formality": 4,
@@ -180,6 +196,7 @@
     },
     {
       "key": "camel-knit",
+      "gender": "men",
       "slot": "top",
       "name": "Camel crew knit",
       "formality": 3,
@@ -191,6 +208,7 @@
     },
     {
       "key": "navy-sweater",
+      "gender": "men",
       "slot": "top",
       "name": "Navy V-neck sweater",
       "formality": 3,
@@ -202,6 +220,7 @@
     },
     {
       "key": "black-hoodie",
+      "gender": "men",
       "slot": "top",
       "name": "Black zip hoodie",
       "formality": 1,
@@ -213,6 +232,7 @@
     },
     {
       "key": "green-polo",
+      "gender": "men",
       "slot": "top",
       "name": "Green polo",
       "formality": 2,
@@ -224,6 +244,7 @@
     },
     {
       "key": "dark-jeans",
+      "gender": "men",
       "slot": "bottom",
       "name": "Dark straight jeans",
       "formality": 2,
@@ -235,6 +256,7 @@
     },
     {
       "key": "light-jeans",
+      "gender": "men",
       "slot": "bottom",
       "name": "Light-wash skinny jeans",
       "formality": 1,
@@ -246,6 +268,7 @@
     },
     {
       "key": "black-jeans",
+      "gender": "men",
       "slot": "bottom",
       "name": "Black jeans",
       "formality": 2,
@@ -257,6 +280,7 @@
     },
     {
       "key": "olive-chinos",
+      "gender": "men",
       "slot": "bottom",
       "name": "Olive utility chinos",
       "formality": 2,
@@ -268,6 +292,7 @@
     },
     {
       "key": "rust-chinos",
+      "gender": "men",
       "slot": "bottom",
       "name": "Rust chinos",
       "formality": 2,
@@ -279,6 +304,7 @@
     },
     {
       "key": "check-trousers",
+      "gender": "men",
       "slot": "bottom",
       "name": "Charcoal check trousers",
       "formality": 4,
@@ -290,6 +316,7 @@
     },
     {
       "key": "navy-trousers",
+      "gender": "men",
       "slot": "bottom",
       "name": "Navy pleated wool trousers",
       "formality": 5,
@@ -301,6 +328,7 @@
     },
     {
       "key": "black-trousers",
+      "gender": "men",
       "slot": "bottom",
       "name": "Black slim trousers",
       "formality": 4,
@@ -312,6 +340,7 @@
     },
     {
       "key": "chino-shorts",
+      "gender": "men",
       "slot": "bottom",
       "name": "Khaki chino shorts",
       "formality": 1,
@@ -323,6 +352,7 @@
     },
     {
       "key": "denim-shorts",
+      "gender": "men",
       "slot": "bottom",
       "name": "Frayed denim shorts",
       "formality": 1,
@@ -334,6 +364,7 @@
     },
     {
       "key": "white-lowtops",
+      "gender": "men",
       "slot": "shoes",
       "name": "White canvas low-tops",
       "formality": 1,
@@ -345,6 +376,7 @@
     },
     {
       "key": "old-skool",
+      "gender": "men",
       "slot": "shoes",
       "name": "Black skate shoes",
       "formality": 1,
@@ -356,6 +388,7 @@
     },
     {
       "key": "black-hightops",
+      "gender": "men",
       "slot": "shoes",
       "name": "Black canvas high-tops",
       "formality": 1,
@@ -367,6 +400,7 @@
     },
     {
       "key": "maroon-hightops",
+      "gender": "men",
       "slot": "shoes",
       "name": "Maroon suede high-tops",
       "formality": 2,
@@ -378,6 +412,7 @@
     },
     {
       "key": "camel-derbies",
+      "gender": "men",
       "slot": "shoes",
       "name": "Camel suede derbies",
       "formality": 3,
@@ -389,6 +424,7 @@
     },
     {
       "key": "black-derbies",
+      "gender": "men",
       "slot": "shoes",
       "name": "Black leather derbies",
       "formality": 5,
@@ -400,6 +436,7 @@
     },
     {
       "key": "brown-derbies",
+      "gender": "men",
       "slot": "shoes",
       "name": "Brown dress shoes",
       "formality": 4,
@@ -411,6 +448,7 @@
     },
     {
       "key": "work-boots",
+      "gender": "men",
       "slot": "shoes",
       "name": "Brown lace-up boots",
       "formality": 2,
@@ -422,6 +460,7 @@
     },
     {
       "key": "suede-boots",
+      "gender": "men",
       "slot": "shoes",
       "name": "Navy suede chukka boots",
       "formality": 3,
@@ -433,6 +472,7 @@
     },
     {
       "key": "chelsea-boots",
+      "gender": "men",
       "slot": "shoes",
       "name": "Black Chelsea boots",
       "formality": 3,
@@ -444,6 +484,7 @@
     },
     {
       "key": "black-beanie",
+      "gender": "men",
       "slot": "extra",
       "name": "Black slouchy beanie",
       "formality": 1,
@@ -455,6 +496,7 @@
     },
     {
       "key": "olive-beanie",
+      "gender": "men",
       "slot": "extra",
       "name": "Olive knit beanie",
       "formality": 1,
@@ -466,6 +508,7 @@
     },
     {
       "key": "cap",
+      "gender": "men",
       "slot": "extra",
       "name": "Pinstripe snapback",
       "formality": 1,
@@ -477,6 +520,7 @@
     },
     {
       "key": "wayfarers",
+      "gender": "men",
       "slot": "extra",
       "name": "Black sunglasses",
       "formality": 2,
@@ -488,6 +532,7 @@
     },
     {
       "key": "tortoise-shades",
+      "gender": "men",
       "slot": "extra",
       "name": "Tortoiseshell sunglasses",
       "formality": 3,
@@ -499,6 +544,7 @@
     },
     {
       "key": "burgundy-watch",
+      "gender": "men",
       "slot": "extra",
       "name": "Burgundy leather watch",
       "formality": 4,
@@ -510,6 +556,7 @@
     },
     {
       "key": "steel-watch",
+      "gender": "men",
       "slot": "extra",
       "name": "Minimal steel watch",
       "formality": 4,
@@ -521,6 +568,7 @@
     },
     {
       "key": "stripe-scarf",
+      "gender": "men",
       "slot": "extra",
       "name": "Striped wool scarf",
       "formality": 3,
@@ -532,6 +580,7 @@
     },
     {
       "key": "black-scarf",
+      "gender": "men",
       "slot": "extra",
       "name": "Black ribbed scarf",
       "formality": 4,
@@ -540,6 +589,726 @@
       "img": "img/black-scarf.jpg",
       "polyvore_id": "190879810_7",
       "polyvore_text": "boss men's ribbed fringed scarf black"
+    },
+    {
+      "key": "bomber-jacket",
+      "gender": "men",
+      "slot": "outer",
+      "name": "Navy cotton bomber jacket",
+      "formality": 2,
+      "warmth": 2,
+      "colour": "navy",
+      "img": "img/bomber-jacket.jpg",
+      "polyvore_id": "203697475_6",
+      "polyvore_text": "men's made cotton bomber jacket navy"
+    },
+    {
+      "key": "trench-coat",
+      "gender": "men",
+      "slot": "outer",
+      "name": "Khaki trench coat",
+      "formality": 4,
+      "warmth": 2,
+      "colour": "brown",
+      "img": "img/trench-coat.jpg",
+      "polyvore_id": "215713358_3",
+      "polyvore_text": "banana republic men khaki trench coat"
+    },
+    {
+      "key": "white-linen-shirt",
+      "gender": "men",
+      "slot": "top",
+      "name": "White linen shirt",
+      "formality": 2,
+      "warmth": 1,
+      "colour": "white",
+      "img": "img/white-linen-shirt.jpg",
+      "polyvore_id": "216444481_1",
+      "polyvore_text": "stone rose white pastel linen button shirt"
+    },
+    {
+      "key": "navy-cardigan",
+      "gender": "men",
+      "slot": "top",
+      "name": "Navy shawl-collar cardigan",
+      "formality": 3,
+      "warmth": 3,
+      "colour": "navy",
+      "img": "img/navy-cardigan.jpg",
+      "polyvore_id": "207907486_1",
+      "polyvore_text": "topman navy twist cardigan"
+    },
+    {
+      "key": "navy-casual-shirt",
+      "gender": "men",
+      "slot": "top",
+      "name": "Navy button-down shirt",
+      "formality": 2,
+      "warmth": 1,
+      "colour": "navy",
+      "img": "img/navy-casual-shirt.jpg",
+      "polyvore_id": "207572109_1",
+      "polyvore_text": "casual linen solid color long sleeve dress shirt men"
+    },
+    {
+      "key": "black-cargo",
+      "gender": "men",
+      "slot": "bottom",
+      "name": "Black cargo trousers",
+      "formality": 2,
+      "warmth": 2,
+      "colour": "black",
+      "img": "img/black-cargo.jpg",
+      "polyvore_id": "216309272_1",
+      "polyvore_text": "straight leg solid color zipper fly cargo pants men"
+    },
+    {
+      "key": "white-trousers",
+      "gender": "men",
+      "slot": "bottom",
+      "name": "White chino trousers",
+      "formality": 3,
+      "warmth": 2,
+      "colour": "white",
+      "img": "img/white-trousers.jpg",
+      "polyvore_id": "214434916_2",
+      "polyvore_text": "tommy hilfiger men's chino twill trousers"
+    },
+    {
+      "key": "khaki-chinos",
+      "gender": "men",
+      "slot": "bottom",
+      "name": "Khaki pleated chinos",
+      "formality": 2,
+      "warmth": 2,
+      "colour": "brown",
+      "img": "img/khaki-chinos.jpg",
+      "polyvore_id": "212278415_2",
+      "polyvore_text": "pure cotton pleated front pure cotton chino khaki"
+    },
+    {
+      "key": "navy-loafers",
+      "gender": "men",
+      "slot": "shoes",
+      "name": "Navy suede penny loafers",
+      "formality": 3,
+      "warmth": 1,
+      "colour": "navy",
+      "img": "img/navy-loafers.jpg",
+      "polyvore_id": "212659251_7",
+      "polyvore_text": "mango man suede penny loafers"
+    },
+    {
+      "key": "navy-running",
+      "gender": "men",
+      "slot": "shoes",
+      "name": "Navy running sneakers",
+      "formality": 1,
+      "warmth": 1,
+      "colour": "navy",
+      "img": "img/navy-running.jpg",
+      "polyvore_id": "215623503_7",
+      "polyvore_text": "nike men's running shoes"
+    },
+    {
+      "key": "black-backpack",
+      "gender": "men",
+      "slot": "extra",
+      "name": "Black canvas backpack",
+      "formality": 1,
+      "warmth": 1,
+      "colour": "black",
+      "img": "img/black-backpack.jpg",
+      "polyvore_id": "215693517_5",
+      "polyvore_text": "backpack black"
+    },
+    {
+      "key": "bucket-hat",
+      "gender": "men",
+      "slot": "extra",
+      "name": "Khaki bucket hat",
+      "formality": 1,
+      "warmth": 1,
+      "colour": "green",
+      "img": "img/bucket-hat.jpg",
+      "polyvore_id": "211472731_6",
+      "polyvore_text": "khaki beige cotton wide bucket hat cord"
+    },
+    {
+      "key": "w-trench-coat",
+      "gender": "women",
+      "slot": "outer",
+      "name": "Beige trench coat",
+      "formality": 4,
+      "warmth": 2,
+      "colour": "brown",
+      "img": "img/w-trench-coat.jpg",
+      "polyvore_id": "136402713_2",
+      "polyvore_text": "uniqlo women trench coat"
+    },
+    {
+      "key": "w-camel-coat",
+      "gender": "women",
+      "slot": "outer",
+      "name": "Camel wool coat",
+      "formality": 4,
+      "warmth": 3,
+      "colour": "brown",
+      "img": "img/w-camel-coat.jpg",
+      "polyvore_id": "214914225_1",
+      "polyvore_text": "lands end women's wool coat"
+    },
+    {
+      "key": "w-black-coat",
+      "gender": "women",
+      "slot": "outer",
+      "name": "Black belted wool coat",
+      "formality": 5,
+      "warmth": 3,
+      "colour": "black",
+      "img": "img/w-black-coat.jpg",
+      "polyvore_id": "136755449_2",
+      "polyvore_text": "relaxed wool coat"
+    },
+    {
+      "key": "w-rain-jacket",
+      "gender": "women",
+      "slot": "outer",
+      "name": "Black waterproof rain jacket",
+      "formality": 1,
+      "warmth": 2,
+      "colour": "black",
+      "img": "img/w-rain-jacket.jpg",
+      "polyvore_id": "205211881_2",
+      "polyvore_text": "north face women's hooded rain jacket"
+    },
+    {
+      "key": "w-leather-jacket",
+      "gender": "women",
+      "slot": "outer",
+      "name": "Black leather biker jacket",
+      "formality": 3,
+      "warmth": 2,
+      "colour": "black",
+      "img": "img/w-leather-jacket.jpg",
+      "polyvore_id": "213100564_2",
+      "polyvore_text": "iro women's moto black leather jacket"
+    },
+    {
+      "key": "w-denim-jacket",
+      "gender": "women",
+      "slot": "outer",
+      "name": "Light denim jacket",
+      "formality": 2,
+      "warmth": 2,
+      "colour": "blue",
+      "img": "img/w-denim-jacket.jpg",
+      "polyvore_id": "215621008_2",
+      "polyvore_text": "gap women long denim jacket"
+    },
+    {
+      "key": "w-navy-blazer",
+      "gender": "women",
+      "slot": "outer",
+      "name": "Navy blazer",
+      "formality": 4,
+      "warmth": 1,
+      "colour": "navy",
+      "img": "img/w-navy-blazer.jpg",
+      "polyvore_id": "117098194_2",
+      "polyvore_text": "women's plus size long sleeve tailored blazer"
+    },
+    {
+      "key": "w-black-blazer",
+      "gender": "women",
+      "slot": "outer",
+      "name": "Black blazer",
+      "formality": 4,
+      "warmth": 1,
+      "colour": "black",
+      "img": "img/w-black-blazer.jpg",
+      "polyvore_id": "101752035_7",
+      "polyvore_text": "casual collarless faux pocket embellished puff blazer women"
+    },
+    {
+      "key": "w-grey-cardigan",
+      "gender": "women",
+      "slot": "outer",
+      "name": "Grey cardigan",
+      "formality": 2,
+      "warmth": 2,
+      "colour": "grey",
+      "img": "img/w-grey-cardigan.jpg",
+      "polyvore_id": "124682638_2",
+      "polyvore_text": "women's cashmere blend cardigan sweater assorted colors"
+    },
+    {
+      "key": "w-white-blouse",
+      "gender": "women",
+      "slot": "top",
+      "name": "White blouse",
+      "formality": 4,
+      "warmth": 1,
+      "colour": "white",
+      "img": "img/w-white-blouse.jpg",
+      "polyvore_id": "177771653_1",
+      "polyvore_text": "uniqlo women long sleeve blouse"
+    },
+    {
+      "key": "w-olive-blouse",
+      "gender": "women",
+      "slot": "top",
+      "name": "Olive silk blouse",
+      "formality": 3,
+      "warmth": 1,
+      "colour": "green",
+      "img": "img/w-olive-blouse.jpg",
+      "polyvore_id": "215867438_1",
+      "polyvore_text": "women long sleeve blouse"
+    },
+    {
+      "key": "w-navy-tee",
+      "gender": "women",
+      "slot": "top",
+      "name": "Navy v-neck tee",
+      "formality": 1,
+      "warmth": 1,
+      "colour": "navy",
+      "img": "img/w-navy-tee.jpg",
+      "polyvore_id": "214304564_1",
+      "polyvore_text": "women's pocket t-shirt"
+    },
+    {
+      "key": "w-striped-tee",
+      "gender": "women",
+      "slot": "top",
+      "name": "Black striped tee",
+      "formality": 2,
+      "warmth": 1,
+      "colour": "black",
+      "img": "img/w-striped-tee.jpg",
+      "polyvore_id": "132790154_1",
+      "polyvore_text": "proenza schouler striped tee"
+    },
+    {
+      "key": "w-denim-shirt",
+      "gender": "women",
+      "slot": "top",
+      "name": "Denim shirt",
+      "formality": 2,
+      "warmth": 1,
+      "colour": "blue",
+      "img": "img/w-denim-shirt.jpg",
+      "polyvore_id": "164393640_1",
+      "polyvore_text": "new look denim shirt"
+    },
+    {
+      "key": "w-black-turtleneck",
+      "gender": "women",
+      "slot": "top",
+      "name": "Black fine-knit turtleneck",
+      "formality": 4,
+      "warmth": 2,
+      "colour": "black",
+      "img": "img/w-black-turtleneck.jpg",
+      "polyvore_id": "214835350_1",
+      "polyvore_text": "women's j.crew turtleneck sweater"
+    },
+    {
+      "key": "w-grey-cable-knit",
+      "gender": "women",
+      "slot": "top",
+      "name": "Grey cable-knit turtleneck",
+      "formality": 2,
+      "warmth": 3,
+      "colour": "grey",
+      "img": "img/w-grey-cable-knit.jpg",
+      "polyvore_id": "213450214_1",
+      "polyvore_text": "women's j.crew cambridge cable turtleneck sweater"
+    },
+    {
+      "key": "w-red-jumper",
+      "gender": "women",
+      "slot": "top",
+      "name": "Red knit jumper",
+      "formality": 2,
+      "warmth": 3,
+      "colour": "red",
+      "img": "img/w-red-jumper.jpg",
+      "polyvore_id": "212381804_1",
+      "polyvore_text": "crewneck knit sweater"
+    },
+    {
+      "key": "w-beige-turtleneck",
+      "gender": "women",
+      "slot": "top",
+      "name": "Beige turtleneck",
+      "formality": 3,
+      "warmth": 2,
+      "colour": "brown",
+      "img": "img/w-beige-turtleneck.jpg",
+      "polyvore_id": "208717543_1",
+      "polyvore_text": "cashmere turtleneck"
+    },
+    {
+      "key": "w-dark-jeans",
+      "gender": "women",
+      "slot": "bottom",
+      "name": "Dark skinny jeans",
+      "formality": 2,
+      "warmth": 2,
+      "colour": "navy",
+      "img": "img/w-dark-jeans.jpg",
+      "polyvore_id": "183846808_3",
+      "polyvore_text": "women's hudson jeans skinny jeans"
+    },
+    {
+      "key": "w-light-jeans",
+      "gender": "women",
+      "slot": "bottom",
+      "name": "Light blue skinny jeans",
+      "formality": 1,
+      "warmth": 2,
+      "colour": "blue",
+      "img": "img/w-light-jeans.jpg",
+      "polyvore_id": "208467199_3",
+      "polyvore_text": "uniqlo women ultra stretch jeans"
+    },
+    {
+      "key": "w-white-jeans",
+      "gender": "women",
+      "slot": "bottom",
+      "name": "White jeans",
+      "formality": 2,
+      "warmth": 1,
+      "colour": "white",
+      "img": "img/w-white-jeans.jpg",
+      "polyvore_id": "216947464_2",
+      "polyvore_text": "women's barbour essential cropped trousers white"
+    },
+    {
+      "key": "w-black-trousers",
+      "gender": "women",
+      "slot": "bottom",
+      "name": "Black tailored trousers",
+      "formality": 4,
+      "warmth": 2,
+      "colour": "black",
+      "img": "img/w-black-trousers.jpg",
+      "polyvore_id": "132367244_3",
+      "polyvore_text": "tuxedo trousers"
+    },
+    {
+      "key": "w-brown-pants",
+      "gender": "women",
+      "slot": "bottom",
+      "name": "Tan skinny trousers",
+      "formality": 3,
+      "warmth": 2,
+      "colour": "brown",
+      "img": "img/w-brown-pants.jpg",
+      "polyvore_id": "174762890_2",
+      "polyvore_text": "h&m trousers"
+    },
+    {
+      "key": "w-navy-pleated-skirt",
+      "gender": "women",
+      "slot": "bottom",
+      "name": "Navy pleated midi skirt",
+      "formality": 4,
+      "warmth": 1,
+      "colour": "navy",
+      "img": "img/w-navy-pleated-skirt.jpg",
+      "polyvore_id": "215626599_2",
+      "polyvore_text": "pleated midi skirt"
+    },
+    {
+      "key": "w-white-skirt",
+      "gender": "women",
+      "slot": "bottom",
+      "name": "White full skirt",
+      "formality": 3,
+      "warmth": 1,
+      "colour": "white",
+      "img": "img/w-white-skirt.jpg",
+      "polyvore_id": "191821836_3",
+      "polyvore_text": "pleated lace midi skirt g"
+    },
+    {
+      "key": "w-burgundy-skirt",
+      "gender": "women",
+      "slot": "bottom",
+      "name": "Burgundy midi skirt",
+      "formality": 3,
+      "warmth": 2,
+      "colour": "red",
+      "img": "img/w-burgundy-skirt.jpg",
+      "polyvore_id": "212682022_2",
+      "polyvore_text": "pink midi pleated skirt"
+    },
+    {
+      "key": "w-navy-shorts",
+      "gender": "women",
+      "slot": "bottom",
+      "name": "Navy chino shorts",
+      "formality": 2,
+      "warmth": 1,
+      "colour": "navy",
+      "img": "img/w-navy-shorts.jpg",
+      "polyvore_id": "214217327_4",
+      "polyvore_text": "women’s barbour shorts navy"
+    },
+    {
+      "key": "w-olive-shorts",
+      "gender": "women",
+      "slot": "bottom",
+      "name": "Olive cuffed shorts",
+      "formality": 1,
+      "warmth": 1,
+      "colour": "green",
+      "img": "img/w-olive-shorts.jpg",
+      "polyvore_id": "215670482_3",
+      "polyvore_text": "women's topshop utility shorts"
+    },
+    {
+      "key": "w-white-canvas",
+      "gender": "women",
+      "slot": "shoes",
+      "name": "White canvas sneakers",
+      "formality": 1,
+      "warmth": 1,
+      "colour": "white",
+      "img": "img/w-white-canvas.jpg",
+      "polyvore_id": "121252725_3",
+      "polyvore_text": "converse women's star sneakers"
+    },
+    {
+      "key": "w-white-leather-sneakers",
+      "gender": "women",
+      "slot": "shoes",
+      "name": "White leather sneakers",
+      "formality": 2,
+      "warmth": 1,
+      "colour": "white",
+      "img": "img/w-white-leather-sneakers.jpg",
+      "polyvore_id": "215100267_4",
+      "polyvore_text": "lacoste women's sneakers"
+    },
+    {
+      "key": "w-black-pumps",
+      "gender": "women",
+      "slot": "shoes",
+      "name": "Black suede pumps",
+      "formality": 4,
+      "warmth": 1,
+      "colour": "black",
+      "img": "img/w-black-pumps.jpg",
+      "polyvore_id": "207546825_5",
+      "polyvore_text": "women's women's high-heeled pumps"
+    },
+    {
+      "key": "w-black-flats",
+      "gender": "women",
+      "slot": "shoes",
+      "name": "Black ankle-tie flats",
+      "formality": 3,
+      "warmth": 1,
+      "colour": "black",
+      "img": "img/w-black-flats.jpg",
+      "polyvore_id": "204074652_4",
+      "polyvore_text": "gianvito ballet flats"
+    },
+    {
+      "key": "w-red-loafers",
+      "gender": "women",
+      "slot": "shoes",
+      "name": "Red penny loafers",
+      "formality": 3,
+      "warmth": 1,
+      "colour": "red",
+      "img": "img/w-red-loafers.jpg",
+      "polyvore_id": "156326864_3",
+      "polyvore_text": "tod's women suede loafers"
+    },
+    {
+      "key": "w-black-sandals",
+      "gender": "women",
+      "slot": "shoes",
+      "name": "Black block-heel sandals",
+      "formality": 3,
+      "warmth": 1,
+      "colour": "black",
+      "img": "img/w-black-sandals.jpg",
+      "polyvore_id": "207039610_4",
+      "polyvore_text": "sandals women's sandals choies"
+    },
+    {
+      "key": "w-tan-sandals",
+      "gender": "women",
+      "slot": "shoes",
+      "name": "Tan strappy sandals",
+      "formality": 1,
+      "warmth": 1,
+      "colour": "brown",
+      "img": "img/w-tan-sandals.jpg",
+      "polyvore_id": "195631903_3",
+      "polyvore_text": "women's slide sandals"
+    },
+    {
+      "key": "w-ankle-boots",
+      "gender": "women",
+      "slot": "shoes",
+      "name": "Black leather ankle boots",
+      "formality": 3,
+      "warmth": 2,
+      "colour": "black",
+      "img": "img/w-ankle-boots.jpg",
+      "polyvore_id": "181645918_4",
+      "polyvore_text": "chloé women's ankle boots"
+    },
+    {
+      "key": "w-knee-boots",
+      "gender": "women",
+      "slot": "shoes",
+      "name": "Brown leather knee boots",
+      "formality": 3,
+      "warmth": 3,
+      "colour": "brown",
+      "img": "img/w-knee-boots.jpg",
+      "polyvore_id": "183113460_3",
+      "polyvore_text": "knee-high boots"
+    },
+    {
+      "key": "w-green-wellies",
+      "gender": "women",
+      "slot": "shoes",
+      "name": "Green rain boots",
+      "formality": 1,
+      "warmth": 3,
+      "colour": "green",
+      "img": "img/w-green-wellies.jpg",
+      "polyvore_id": "210428633_4",
+      "polyvore_text": "women's hunter original tall rain boot"
+    },
+    {
+      "key": "w-navy-handbag",
+      "gender": "women",
+      "slot": "extra",
+      "name": "Navy structured handbag",
+      "formality": 4,
+      "warmth": 1,
+      "colour": "navy",
+      "img": "img/w-navy-handbag.jpg",
+      "polyvore_id": "206440830_4",
+      "polyvore_text": "women's satchel handbag"
+    },
+    {
+      "key": "w-white-tote",
+      "gender": "women",
+      "slot": "extra",
+      "name": "White tote bag",
+      "formality": 2,
+      "warmth": 1,
+      "colour": "white",
+      "img": "img/w-white-tote.jpg",
+      "polyvore_id": "203955931_3",
+      "polyvore_text": "lacoste women's vertical tote bag"
+    },
+    {
+      "key": "w-brown-backpack",
+      "gender": "women",
+      "slot": "extra",
+      "name": "Brown buckle backpack",
+      "formality": 2,
+      "warmth": 1,
+      "colour": "brown",
+      "img": "img/w-brown-backpack.jpg",
+      "polyvore_id": "153964785_5",
+      "polyvore_text": "women's vertical buckles backpack handbag"
+    },
+    {
+      "key": "w-straw-hat",
+      "gender": "women",
+      "slot": "extra",
+      "name": "Straw fedora hat",
+      "formality": 1,
+      "warmth": 1,
+      "colour": "brown",
+      "img": "img/w-straw-hat.jpg",
+      "polyvore_id": "164441992_8",
+      "polyvore_text": "women's topshop floppy straw hat"
+    },
+    {
+      "key": "w-camel-scarf",
+      "gender": "women",
+      "slot": "extra",
+      "name": "Camel wool scarf",
+      "formality": 2,
+      "warmth": 3,
+      "colour": "brown",
+      "img": "img/w-camel-scarf.jpg",
+      "polyvore_id": "212762720_7",
+      "polyvore_text": "women's knit scarf"
+    },
+    {
+      "key": "w-navy-scarf",
+      "gender": "women",
+      "slot": "extra",
+      "name": "Navy windowpane scarf",
+      "formality": 2,
+      "warmth": 3,
+      "colour": "navy",
+      "img": "img/w-navy-scarf.jpg",
+      "polyvore_id": "214665750_6",
+      "polyvore_text": "barneys new york women's scarf"
+    },
+    {
+      "key": "w-burgundy-scarf",
+      "gender": "women",
+      "slot": "extra",
+      "name": "Burgundy knit scarf",
+      "formality": 2,
+      "warmth": 3,
+      "colour": "red",
+      "img": "img/w-burgundy-scarf.jpg",
+      "polyvore_id": "216903226_7",
+      "polyvore_text": "purple women's jersey scarf"
+    },
+    {
+      "key": "w-sunglasses",
+      "gender": "women",
+      "slot": "extra",
+      "name": "Black round sunglasses",
+      "formality": 2,
+      "warmth": 1,
+      "colour": "black",
+      "img": "img/w-sunglasses.jpg",
+      "polyvore_id": "127708246_4",
+      "polyvore_text": "women's sunglasses"
+    },
+    {
+      "key": "w-watch",
+      "gender": "women",
+      "slot": "extra",
+      "name": "Gold and black leather watch",
+      "formality": 4,
+      "warmth": 1,
+      "colour": "brown",
+      "img": "img/w-watch.jpg",
+      "polyvore_id": "152952950_4",
+      "polyvore_text": "women's watch"
+    },
+    {
+      "key": "w-gold-necklace",
+      "gender": "women",
+      "slot": "extra",
+      "name": "Gold layered necklace",
+      "formality": 3,
+      "warmth": 1,
+      "colour": "brown",
+      "img": "img/w-gold-necklace.jpg",
+      "polyvore_id": "207205898_6",
+      "polyvore_text": "women's embellished necklace"
     }
   ]
 }

@@ -30,8 +30,9 @@ SYSTEM = (
 
 GARMENTS = r"blazer|jacket|overcoat|coat|parka|shirt|oxford|tee|t-shirt|sweater|knit|jumper|hoodie|polo|jeans|" \
            r"denim|trousers|chinos|shorts|shoes|derbies|boots|chukkas|high-tops|low-tops|sneakers|trainers|beanie|" \
-           r"cap|scarf|watch|sunglasses|hat|leather|suede|wool"
-COLOURS = r"black|white|navy|grey|gray|blue|red|green|brown|camel|olive|rust|burgundy|maroon|khaki|tan"
+           r"cap|scarf|watch|sunglasses|hat|leather|suede|wool|skirt|dress|blouse|cardigan|heels|pumps|flats|sandals|loafers|" \
+           r"bag|tote|clutch|purse|earrings|necklace|trench|beret|leggings|tights"
+COLOURS = r"black|white|navy|grey|gray|blue|red|green|brown|camel|olive|rust|burgundy|maroon|khaki|tan|pink|beige|cream"
 
 
 def acceptable(line):

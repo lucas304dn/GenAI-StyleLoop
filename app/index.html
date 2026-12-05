@@ -110,7 +110,12 @@
     <div class="row-flex"><button type="button" data-copy>Copy code</button><a data-form target="_blank" rel="noopener"><button type="button" class="primary">Open questionnaire →</button></a></div>
   </section>
 
-  <section class="center" data-screen="start">
+  <section class="center" data-screen="gender">
+    <h1>Whose wardrobe?</h1>
+    <div class="row-flex"><button type="button" class="primary" data-gender="men">Men's wardrobe</button><button type="button" class="primary" data-gender="women">Women's wardrobe</button></div>
+  </section>
+
+  <section class="center" data-screen="start" hidden>
     <h1>Build your own outfit</h1>
     <p class="lede">Tell the stylist where you're going. Mix pieces from your wardrobe, lock what you love, ask for changes, and save the look that feels like you.</p>
     <form class="start-form">
@@ -177,7 +182,8 @@
   const SLOT_LABEL = { outer: 'Layer', top: 'Top', bottom: 'Bottom', shoes: 'Shoes', extra: 'Extra' };
   const OPTIONAL = new Set(['outer', 'extra']);
   const ACCENTS = new Set(['red', 'green']);
-  const { items } = await (await fetch('wardrobe.json')).json();
+  const gender = await new Promise(res => document.querySelectorAll('[data-gender]').forEach(b => b.addEventListener('click', () => res(b.dataset.gender))));
+  const items = (await (await fetch('wardrobe.json')).json()).items.filter(i => (i.gender || 'men') === gender);
   const byKey = Object.fromEntries(items.map(i => [i.key, i]));
   const bySlot = Object.fromEntries(SLOTS.map(s => [s, items.filter(i => i.slot === s).map(i => i.key)]));
   SLOTS.forEach(s => { if (OPTIONAL.has(s)) bySlot[s].unshift(null); });
@@ -187,7 +193,7 @@
   // `op` a rule-based operation, `say` the scripted stylist line (the LLM only rewrites it).
   const R = (label, set, say, kw = []) => ({ label, set, say, kw });
   const OP = (label, op, kw = []) => ({ label, op, kw });
-  const SCENES = {
+  const SCENES_MEN = {
     casual: {
       label: 'Drinks with friends', example: 'Drinks with friends tonight, something casual.',
       match: /friend|drink|bar|pub|casual|night out|party|hang/i, target: { f: 2, w: 2 },
@@ -289,6 +295,109 @@
       ],
     },
   };
+  const SCENES_WOMEN = {
+    casual: {
+      label: 'Drinks with friends', example: 'Drinks with friends tonight, something casual.',
+      match: /friend|drink|bar|pub|casual|night out|party|hang/i, target: { f: 2, w: 2 },
+      look: { outer: null, top: 'w-navy-tee', bottom: 'w-dark-jeans', shoes: 'w-white-canvas', extra: null },
+      intro: 'Easy night out. I started you on a navy v-neck tee, dark skinny jeans and white canvas sneakers: clean, simple, hard to get wrong. Want to push it somewhere?',
+      steps: [
+        [R('Make it a bit edgier', { outer: 'w-leather-jacket', shoes: 'w-ankle-boots' }, 'Edgier it is.', ['edg', 'rock', 'tough', 'cool']),
+         R('Keep it super relaxed', { top: 'w-striped-tee', shoes: 'w-white-leather-sneakers' }, 'Relaxed mode on, comfort first.', ['relax', 'chill', 'comfy', 'comfort'])],
+        [R('Swap the jeans', { bottom: 'w-light-jeans' }, 'Lighter denim keeps it fresh and easy.', ['jean', 'denim', 'trouser', 'pant']),
+         R('Give it some colour', { bottom: 'w-burgundy-skirt' }, 'A burgundy midi skirt adds colour and a bit of swing.', ['colour', 'color', 'pop', 'bright'])],
+        [R('Add an accessory', { extra: 'w-gold-necklace' }, 'One small extra goes a long way.', ['access', 'necklace', 'jewel', 'extra']),
+         R('Try a different top', { top: 'w-olive-blouse' }, 'Olive silk dresses it up without trying.', ['top', 'tee', 'shirt', 'blouse'])],
+        [R('It might get cold later', { outer: 'w-denim-jacket' }, 'Planning ahead, I like it.', ['cold', 'warm', 'chilly', 'later']),
+         R('Try other shoes', { shoes: 'w-red-loafers' }, 'Red loafers add a nice hit of colour without trying too hard.', ['shoe', 'sneaker', 'loafer', 'heel'])],
+        [OP('Rate my outfit', 'rate', ['rate', 'score', 'good']),
+         R('Is this too much?', {}, 'Not at all, it reads relaxed but intentional. Lock anything you love and hit Save look.', ['too much', 'overdress'])],
+      ],
+    },
+    dinner: {
+      label: 'Smart-casual dinner date', example: 'A smart-casual dinner date on Saturday.',
+      match: /dinner|date|restaurant|smart|anniversary/i, target: { f: 3.5, w: 2 },
+      look: { outer: 'w-navy-blazer', top: 'w-white-blouse', bottom: 'w-navy-pleated-skirt', shoes: 'w-black-pumps', extra: 'w-navy-handbag' },
+      intro: 'Dinner date, nice. I started sharp: navy blazer, white blouse, navy pleated midi skirt, black suede pumps and a structured navy handbag. Too much or just right?',
+      steps: [
+        [R('Make it more relaxed', { outer: null, bottom: 'w-dark-jeans', shoes: 'w-black-flats' }, 'Dressing it down a notch so it looks effortless.', ['relax', 'casual', 'less', 'down']),
+         R('Make it more striking', { top: 'w-olive-blouse', bottom: 'w-burgundy-skirt' }, "Let's make it memorable.", ['strik', 'bold', 'memorable', 'stand out'])],
+        [R('Swap the skirt', { bottom: 'w-white-skirt' }, 'A full white skirt is light and a little romantic.', ['skirt', 'trouser', 'pant', 'jean']),
+         R('Try a knit instead of a blouse', { top: 'w-beige-turtleneck' }, 'A soft turtleneck feels warmer and more approachable across the table.', ['knit', 'sweater', 'jumper', 'turtle'])],
+        [R('Which shoes go best?', { shoes: 'w-black-sandals' }, 'Block heels sit right between smart and comfortable.', ['shoe', 'heel', 'sandal']),
+         R('Make it darker, all black', { outer: 'w-black-blazer', top: 'w-black-turtleneck', bottom: 'w-black-trousers' }, 'Going moody and monochrome.', ['dark', 'black', 'moody'])],
+        [R('Change the accessory', { extra: 'w-watch' }, 'A gold-and-black watch adds a quiet glint.', ['access', 'watch', 'extra']),
+         R("It's a rooftop, might get chilly", { outer: 'w-camel-coat', extra: 'w-camel-scarf' }, 'Rooftop-proofed.', ['cold', 'chilly', 'warm', 'roof'])],
+        [OP('Rate my outfit', 'rate', ['rate', 'score']),
+         R('Would my date like it?', {}, 'If they like someone who made an effort without overdoing it, yes. Save it and go have fun.', ['date', 'like it', 'impress'])],
+      ],
+    },
+    interview: {
+      label: 'Interview at a design studio', example: 'A job interview at a small design studio.',
+      match: /interview|job|work|office|meeting|presentation|internship/i, target: { f: 3.5, w: 2 },
+      look: { outer: 'w-black-blazer', top: 'w-white-blouse', bottom: 'w-black-trousers', shoes: 'w-black-pumps', extra: 'w-watch' },
+      intro: "Interview at a creative studio: start polished, then dial in personality. Black blazer, crisp white blouse, black tailored trousers, black suede pumps and a gold-and-black watch. How formal is the place?",
+      steps: [
+        [R("It's creative, less corporate", { top: 'w-olive-blouse', shoes: 'w-black-flats' }, 'Softer and more studio-friendly, still clearly made an effort.', ['creative', 'corporate', 'less', 'relax']),
+         R('As professional as possible', { outer: 'w-navy-blazer', bottom: 'w-navy-pleated-skirt' }, 'Navy reads confident and serious.', ['professional', 'formal', 'serious'])],
+        [R('Show a bit of personality', { top: 'w-striped-tee' }, 'A striped tee under a blazer says you have taste without shouting.', ['personal', 'fun', 'unique']),
+         R('Keep it safe', { top: 'w-white-blouse' }, 'The white blouse is the safest bet there is.', ['safe', 'classic'])],
+        [R('Different shoes', { shoes: 'w-ankle-boots' }, 'Ankle boots are sleek and a little bit cool.', ['shoe', 'boot']),
+         R('Swap the trousers', { bottom: 'w-dark-jeans' }, 'Dark jeans are smart enough for most studios.', ['trouser', 'pant', 'jean'])],
+        [R('What about jewellery?', { extra: 'w-gold-necklace' }, 'A delicate necklace is a quiet detail people notice.', ['jewel', 'necklace', 'access']),
+         R('Drop the accessory', { extra: null }, 'Less is more.', ['drop', 'remove', 'no accessor'])],
+        [OP('Rate my outfit', 'rate', ['rate', 'score']),
+         R('Any last tips?', {}, 'Iron the blouse, check your shoes are clean and arrive five minutes early. The outfit has done its job.', ['tip', 'advice'])],
+      ],
+    },
+    festival: {
+      label: 'Outdoor concert day', example: 'An outdoor concert in the park this summer.',
+      match: /festival|concert|gig|park|summer|beach|picnic|outdoor/i, target: { f: 1, w: 1 },
+      look: { outer: null, top: 'w-striped-tee', bottom: 'w-olive-shorts', shoes: 'w-white-canvas', extra: 'w-sunglasses' },
+      intro: 'Outdoor concert, love it. Light and easy to start: black striped tee, olive cuffed shorts, white canvas sneakers and round black sunglasses. What vibe are you going for?',
+      steps: [
+        [R('Make it more colourful', { top: 'w-olive-blouse', bottom: 'w-white-skirt' }, 'Brighter and sunnier.', ['colour', 'color', 'bright', 'fun']),
+         R("More rock'n'roll", { top: 'w-navy-tee', shoes: 'w-ankle-boots' }, 'Darker and a bit grungier.', ['rock', 'grung', 'punk', 'edg'])],
+        [R('Add a hat', { extra: 'w-straw-hat' }, 'A straw fedora keeps the sun off and looks the part.', ['cap', 'hat', 'sun']),
+         R('Add some jewellery', { extra: 'w-gold-necklace' }, 'A little gold, and the sunglasses can ride in your bag.', ['jewel', 'necklace', 'gold'])],
+        [R('It could rain', { outer: 'w-rain-jacket', shoes: 'w-green-wellies' }, 'Festival-proof: a layer and shoes that survive mud.', ['rain', 'mud', 'wet', 'cold']),
+         R('Try other shoes', { shoes: 'w-white-leather-sneakers' }, 'Leather sneakers wipe clean, handy on grass.', ['shoe', 'sneaker'])],
+        [R('Swap the shorts', { bottom: 'w-light-jeans' }, 'Light jeans if it is warm but not scorching.', ['short', 'jean', 'pant']),
+         OP('Surprise me', 'surprise', ['surprise', 'random', 'wild'])],
+        [OP('Rate my outfit', 'rate', ['rate', 'score']),
+         R('Will I be comfy all day?', {}, 'Breathable top, soft shoes and nothing to babysit. You will be fine.', ['comf', 'all day'])],
+      ],
+    },
+    cold: {
+      label: 'Cold, rainy day on campus', example: 'A cold, rainy day of lectures on campus.',
+      match: /cold|rain|winter|campus|uni|class|lecture|snow|commute/i, target: { f: 2, w: 3 },
+      look: { outer: 'w-rain-jacket', top: 'w-grey-cable-knit', bottom: 'w-dark-jeans', shoes: 'w-green-wellies', extra: 'w-burgundy-scarf' },
+      intro: 'Cold and rainy: warmth first. A black waterproof jacket, grey cable-knit turtleneck, dark skinny jeans, green rain boots and a burgundy scarf. Shall we make it feel more like you?',
+      steps: [
+        [R("I don't love the rain jacket", { outer: 'w-camel-coat', shoes: 'w-knee-boots' }, 'A camel coat and knee boots: just as warm and a lot more elegant.', ['jacket', 'coat', 'parka']),
+         R('Make it a bit sharper', { outer: 'w-black-coat', shoes: 'w-ankle-boots' }, 'Sharper, but still weatherproof.', ['sharp', 'smart', 'formal'])],
+        [R('Different jumper', { top: 'w-beige-turtleneck' }, 'Beige is calmer than grey.', ['jumper', 'sweater', 'knit', 'top']),
+         R('Something brighter', { top: 'w-red-jumper' }, 'A red jumper cheers up a grey day.', ['bright', 'colour', 'color', 'red'])],
+        [R('Different scarf', { extra: 'w-camel-scarf' }, 'Camel frames the face softly.', ['scarf']),
+         R('Navy scarf instead', { extra: 'w-navy-scarf' }, 'Navy windowpane goes with everything.', ['navy', 'scarf'])],
+        [R('Change the trousers', { bottom: 'w-black-trousers' }, 'Black tailored trousers look sharp and hide the splashes.', ['trouser', 'pant', 'jean']),
+         R('Warmer colours', { bottom: 'w-brown-pants' }, 'Tan warms the whole outfit up.', ['warm colour', 'warmer colo', 'tan'])],
+        [OP('Rate my outfit', 'rate', ['rate', 'score']),
+         R('Will I stay dry?', {}, 'Mostly: the jacket and the boots do the heavy lifting. Bring an umbrella for the trousers.', ['dry', 'wet', 'rain'])],
+      ],
+    },
+    surprise: {
+      label: 'Surprise look', target: { f: 2.5, w: 2 }, look: null,
+      intro: 'Here is something you might not have picked yourself. Keep what sparks something, and I will reshuffle the rest.',
+      steps: [
+        [OP('Surprise me again', 'surprise', ['surprise', 'again', 'random']), OP('Make it more formal', 'formal')],
+        [OP('More casual', 'casual'), OP('Warmer', 'warmer')],
+        [OP('Swap the shoes', 'slot:shoes'), OP('Swap the top', 'slot:top')],
+        [OP('Rate my outfit', 'rate'), OP('Surprise me', 'surprise')],
+      ],
+    },
+  };
+  const SCENES = gender === 'women' ? SCENES_WOMEN : SCENES_MEN;
   const FREE_PLAY = [OP('Surprise me', 'surprise'), OP('More formal', 'formal'), OP('More casual', 'casual'), OP('Warmer', 'warmer'), OP('Rate my outfit', 'rate')];
 
   // ---- rule-based styling system -------------------------------------------
@@ -464,8 +573,8 @@
       [/\b(formal|dressy|dressier|smart|elegant|fancy|sharp)|\bdress.{0,5}up\b/, 'formal'], [/\b(casual|relax|chill|comfy)|\bdress.{0,5}down\b/, 'casual'],
       [/\b(warm|cold|rain|winter|freez)/, 'warmer'], [/\b(hot|summer|lighter|cooler|sunny)\b/, 'cooler'], [/\b(surprise|random|wild|crazy|shuffle)/, 'surprise'],
       [/\b(rate|score)\b|how (do|does) (i|it) look/, 'rate'],
-      [/\b(shoe|sneaker|boot|trainer)/, 'slot:shoes'], [/\b(jacket|coat|blazer|layer)/, 'slot:outer'], [/\b(top|shirt|tee|t-shirt|sweater|jumper|hoodie|knit)s?\b/, 'slot:top'],
-      [/\b(pant|trouser|jean|short|chino|bottom)/, 'slot:bottom'], [/\b(hat|beanie|cap|scarf|watch|glasses|sunglasses|accessor)/, 'slot:extra'],
+      [/\b(shoe|sneaker|boot|trainer|heel|flat|sandal|loafer|pump)/, 'slot:shoes'], [/\b(jacket|coat|blazer|layer|cardigan)/, 'slot:outer'], [/\b(top|blouse|shirt|tee|t-shirt|sweater|jumper|hoodie|knit)s?\b/, 'slot:top'],
+      [/\b(pant|trouser|jean|short|chino|skirt|bottom)/, 'slot:bottom'], [/\b(hat|beanie|cap|scarf|watch|glasses|sunglasses|accessor|bag|purse|earring|necklace|jewel)/, 'slot:extra'],
     ];
     const rule = rules.find(([re]) => re.test(t));
     return rule ? { label: text, op: rule[1], free: true } : null;
@@ -518,7 +627,7 @@
     }
     study.i++;
     if (study.i >= study.plan.length) {
-      const code = study.tasks.map(t => `${t.cond}:${t.scene}:${t.secs}s:c${t.chat}:m${t.manual}:s${t.shuffle}:l${t.locks}:sv${t.saves}:r${t.rate}:${t.final}`).join(' | ');
+      const code = `${gender} | ` + study.tasks.map(t => `${t.cond}:${t.scene}:${t.secs}s:c${t.chat}:m${t.manual}:s${t.shuffle}:l${t.locks}:sv${t.saves}:r${t.rate}:${t.final}`).join(' | ');
       $('[data-code]').textContent = code;
       $('[data-form]').href = FORM_URL;
       show('study-end');

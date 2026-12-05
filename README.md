@@ -10,7 +10,7 @@ It combines three computational systems:
 | **Rule-based styling model** | Each garment has a formality, warmth and colour label. Outfits are scored against the occasion. This system powers "more formal / casual / warmer / swap X / surprise me", the shuffle, the 1–10 rating and the style meter. |
 | **Deterministic dialogue manager** | 5 occasions × 5 turns with 2 suggested replies each. Free text is keyword-matched, so behaviour is reproducible. |
 
-The wardrobe has 49 garments from the [Polyvore Outfits dataset](https://huggingface.co/datasets/Marqo/polyvore) (Han et al. 2017; Vasileva et al. 2018), used for research.
+The wardrobe has 109 garments (61 men's, 48 women's; the user picks one at the start) from the [Polyvore Outfits dataset](https://huggingface.co/datasets/Marqo/polyvore) (Han et al. 2017; Vasileva et al. 2018), used for research.
 
 ## Run locally
 Requirements: Python 3.9+. The app itself needs no packages.
