@@ -58,8 +58,8 @@ clothes/, wardrobe-sample/, styleloop-*.html   early prototypes (Dec 1)
 | Date | Milestone | Who |
 |---|---|---|
 | 26–30 Oct | Proposal slides + presentation | all |
-| 1 Dec | UI prototype (HTML flow, layout preview, first garment photos) | _fill in_ |
-| 4 Dec | Rebuilt app: Polyvore wardrobe, 5 longer scripted occasions, rule-based styling model, OpenRouter LLM stylist, study mode, questionnaire + analysis | _fill in_ |
-| 5–6 Dec | User testing | _fill in_ |
-| 8 Dec | Demo/results slides | _fill in_ |
+| 1 Dec | UI prototype (HTML flow, layout preview, first garment photos) | Nicolás |
+| 4 Dec | Rebuilt app: Polyvore wardrobe, 5 longer scripted occasions, rule-based styling model, OpenRouter LLM stylist, study mode, questionnaire + analysis | Nicolás |
+| 5–6 Dec | User testing | Nicolás |
+| 8 Dec | Demo/results slides | Nicolás |
 | 23 Dec | Final report | _fill in_ |
