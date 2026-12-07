@@ -51,7 +51,8 @@ def main():
         ai_col, solo_col = factor_columns(df, factor, kw)
         if not ai_col:
             continue
-        ai, solo = df[ai_col].astype(float), df[solo_col].astype(float)
+        num = lambda s: s.astype(str).str.extract(r"(\d+)")[0].astype(float)
+        ai, solo = num(df[ai_col]), num(df[solo_col])
         try:
             p = wilcoxon(ai, solo).pvalue
         except ValueError:
