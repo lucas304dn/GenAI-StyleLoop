@@ -6,9 +6,9 @@ It combines three computational systems:
 
 | System | Role |
 |---|---|
-| **Generative AI**: a free LLM on OpenRouter (NVIDIA Nemotron 3.5, falling back to Gemma 4) | Gives the stylist a voice. It writes a short in-character reaction to what you said, placed before the facts the rules decided. A rule-based critic rejects any reaction that names garments, colours or scores, so the LLM can never contradict the board. |
-| **Rule-based styling model** | Each garment has a formality, warmth and colour label. Outfits are scored against the occasion. This system powers "more formal / casual / warmer / swap X / surprise me", the shuffle, the 1–10 rating and the style meter. |
-| **Deterministic dialogue manager** | 5 occasions × 5 turns with 2 suggested replies each. Free text is keyword-matched, so behaviour is reproducible. |
+| **Generative AI**: a free LLM on OpenRouter (NVIDIA Nemotron 3.5, falling back to Gemma 4) | 1. **Understands free text.** It turns "make it colder", "more 90s grunge" or "something for a rainy gig" into a small JSON of constraints (shift formality/warmth/boldness, preferred or avoided colours, styles, materials, patterns, which slots to touch). Python validates the JSON against the tag vocabulary. 2. **Gives the stylist a voice.** It writes a short reaction placed before the facts the rules decided. A critic rejects any reaction that names garments, colours or scores. 3. **Names saved looks.** It writes a title and description from the chat and the final outfit. A critic rejects any garment or colour that isn't in the outfit. The LLM never picks a garment, so it can never contradict the board. |
+| **Rule-based styling model** | Each garment has formality, warmth, colour, style, material, pattern, weatherproof and boldness tags. Outfits are scored against the occasion. This system executes the parsed constraints, the "more formal / casual / warmer / cooler / swap X / surprise me" operations, the shuffle, the 1–10 rating and the style meter. |
+| **Dialogue manager** | 5 occasions × 5 turns with 2 suggested replies each. Free text goes to the LLM intent parser; if the LLM is off or its answer is invalid, it is keyword-matched instead. |
 
 The wardrobe has 109 garments (61 men's, 48 women's; the user picks one at the start) from the [Polyvore Outfits dataset](https://huggingface.co/datasets/Marqo/polyvore) (Han et al. 2017; Vasileva et al. 2018), used for research.
 
@@ -31,7 +31,11 @@ To rebuild the wardrobe (needs Pillow): `python scripts/fetch_wardrobe.py`.
 FashionCLIP validation of the hand labels (needs torch, transformers, scipy, pandas): `python scripts/fashionclip_tags.py` writes `analysis/fashionclip/`. Result: slot 98%, colour 76%, formality ρ=0.80, warmth ρ=0.76.
 
 ## User study mode
-Open `/?study=1`. The tester does two tasks, one with the AI stylist and one alone (the baseline). Condition order and occasion are randomised. At the end they get a session code to paste into the questionnaire. Protocol and questionnaire: [docs/STUDY.md](docs/STUDY.md).
+Two versions with the same flow, tasks and suggested-reply buttons:
+- `/?study=1`: the original study (Dec 5–6), frozen. Free text is keyword-matched only. Results are in `analysis/`.
+- `/?study=2`: the same, but free text goes through the LLM intent parser. The session code starts with `v2 |` and adds `ai<n>:fb<n>` per task (turns parsed by the LLM / keyword fallbacks). `analysis/analyze_results.py` reads both formats.
+
+Open `/?study=1` or `/?study=2`. The tester does two tasks, one with the AI stylist and one alone (the baseline). Condition order and occasion are randomised. At the end they get a session code to paste into the questionnaire. Protocol and questionnaire: [docs/STUDY.md](docs/STUDY.md).
 
 Analysis (needs pandas, scipy, matplotlib):
 ```bash
@@ -43,14 +47,14 @@ Live: **https://styleloop-five.vercel.app** (study mode: `/?study=1`). It runs o
 
 To redeploy, copy `app/` to a folder outside git first. Vercel Hobby blocks deploys whose last git commit has another author. Then run `npx vercel link --project styleloop --scope perso-nal` and `npx vercel deploy --prod --scope perso-nal` there. `.vercelignore` keeps `.env` and `dev_server.py` out of the upload. `OPENROUTER_API_KEY` is stored as a Vercel environment variable, and `app/api/stylist.py` runs as a Python serverless function, so the key never reaches the browser.
 
-Note: OpenRouter free models allow **50 requests a day per account** without credits (about 6 testers). Give several keys, one per teammate, comma-separated: `OPENROUTER_API_KEY=key1,key2,key3`. On a rate limit the app moves to the next key. If all are used up, it quietly falls back to the scripted lines.
+Note: OpenRouter free models allow **50 requests a day per account** without credits (about 6 testers). Give several keys, one per teammate, comma-separated: `OPENROUTER_API_KEY=key1,key2,key3`. On a rate limit the app moves to the next key. If all are used up, it quietly falls back to the scripted lines. Each typed message uses two calls (intent + reaction), and each save after a chat uses one more (description).
 
 ## Repository layout
 ```
 app/                 the tool (index.html, wardrobe.json, img/, api/stylist.py, dev_server.py)
 scripts/             data pipeline (fetch_wardrobe.py)
 analysis/            questionnaire analysis
-docs/                course guidelines, study protocol + questionnaire
+docs/                course guidelines, study protocol + questionnaire, FUTURE_WORK.md (uploading your own clothes with AI tagging)
 clothes/, wardrobe-sample/, styleloop-*.html   early prototypes (Dec 1)
 ```
 

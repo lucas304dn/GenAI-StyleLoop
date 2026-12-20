@@ -37,6 +37,10 @@ def parse_code(code):
         cond, scene, secs, chat, manual, shuffle, locks, saves, rate = fields[:9]
         tasks[cond] = {"scene": scene, "secs": int(secs.rstrip("s")), "chat": int(chat[1:]), "manual": int(manual[1:]),
                        "shuffle": int(shuffle[1:]), "locks": int(locks[1:]), "saves": int(saves[2:]), "rate": int(rate[1:])}
+        # study v2 (?study=2) codes start with "v2 |" and add ai<n>:fb<n> (LLM-parsed turns, keyword fallbacks)
+        for extra in fields[10:]:
+            if extra[:2] in ("ai", "fb") and extra[2:].isdigit():
+                tasks[cond][extra[:2]] = int(extra[2:])
     return tasks
 
 

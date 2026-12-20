@@ -4,6 +4,7 @@ Run once:  python scripts/fetch_wardrobe.py
 Writes app/img/<key>.jpg and app/wardrobe.json.
 
 Each item gets hand-written style metadata (formality 1-5, warmth 1-3, colour family).
+The extra tags (style, material, pattern, weatherproof, boldness) live only in wardrobe.json and are carried over.
 That metadata is the rule-based system the stylist uses next to the LLM.
 """
 
@@ -17,6 +18,7 @@ from urllib.request import urlopen
 from PIL import Image
 
 DATASET = "Marqo/polyvore"
+EXTRA_TAGS = ("style", "material", "pattern", "weatherproof", "boldness")
 APP = Path(__file__).resolve().parent.parent / "app"
 
 # slot, key, name, polyvore row, formality, warmth, colour
@@ -173,6 +175,8 @@ def main():
             image.save(target, quality=85)
         items.append({
             "key": key, "gender": gender, "slot": slot, "name": name, "formality": formality, "warmth": warmth, "colour": colour,
+            # style/material/pattern/weatherproof/boldness were added to wardrobe.json by hand later: keep them on a rebuild
+            **{t: known[key][t] for t in EXTRA_TAGS if t in known.get(key, {})},
             "img": f"img/{key}.jpg", "polyvore_id": data["item_ID"], "polyvore_text": data["text"],
         })
         print("saved", key, flush=True)

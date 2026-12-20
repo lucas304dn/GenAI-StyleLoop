@@ -398,7 +398,20 @@
     },
   };
   const SCENES = gender === 'women' ? SCENES_WOMEN : SCENES_MEN;
-  const FREE_PLAY = [OP('Surprise me', 'surprise'), OP('More formal', 'formal'), OP('More casual', 'casual'), OP('Warmer', 'warmer'), OP('Rate my outfit', 'rate')];
+  // Study v1 (?study=1) is frozen as it was for the Dec 5-6 tests; v2 (?study=2) and normal use get the AI intent parsing.
+  const params = new URLSearchParams(location.search);
+  const study = params.has('study') ? { version: params.get('study') === '2' ? 2 : 1, tasks: [], i: -1, log: null } : null;
+  const LEGACY = Boolean(study && study.version === 1);
+  const FREE_PLAY = [OP('Surprise me', 'surprise'), OP('More formal', 'formal'), OP('More casual', 'casual'), OP('Warmer', 'warmer'),
+    ...(LEGACY ? [] : [OP('Cooler', 'cooler')]), OP('Rate my outfit', 'rate')];
+
+  // Tag vocabulary of wardrobe.json (mirrored in api/stylist.py). colour_temp is derived from the colour family.
+  const COLOUR_TEMP = { red: 'warm', brown: 'warm', navy: 'cool', blue: 'cool', green: 'cool', grey: 'cool', black: 'neutral', white: 'neutral' };
+  const describeItem = (s, k) => {
+    const i = byKey[k];
+    return `${s}: ${i.name} (formality ${i.formality}/5, warmth ${i.warmth}/3, colour ${i.colour}, style ${(i.style || []).join('/')}, material ${i.material}, pattern ${i.pattern}, boldness ${i.boldness}/2${i.weatherproof ? ', weatherproof' : ''})`;
+  };
+  const esc = s => String(s).replace(/[&<>"]/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]));
 
   // ---- rule-based styling system -------------------------------------------
   const val = (k, field, fallback) => (k ? byKey[k][field] : fallback);
@@ -435,8 +448,6 @@
   const $$ = s => [...document.querySelectorAll(s)];
   const state = { scene: null, step: 0, look: {}, target: { f: 2, w: 2 }, locks: {}, occasion: '', solo: false, history: [] };
   const saved = [];
-  const params = new URLSearchParams(location.search);
-  const study = params.has('study') ? { tasks: [], i: -1, log: null } : null;
   let aiOn = null;
 
   function show(screen) {
@@ -468,7 +479,7 @@
     $('[data-meter]').innerHTML = `<span>Formality</span>${bar(m.f, 5, t.f)}<span>${m.f.toFixed(1)}/5</span>
       <span>Warmth</span>${bar(m.w, 3, t.w)}<span>${m.w.toFixed(1)}/3</span>
       <span>Palette</span><span>${m.accents > 1 ? 'two accent colours compete' : m.accents ? 'one accent colour, balanced' : 'all neutrals'}</span><span>${m.accents > 1 ? '!' : '✓'}</span>`;
-    const isSaved = saved.some(o => SLOTS.every(s => o[s] === state.look[s]));
+    const isSaved = saved.some(o => SLOTS.every(s => o.look[s] === state.look[s]));
     $('[data-save]').textContent = isSaved ? 'Look saved' : 'Save look';
     $('[data-shuffle]').disabled = SLOTS.every(s => state.locks[s]);
   }
@@ -485,22 +496,27 @@
   }
 
   // hint = scripted flavour line (the LLM may replace it), facts = what the rule system decided (always shown).
-  async function stylistSay(hint, facts, userText = '') {
+  // POST to api/stylist with a timeout. Returns the JSON reply, or null on network error / timeout.
+  async function callStylist(payload, timeout = LLM_TIMEOUT_MS) {
+    const ctrl = new AbortController();
+    const timer = setTimeout(() => ctrl.abort(), timeout);
+    try {
+      const res = await fetch('api/stylist', { method: 'POST', headers: { 'Content-Type': 'application/json' }, signal: ctrl.signal, body: JSON.stringify(payload) });
+      return await res.json();
+    } catch { return null; } finally { clearTimeout(timer); }
+  }
+
+  function typingBubble() {
     const p = bubble('stylist', '…');
     p.classList.add('typing');
+    return p;
+  }
+
+  async function stylistSay(hint, facts, userText = '', p = typingBubble(), llmHint = '') {
     let text = [hint, facts].filter(Boolean).join(' ');
     if (aiOn !== false) {
-      try {
-        const ctrl = new AbortController();
-        const timer = setTimeout(() => ctrl.abort(), LLM_TIMEOUT_MS);
-        const res = await fetch('api/stylist', {
-          method: 'POST', headers: { 'Content-Type': 'application/json' }, signal: ctrl.signal,
-          body: JSON.stringify({ hint, facts, user: userText, occasion: state.occasion || state.scene.label, outfit: SLOTS.filter(s => state.look[s]).map(s => byKey[state.look[s]].name) }),
-        });
-        clearTimeout(timer);
-        const data = await res.json();
-        if (data.text) { text = data.text; aiOn = true; } else if (aiOn === null) aiOn = false;
-      } catch { if (aiOn === null) aiOn = false; }
+      const data = await callStylist({ hint: llmHint || hint, facts, user: userText, occasion: state.occasion || state.scene.label, outfit: SLOTS.filter(s => state.look[s]).map(s => byKey[state.look[s]].name) });
+      if (data && data.text) { text = data.text; aiOn = true; } else if (aiOn === null) aiOn = false;
       $('[data-ai-status]').textContent = aiOn ? 'live AI' : 'scripted';
     }
     p.classList.remove('typing');
@@ -519,15 +535,18 @@
 
   // Apply a garment change, respecting locks. Returns a sentence describing it.
   function apply(set) {
-    const changed = [], kept = [];
+    const changed = [], kept = [], removed = [];
     Object.entries(set).forEach(([s, k]) => {
       if (state.look[s] === k) return;
       if (state.locks[s]) { kept.push(nameOf(state.look[s]).toLowerCase()); return; }
+      const prev = state.look[s];
       state.look[s] = k;
-      changed.push(k ? `the ${byKey[k].name.toLowerCase()}` : `no ${SLOT_LABEL[s].toLowerCase()}`);
+      if (!k && !LEGACY) removed.push(`the ${byKey[prev].name.toLowerCase()}`);
+      else changed.push(k ? `the ${byKey[k].name.toLowerCase()}` : `no ${SLOT_LABEL[s].toLowerCase()}`);
     });
     const list = a => a.length > 1 ? a.slice(0, -1).join(', ') + ' and ' + a.at(-1) : a[0];
     let out = changed.length ? `I switched in ${list(changed)}.` : '';
+    if (removed.length) out += ` I took off ${list(removed)}.`;
     if (kept.length) out += ` I left your locked ${list(kept)} alone.`;
     return out.trim();
   }
@@ -535,6 +554,7 @@
   function runOp(op) {
     const t = state.target, unlocked = SLOTS.filter(s => !state.locks[s]);
     if (op === 'rate') return rating(state.look, state.scene.target).text;
+    if (op.startsWith('tone:')) return steer(intentOf({ prefer: { colour_temp: op.slice(5) }, why: `${op.slice(5)}er colours` }));
     if (op.startsWith('slot:')) {
       const s = op.slice(5);
       if (state.locks[s]) return `Your ${SLOT_LABEL[s].toLowerCase()} is locked, unlock it and I will find another.`;
@@ -564,36 +584,200 @@
     return `${words} ${apply(Object.fromEntries(moves.map(m => [m[0], m[1]]))) || 'This is already as far as the wardrobe goes in that direction.'}`;
   }
 
+  // ---- AI intent (free text -> constraints; the rules below still pick every garment) -----------------------
+  // Fills in an intent with defaults, so the keyword fallback can build intents too (same shape as api/stylist.py's).
+  function intentOf(p = {}) {
+    return {
+      op: 'steer', reply_index: null, slots: [], max_changes: 2, why: '', ...p,
+      shift: { formality: 0, warmth: 0, boldness: 0, ...p.shift },
+      prefer: { colours: [], colour_temp: null, style: [], material: [], pattern: [], weatherproof: null, ...p.prefer },
+      avoid: { colours: [], style: [], material: [], pattern: [], ...p.avoid },
+    };
+  }
+
+  async function parseIntent(text) {
+    const data = await callStylist({
+      mode: 'intent', user: text, occasion: state.occasion || state.scene.label,
+      outfit: SLOTS.filter(s => state.look[s]).map(s => describeItem(s, state.look[s]) + (state.locks[s] ? ' [locked]' : '')),
+      locked: SLOTS.filter(s => state.locks[s]), replies: options().map(o => o.label),
+    }, LLM_TIMEOUT_MS + 2000);
+    return data && data.intent ? intentOf(data.intent) : null;
+  }
+
+  // How well a garment fits the intent's tag preferences (0 for "no garment" in an optional slot).
+  function tagFit(k, intent) {
+    if (!k) return 0;
+    const i = byKey[k], pf = intent.prefer, av = intent.avoid, style = i.style || [];
+    let s = 0;
+    if (pf.colours.includes(i.colour)) s += 1.5;
+    if (av.colours.includes(i.colour)) s -= 3;
+    if (pf.colour_temp && COLOUR_TEMP[i.colour] === pf.colour_temp) s += 1.5;
+    if (pf.colour_temp && COLOUR_TEMP[i.colour] !== pf.colour_temp && COLOUR_TEMP[i.colour] !== 'neutral') s -= 1.5;
+    s += 1.2 * style.filter(x => pf.style.includes(x)).length - 2.5 * style.filter(x => av.style.includes(x)).length;
+    s += (pf.material.includes(i.material) ? 1.2 : 0) - (av.material.includes(i.material) ? 2.5 : 0);
+    s += (pf.pattern.includes(i.pattern) ? 1.2 : 0) - (av.pattern.includes(i.pattern) ? 2.5 : 0);
+    if (pf.weatherproof && i.weatherproof) s += 1.5;
+    return s;
+  }
+
+  const meanBold = look => { const p = SLOTS.filter(s => look[s]).map(s => byKey[look[s]].boldness || 0); return p.reduce((a, b) => a + b, 0) / p.length; };
+
+  // Generalises the formal/casual/warmer/cooler ops: shift the target, then re-pick slots by rules + tag fit.
+  function steer(intent) {
+    const sh = intent.shift, t = state.target, clamp = (v, lo, hi) => Math.max(lo, Math.min(hi, v));
+    state.target = { ...t, f: clamp(t.f + sh.formality, 1, 5), w: clamp(t.w + sh.warmth, 0.5, 3) };
+    const bTarget = sh.boldness ? clamp(meanBold(state.look) + 0.7 * sh.boldness, 0, 2) : null;
+    const p = intent.prefer, a = intent.avoid;
+    const hasTags = [p.colours, p.style, p.material, p.pattern, a.colours, a.style, a.material, a.pattern].some(l => l.length) || p.colour_temp || p.weatherproof;
+    const score = (look, s, k) => {
+      let v = itemScore(s, k, look, state.target) + tagFit(k, intent);
+      if (bTarget !== null) v -= 1.5 * Math.abs(meanBold({ ...look, [s]: k }) - bTarget);
+      return v;
+    };
+    // Direction guard: on a shifted scale never move the wrong way. With only a shift (no tags) every change must move.
+    const wrongWay = (s, k, lenient = hasTags) => [['formality', sh.formality], ['warmth', sh.warmth]].some(([field, d]) => {
+      if (!d) return false;
+      const diff = Math.sign(val(k, field, 0) - val(state.look[s], field, 0));
+      return lenient ? diff === -Math.sign(d) : diff !== Math.sign(d);
+    });
+    const named = intent.slots.length > 0;
+    const slots = (named ? intent.slots : SLOTS).filter(s => !state.locks[s]);
+    // Greedy: take the single best change, update the trial look, then score the remaining slots against it.
+    // A named slot must change ("swap the top", "add a scarf"); otherwise a change must improve the score.
+    const trial = { ...state.look }, moves = [];
+    while (moves.length < intent.max_changes) {
+      const best = slots.filter(s => !moves.some(m => m[0] === s)).map(s => {
+        const ok = (k, lenient) => k !== state.look[s] && !wrongWay(s, k, lenient) && !(named && k === null && !state.look[s]);
+        let pool = bySlot[s].filter(k => ok(k));
+        if (!pool.length && named) pool = bySlot[s].filter(k => ok(k, true));  // named slot at the end of the scale: allow a sideways move
+        const top = pool.map(k => [k, score(trial, s, k)]).sort((x, y) => y[1] - x[1])[0];
+        return top ? [s, top[0], top[1] - score(trial, s, trial[s])] : null;
+      }).filter(m => m && (named || m[2] > 0.05)).sort((x, y) => y[2] - x[2])[0];
+      if (!best) break;
+      moves.push(best);
+      trial[best[0]] = best[1];
+    }
+    const lockedNamed = named ? intent.slots.filter(s => state.locks[s]) : [];
+    const why = intentSummary(intent);
+    let out = apply(Object.fromEntries(moves.map(m => [m[0], m[1]])));
+    if (lockedNamed.length) out += ` Your ${lockedNamed.map(s => SLOT_LABEL[s].toLowerCase()).join(' and ')} is locked, so I left it.`;
+    return out.trim() ? `${why} ${out.trim()}` : 'That is already as close as the wardrobe gets in that direction.';
+  }
+
+  // Built from the validated intent, not from LLM prose, so it states exactly what the rules aimed for
+  // (and shows the user how their words were expanded), e.g. "Going more casual, retro and rugged:".
+  function intentSummary(i) {
+    const list = a => a.length > 1 ? a.slice(0, -1).join(', ') + ' and ' + a.at(-1) : a[0];
+    const dir = (v, up, down) => (v > 0 ? up : v < 0 ? down : null);
+    const PAT = { striped: 'stripes', check: 'checks', camo: 'camo', print: 'prints', solid: 'plain colours' };
+    const go = [dir(i.shift.formality, 'dressier', 'more casual'), dir(i.shift.warmth, 'warmer', 'lighter'), dir(i.shift.boldness, 'bolder', 'more low-key'),
+      ...i.prefer.colours, i.prefer.colour_temp && `${i.prefer.colour_temp}er colours`, ...i.prefer.style, ...i.prefer.material,
+      ...i.prefer.pattern.map(p => PAT[p]), i.prefer.weatherproof && 'weatherproof'].filter(Boolean);
+    const avoid = [...i.avoid.colours, ...i.avoid.style, ...i.avoid.material, ...i.avoid.pattern.map(p => PAT[p])];
+    const parts = [go.length && `going ${list(go.slice(0, 5))}`, avoid.length && `avoiding ${list(avoid.slice(0, 3))}`].filter(Boolean).join(', ');
+    return parts ? parts[0].toUpperCase() + parts.slice(1) + ':' : 'Steering it that way:';
+  }
+
+  // A steer with no shift, tag or slot says nothing: let the keyword rules have a go instead (e.g. "how do I look").
+  const emptyIntent = i => !Object.values(i.shift).some(Boolean) && !i.slots.length && !i.prefer.colour_temp && !i.prefer.weatherproof
+    && ![i.prefer, i.avoid].some(g => Object.values(g).some(v => Array.isArray(v) && v.length));
+
+  function runIntent(intent) {
+    if (intent.op === 'rate') return runOp('rate');
+    if (intent.op === 'surprise') return runOp('surprise');
+    if (intent.op === 'remove') return apply(Object.fromEntries(intent.slots.map(s => [s, null]))) || 'Nothing to take off there.';
+    return steer(intent);
+  }
+
   function matchText(text) {
     const t = text.toLowerCase();
     const opts = options();
     const hit = opts.find(o => o.label.toLowerCase() === t.replace(/[.!?]+$/, '')) || opts.find(o => o.kw.some(k => t.includes(k)));
     if (hit) return hit;
+    // v1 keeps its original rule order; elsewhere "colder/cooler" is checked before "cold", and "warm colours" is palette, not temperature.
+    const temperature = LEGACY
+      ? [[/\b(warm|cold|rain|winter|freez)/, 'warmer'], [/\b(hot|summer|lighter|cooler|sunny)\b/, 'cooler']]
+      : [[/\b(warm|cool)(er)? colou?rs?\b/, m => `tone:${m[1]}`], [/\b(colder|cooler|lighter|hot|heat|summer|sunny)\b/, 'cooler'], [/\b(warm|cold|rain|winter|freez|chill(y|ier))/, 'warmer']];
     const rules = [
-      [/\b(formal|dressy|dressier|smart|elegant|fancy|sharp)|\bdress.{0,5}up\b/, 'formal'], [/\b(casual|relax|chill|comfy)|\bdress.{0,5}down\b/, 'casual'],
-      [/\b(warm|cold|rain|winter|freez)/, 'warmer'], [/\b(hot|summer|lighter|cooler|sunny)\b/, 'cooler'], [/\b(surprise|random|wild|crazy|shuffle)/, 'surprise'],
+      [/\b(formal|dressy|dressier|smart|elegant|fancy|sharp)|\bdress.{0,5}up\b/, 'formal'], [/\b(casual|relax|chill\b|comfy)|\bdress.{0,5}down\b/, 'casual'],
+      ...temperature, [/\b(surprise|random|wild|crazy|shuffle)/, 'surprise'],
       [/\b(rate|score)\b|how (do|does) (i|it) look/, 'rate'],
       [/\b(shoe|sneaker|boot|trainer|heel|flat|sandal|loafer|pump)/, 'slot:shoes'], [/\b(jacket|coat|blazer|layer|cardigan)/, 'slot:outer'], [/\b(top|blouse|shirt|tee|t-shirt|sweater|jumper|hoodie|knit)s?\b/, 'slot:top'],
       [/\b(pant|trouser|jean|short|chino|skirt|bottom)/, 'slot:bottom'], [/\b(hat|beanie|cap|scarf|watch|glasses|sunglasses|accessor|bag|purse|earring|necklace|jewel)/, 'slot:extra'],
     ];
-    const rule = rules.find(([re]) => re.test(t));
-    return rule ? { label: text, op: rule[1], free: true } : null;
+    for (const [re, op] of rules) {
+      const m = t.match(re);
+      if (m) return { label: text, op: typeof op === 'function' ? op(m) : op, free: true };
+    }
+    return null;
+  }
+
+  // Free text typed in the chat: AI intent first (not in study v1), keyword rules as the fallback.
+  async function handleFree(text) {
+    const useAI = !LEGACY && aiOn !== false;
+    bubble('you', text);
+    state.history.push({ role: 'you', text });
+    if (study) study.log.chat++;
+    let option = null, p;
+    // Unambiguous commands skip the LLM: an exact suggested reply, or asking for a rating.
+    const exact = options().find(o => o.label.toLowerCase() === text.toLowerCase().replace(/[.!?]+$/, ''));
+    if (exact || /\b(rate|score)\b|how (do|does) (i|it|this|my outfit) look|what do you think/i.test(text)) return respond(exact || OP(text, 'rate'), text);
+    if (useAI) {
+      p = typingBubble();
+      const intent = await parseIntent(text);
+      if (intent && intent.reply_index !== null && options()[intent.reply_index]) option = options()[intent.reply_index];
+      else if (intent && intent.op !== 'none' && !(intent.op === 'steer' && emptyIntent(intent))) option = { label: text, intent, free: true };
+      if (study) study.log[option ? 'ai' : 'fb']++;
+    }
+    await respond(option || matchText(text), text, p);
   }
 
   async function handle(option, userText) {
     bubble('you', userText);
     state.history.push({ role: 'you', text: userText });
     if (study) study.log.chat++;
+    await respond(option, userText);
+  }
+
+  async function respond(option, userText, p) {
     if (!option) {
-      await stylistSay('', "I didn't quite catch that. I can make it more formal or casual, warmer, swap a single piece, or surprise you. Or pick one of the suggestions below.", userText);
+      await stylistSay('', `I didn't quite catch that. I can make it more formal or casual, warmer${LEGACY ? '' : ' or cooler'}, swap a single piece, or surprise you. Or pick one of the suggestions below.`, userText, p);
       return;
     }
-    let hint = option.say || '', facts = option.op ? runOp(option.op) : apply(option.set);
+    let hint = option.say || '', facts = option.intent ? runIntent(option.intent) : option.op ? runOp(option.op) : apply(option.set);
     if (!facts) [hint, facts] = ['', hint];
     if (!option.free && state.scene.steps[state.step]) state.step++;
     render();
     renderReplies();
-    await stylistSay(hint, facts, userText);
+    await stylistSay(hint, facts, userText, p, option.intent && option.intent.why);
+  }
+
+  // ---- saved looks -------------------------------------------------------------
+  // Saved right away with a plain fallback; then the LLM writes a title + description from the chat and the final outfit.
+  function saveLook() {
+    if (saved.some(o => SLOTS.every(s => o.look[s] === state.look[s]))) return;
+    const pieces = SLOTS.filter(s => state.look[s]).map(s => byKey[state.look[s]]);
+    const entry = {
+      look: { ...state.look }, scene: state.scene, occasion: state.occasion, title: state.scene.label,
+      description: pieces.map((i, n) => (n ? i.name.toLowerCase() : i.name)).join(', ') + '.', pending: false,
+    };
+    saved.push(entry);
+    const chatted = state.history.some(h => h.role === 'you');
+    if (study || aiOn === false || !chatted) return;  // no chat to summarise (or study mode: keep it cheap)
+    entry.pending = true;
+    callStylist({
+      mode: 'describe', occasion: state.occasion || state.scene.label, history: state.history.slice(-12),
+      outfit: SLOTS.filter(s => entry.look[s]).map(s => ({ slot: s, name: byKey[entry.look[s]].name })),
+    }, LLM_TIMEOUT_MS * 2).then(data => {
+      if (data && data.title && data.description) Object.assign(entry, { title: data.title, description: data.description });
+      entry.pending = false;
+      if (!$('[data-screen="outfits"]').hidden) renderSaved();
+    });
+  }
+
+  function renderSaved() {
+    $('[data-saved]').innerHTML = saved.length ? saved.map((o, i) => `<button type="button" data-load="${i}"><span class="look">${boardHTML(o.look)}</span>
+      <b>${esc(o.title)}</b><span class="note">${o.pending ? 'Writing a description…' : esc(o.description)}</span></button>`).join('') : '<p class="note">Save a look in the Studio to see it here.</p>';
   }
 
   // ---- flow ------------------------------------------------------------------
@@ -627,7 +811,8 @@
     }
     study.i++;
     if (study.i >= study.plan.length) {
-      const code = `${gender} | ` + study.tasks.map(t => `${t.cond}:${t.scene}:${t.secs}s:c${t.chat}:m${t.manual}:s${t.shuffle}:l${t.locks}:sv${t.saves}:r${t.rate}:${t.final}`).join(' | ');
+      // v2 adds a prefix and two counters at the end (ai = turns the LLM parsed, fb = keyword fallbacks); the first fields stay as in v1.
+      const code = (LEGACY ? '' : 'v2 | ') + `${gender} | ` + study.tasks.map(t => `${t.cond}:${t.scene}:${t.secs}s:c${t.chat}:m${t.manual}:s${t.shuffle}:l${t.locks}:sv${t.saves}:r${t.rate}:${t.final}` + (LEGACY ? '' : `:ai${t.ai}:fb${t.fb}`)).join(' | ');
       $('[data-code]').textContent = code;
       $('[data-form]').href = FORM_URL;
       show('study-end');
@@ -635,7 +820,7 @@
     }
     const [cond, sceneKey] = study.plan[study.i];
     const scene = SCENES[sceneKey];
-    study.log = { cond, scene: sceneKey, t0: Date.now(), chat: 0, manual: 0, shuffle: 0, locks: 0, saves: 0 };
+    study.log = { cond, scene: sceneKey, t0: Date.now(), chat: 0, manual: 0, shuffle: 0, locks: 0, saves: 0, ai: 0, fb: 0 };
     $('[data-task]').hidden = false;
     $('[data-task-text]').innerHTML = `<b>Task ${study.i + 1} of 2</b> · Dress for: <b>${scene.label}</b> · ${cond === 'ai' ? 'with the AI stylist (chat on the left)' : 'on your own (wardrobe + shuffle)'}`;
     startScene(scene, cond === 'ai' ? scene.example : '', { solo: cond === 'solo' });
@@ -660,7 +845,7 @@
     const text = $('#msg').value.trim();
     if (!text) return;
     $('#msg').value = '';
-    handle(matchText(text), text);
+    if (LEGACY) handle(matchText(text), text); else handleFree(text);
   });
 
   document.addEventListener('click', e => {
@@ -672,13 +857,18 @@
     else if (b.dataset.reply) { const o = options()[Number(b.dataset.reply)]; handle(o, o.label); }
     else if (b.hasAttribute('data-new-look')) { if (study) return; $('#occasion').value = ''; show('start'); }
     else if (b.dataset.page === 'outfits') {
-      $('[data-saved]').innerHTML = saved.length ? saved.map((o, i) => `<button type="button" data-load="${i}"><span class="look">${boardHTML(o.look)}</span>${o.label}</button>`).join('') : '<p class="note">Save a look in the Studio to see it here.</p>';
+      renderSaved();
       show('outfits');
     }
     else if (b.dataset.page === 'studio') show(state.scene ? 'studio' : 'start');
-    else if (b.hasAttribute('data-load')) { const o = saved[Number(b.dataset.load)]; startScene({ ...o.scene, look: o.look, intro: 'Here is your saved outfit. Want to keep tweaking it?' }, ''); }
+    else if (b.hasAttribute('data-load')) {
+      const o = saved[Number(b.dataset.load)];
+      startScene({ ...o.scene, label: o.title, look: o.look, intro: 'Here is your saved outfit. Want to keep tweaking it?' }, '');
+      state.occasion = o.occasion;  // set after startScene so the old occasion is not echoed as a new message
+      state.history.unshift({ role: 'stylist', text: `(Saved earlier as "${o.title}": ${o.description})` });  // context for the next description
+    }
     else if (b.hasAttribute('data-save')) {
-      if (!saved.some(o => SLOTS.every(s => o.look[s] === state.look[s]))) saved.push({ look: { ...state.look }, scene: state.scene, label: state.scene.label });
+      saveLook();
       if (study) study.log.saves++;
       render();
     }

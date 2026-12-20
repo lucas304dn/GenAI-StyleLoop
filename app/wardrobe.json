@@ -10,6 +10,14 @@
       "formality": 3,
       "warmth": 2,
       "colour": "black",
+      "style": [
+        "edgy",
+        "classic"
+      ],
+      "material": "leather",
+      "pattern": "solid",
+      "weatherproof": false,
+      "boldness": 1,
       "img": "img/leather-jacket.jpg",
       "polyvore_id": "190177802_3",
       "polyvore_text": "superdry real biker leather jacket"
@@ -22,6 +30,14 @@
       "formality": 2,
       "warmth": 2,
       "colour": "blue",
+      "style": [
+        "streetwear",
+        "rugged"
+      ],
+      "material": "denim",
+      "pattern": "solid",
+      "weatherproof": false,
+      "boldness": 0,
       "img": "img/denim-jacket.jpg",
       "polyvore_id": "168413200_5",
       "polyvore_text": "grand men's new fashion casual jean jacket"
@@ -34,6 +50,14 @@
       "formality": 2,
       "warmth": 2,
       "colour": "brown",
+      "style": [
+        "retro",
+        "preppy"
+      ],
+      "material": "suede",
+      "pattern": "solid",
+      "weatherproof": false,
+      "boldness": 1,
       "img": "img/suede-varsity.jpg",
       "polyvore_id": "190299080_3",
       "polyvore_text": "golden bear suede varsity jacket"
@@ -46,6 +70,14 @@
       "formality": 1,
       "warmth": 2,
       "colour": "green",
+      "style": [
+        "streetwear",
+        "rugged"
+      ],
+      "material": "cotton",
+      "pattern": "camo",
+      "weatherproof": false,
+      "boldness": 2,
       "img": "img/camo-jacket.jpg",
       "polyvore_id": "119851999_6",
       "polyvore_text": "river island khaki green camo print jacket"
@@ -58,6 +90,13 @@
       "formality": 1,
       "warmth": 3,
       "colour": "green",
+      "style": [
+        "rugged"
+      ],
+      "material": "synthetic",
+      "pattern": "solid",
+      "weatherproof": true,
+      "boldness": 1,
       "img": "img/parka.jpg",
       "polyvore_id": "190561086_2",
       "polyvore_text": "right hand special jacket"
@@ -70,6 +109,14 @@
       "formality": 4,
       "warmth": 1,
       "colour": "navy",
+      "style": [
+        "tailored",
+        "classic"
+      ],
+      "material": "cotton",
+      "pattern": "solid",
+      "weatherproof": false,
+      "boldness": 0,
       "img": "img/navy-blazer.jpg",
       "polyvore_id": "198746924_3",
       "polyvore_text": "etro stretch cotton blazer"
@@ -82,6 +129,14 @@
       "formality": 4,
       "warmth": 1,
       "colour": "grey",
+      "style": [
+        "tailored",
+        "preppy"
+      ],
+      "material": "linen",
+      "pattern": "check",
+      "weatherproof": false,
+      "boldness": 1,
       "img": "img/check-blazer.jpg",
       "polyvore_id": "204424835_2",
       "polyvore_text": "slim-fit linen blazer"
@@ -94,6 +149,15 @@
       "formality": 5,
       "warmth": 3,
       "colour": "grey",
+      "style": [
+        "tailored",
+        "minimal",
+        "classic"
+      ],
+      "material": "wool",
+      "pattern": "solid",
+      "weatherproof": false,
+      "boldness": 0,
       "img": "img/grey-overcoat.jpg",
       "polyvore_id": "193908475_3",
       "polyvore_text": "maison margiela grey coat"
@@ -106,6 +170,14 @@
       "formality": 3,
       "warmth": 3,
       "colour": "navy",
+      "style": [
+        "classic",
+        "preppy"
+      ],
+      "material": "wool",
+      "pattern": "solid",
+      "weatherproof": false,
+      "boldness": 1,
       "img": "img/duffle-coat.jpg",
       "polyvore_id": "208426091_3",
       "polyvore_text": "shearling duffle coat"
@@ -118,6 +190,14 @@
       "formality": 1,
       "warmth": 1,
       "colour": "navy",
+      "style": [
+        "minimal",
+        "classic"
+      ],
+      "material": "cotton",
+      "pattern": "solid",
+      "weatherproof": false,
+      "boldness": 0,
       "img": "img/navy-tee.jpg",
       "polyvore_id": "132081114_2",
       "polyvore_text": "solid tee"
@@ -130,6 +210,14 @@
       "formality": 2,
       "warmth": 1,
       "colour": "black",
+      "style": [
+        "classic",
+        "preppy"
+      ],
+      "material": "cotton",
+      "pattern": "striped",
+      "weatherproof": false,
+      "boldness": 1,
       "img": "img/striped-tee.jpg",
       "polyvore_id": "190423025_1",
       "polyvore_text": "a.p.c. striped t-shirt"
@@ -142,6 +230,14 @@
       "formality": 3,
       "warmth": 1,
       "colour": "white",
+      "style": [
+        "classic",
+        "preppy"
+      ],
+      "material": "cotton",
+      "pattern": "solid",
+      "weatherproof": false,
+      "boldness": 0,
       "img": "img/oxford-shirt.jpg",
       "polyvore_id": "191331286_1",
       "polyvore_text": "scotch soda men's oxford one pocket shirt"
@@ -154,6 +250,14 @@
       "formality": 2,
       "warmth": 2,
       "colour": "red",
+      "style": [
+        "rugged",
+        "retro"
+      ],
+      "material": "cotton",
+      "pattern": "check",
+      "weatherproof": false,
+      "boldness": 1,
       "img": "img/flannel.jpg",
       "polyvore_id": "156032190_3",
       "polyvore_text": "forever men's plaid shirt"
@@ -166,6 +270,14 @@
       "formality": 2,
       "warmth": 1,
       "colour": "blue",
+      "style": [
+        "rugged",
+        "classic"
+      ],
+      "material": "denim",
+      "pattern": "solid",
+      "weatherproof": false,
+      "boldness": 0,
       "img": "img/denim-shirt.jpg",
       "polyvore_id": "189956847_1",
       "polyvore_text": "shirts"
@@ -178,6 +290,14 @@
       "formality": 5,
       "warmth": 1,
       "colour": "white",
+      "style": [
+        "tailored",
+        "minimal"
+      ],
+      "material": "cotton",
+      "pattern": "solid",
+      "weatherproof": false,
+      "boldness": 0,
       "img": "img/dress-shirt.jpg",
       "polyvore_id": "126843063_3",
       "polyvore_text": "gucci white slim-fit tuxedo shirt"
@@ -190,6 +310,13 @@
       "formality": 4,
       "warmth": 1,
       "colour": "red",
+      "style": [
+        "tailored"
+      ],
+      "material": "cotton",
+      "pattern": "solid",
+      "weatherproof": false,
+      "boldness": 2,
       "img": "img/burgundy-shirt.jpg",
       "polyvore_id": "191046519_7",
       "polyvore_text": "men's fashion slim fit dress shirt long sleeve casual shirts"
@@ -202,6 +329,14 @@
       "formality": 3,
       "warmth": 3,
       "colour": "brown",
+      "style": [
+        "classic",
+        "minimal"
+      ],
+      "material": "knit",
+      "pattern": "solid",
+      "weatherproof": false,
+      "boldness": 0,
       "img": "img/camel-knit.jpg",
       "polyvore_id": "193742818_3",
       "polyvore_text": "crew knit"
@@ -214,6 +349,14 @@
       "formality": 3,
       "warmth": 2,
       "colour": "navy",
+      "style": [
+        "classic",
+        "preppy"
+      ],
+      "material": "knit",
+      "pattern": "solid",
+      "weatherproof": false,
+      "boldness": 0,
       "img": "img/navy-sweater.jpg",
       "polyvore_id": "206515078_2",
       "polyvore_text": "j.crew cotton v-neck sweater"
@@ -226,6 +369,14 @@
       "formality": 1,
       "warmth": 2,
       "colour": "black",
+      "style": [
+        "streetwear",
+        "sporty"
+      ],
+      "material": "cotton",
+      "pattern": "solid",
+      "weatherproof": false,
+      "boldness": 0,
       "img": "img/black-hoodie.jpg",
       "polyvore_id": "216810462_2",
       "polyvore_text": "east zipped hoodie"
@@ -238,6 +389,14 @@
       "formality": 2,
       "warmth": 1,
       "colour": "green",
+      "style": [
+        "preppy",
+        "sporty"
+      ],
+      "material": "cotton",
+      "pattern": "solid",
+      "weatherproof": false,
+      "boldness": 1,
       "img": "img/green-polo.jpg",
       "polyvore_id": "203841973_1",
       "polyvore_text": "lacoste men's short sleeve polo shirt"
@@ -250,6 +409,14 @@
       "formality": 2,
       "warmth": 2,
       "colour": "blue",
+      "style": [
+        "classic",
+        "minimal"
+      ],
+      "material": "denim",
+      "pattern": "solid",
+      "weatherproof": false,
+      "boldness": 0,
       "img": "img/dark-jeans.jpg",
       "polyvore_id": "102516618_4",
       "polyvore_text": "men's fashion jeans"
@@ -262,6 +429,14 @@
       "formality": 1,
       "warmth": 2,
       "colour": "blue",
+      "style": [
+        "streetwear",
+        "retro"
+      ],
+      "material": "denim",
+      "pattern": "solid",
+      "weatherproof": false,
+      "boldness": 0,
       "img": "img/light-jeans.jpg",
       "polyvore_id": "115632028_6",
       "polyvore_text": "scotch soda skinny"
@@ -274,6 +449,14 @@
       "formality": 2,
       "warmth": 2,
       "colour": "black",
+      "style": [
+        "edgy",
+        "minimal"
+      ],
+      "material": "denim",
+      "pattern": "solid",
+      "weatherproof": false,
+      "boldness": 0,
       "img": "img/black-jeans.jpg",
       "polyvore_id": "115632028_7",
       "polyvore_text": "jack jones original black"
@@ -286,6 +469,14 @@
       "formality": 2,
       "warmth": 2,
       "colour": "green",
+      "style": [
+        "rugged",
+        "streetwear"
+      ],
+      "material": "cotton",
+      "pattern": "solid",
+      "weatherproof": false,
+      "boldness": 0,
       "img": "img/olive-chinos.jpg",
       "polyvore_id": "192418850_2",
       "polyvore_text": "topman press khaki utility"
@@ -298,6 +489,14 @@
       "formality": 2,
       "warmth": 2,
       "colour": "red",
+      "style": [
+        "retro",
+        "preppy"
+      ],
+      "material": "cotton",
+      "pattern": "solid",
+      "weatherproof": false,
+      "boldness": 2,
       "img": "img/rust-chinos.jpg",
       "polyvore_id": "190919763_1",
       "polyvore_text": "de paris casual pants"
@@ -310,6 +509,14 @@
       "formality": 4,
       "warmth": 2,
       "colour": "grey",
+      "style": [
+        "tailored",
+        "preppy"
+      ],
+      "material": "wool",
+      "pattern": "check",
+      "weatherproof": false,
+      "boldness": 1,
       "img": "img/check-trousers.jpg",
       "polyvore_id": "192648120_2",
       "polyvore_text": "topman charcoal check skinny fit suit trousers"
@@ -322,6 +529,14 @@
       "formality": 5,
       "warmth": 2,
       "colour": "navy",
+      "style": [
+        "tailored",
+        "classic"
+      ],
+      "material": "wool",
+      "pattern": "solid",
+      "weatherproof": false,
+      "boldness": 0,
       "img": "img/navy-trousers.jpg",
       "polyvore_id": "194561041_2",
       "polyvore_text": "super pleated wool trousers"
@@ -334,6 +549,14 @@
       "formality": 4,
       "warmth": 2,
       "colour": "black",
+      "style": [
+        "tailored",
+        "minimal"
+      ],
+      "material": "cotton",
+      "pattern": "solid",
+      "weatherproof": false,
+      "boldness": 0,
       "img": "img/black-trousers.jpg",
       "polyvore_id": "108539915_3",
       "polyvore_text": "topman black jacquard skinny trousers"
@@ -346,6 +569,14 @@
       "formality": 1,
       "warmth": 1,
       "colour": "brown",
+      "style": [
+        "preppy",
+        "classic"
+      ],
+      "material": "cotton",
+      "pattern": "solid",
+      "weatherproof": false,
+      "boldness": 0,
       "img": "img/chino-shorts.jpg",
       "polyvore_id": "203841973_3",
       "polyvore_text": "topman khaki chino shorts"
@@ -358,6 +589,14 @@
       "formality": 1,
       "warmth": 1,
       "colour": "blue",
+      "style": [
+        "streetwear",
+        "retro"
+      ],
+      "material": "denim",
+      "pattern": "solid",
+      "weatherproof": false,
+      "boldness": 0,
       "img": "img/denim-shorts.jpg",
       "polyvore_id": "201767691_2",
       "polyvore_text": "river island light blue wash frayed denim shorts"
@@ -370,6 +609,15 @@
       "formality": 1,
       "warmth": 1,
       "colour": "white",
+      "style": [
+        "classic",
+        "minimal",
+        "retro"
+      ],
+      "material": "canvas",
+      "pattern": "solid",
+      "weatherproof": false,
+      "boldness": 0,
       "img": "img/white-lowtops.jpg",
       "polyvore_id": "116874895_5",
       "polyvore_text": "converse chuck taylor star core ox optical white men's classic shoes"
@@ -382,6 +630,14 @@
       "formality": 1,
       "warmth": 1,
       "colour": "black",
+      "style": [
+        "streetwear",
+        "retro"
+      ],
+      "material": "canvas",
+      "pattern": "solid",
+      "weatherproof": false,
+      "boldness": 0,
       "img": "img/old-skool.jpg",
       "polyvore_id": "138543998_6",
       "polyvore_text": "vans old skool trainers black/white"
@@ -394,6 +650,15 @@
       "formality": 1,
       "warmth": 1,
       "colour": "black",
+      "style": [
+        "streetwear",
+        "edgy",
+        "retro"
+      ],
+      "material": "canvas",
+      "pattern": "solid",
+      "weatherproof": false,
+      "boldness": 0,
       "img": "img/black-hightops.jpg",
       "polyvore_id": "148609366_8",
       "polyvore_text": "converse chuck taylor canvas high top sneakers"
@@ -406,6 +671,15 @@
       "formality": 2,
       "warmth": 1,
       "colour": "red",
+      "style": [
+        "retro",
+        "sporty",
+        "streetwear"
+      ],
+      "material": "suede",
+      "pattern": "solid",
+      "weatherproof": false,
+      "boldness": 2,
       "img": "img/maroon-hightops.jpg",
       "polyvore_id": "131596499_4",
       "polyvore_text": "nike blazer mid premium vintage maroon suede mens trainers"
@@ -418,6 +692,13 @@
       "formality": 3,
       "warmth": 1,
       "colour": "brown",
+      "style": [
+        "classic"
+      ],
+      "material": "suede",
+      "pattern": "solid",
+      "weatherproof": false,
+      "boldness": 1,
       "img": "img/camel-derbies.jpg",
       "polyvore_id": "138306698_5",
       "polyvore_text": "men's derby camel"
@@ -430,6 +711,14 @@
       "formality": 5,
       "warmth": 1,
       "colour": "black",
+      "style": [
+        "tailored",
+        "classic"
+      ],
+      "material": "leather",
+      "pattern": "solid",
+      "weatherproof": false,
+      "boldness": 0,
       "img": "img/black-derbies.jpg",
       "polyvore_id": "120883813_8",
       "polyvore_text": "dolce gabbana formal derby shoe"
@@ -442,6 +731,14 @@
       "formality": 4,
       "warmth": 1,
       "colour": "brown",
+      "style": [
+        "tailored",
+        "classic"
+      ],
+      "material": "leather",
+      "pattern": "solid",
+      "weatherproof": false,
+      "boldness": 0,
       "img": "img/brown-derbies.jpg",
       "polyvore_id": "192648120_6",
       "polyvore_text": "robert lace-up dress shoe"
@@ -454,6 +751,14 @@
       "formality": 2,
       "warmth": 3,
       "colour": "brown",
+      "style": [
+        "rugged",
+        "edgy"
+      ],
+      "material": "leather",
+      "pattern": "solid",
+      "weatherproof": true,
+      "boldness": 1,
       "img": "img/work-boots.jpg",
       "polyvore_id": "115632028_8",
       "polyvore_text": "dr. martens nero boot"
@@ -466,6 +771,14 @@
       "formality": 3,
       "warmth": 2,
       "colour": "navy",
+      "style": [
+        "classic",
+        "preppy"
+      ],
+      "material": "suede",
+      "pattern": "solid",
+      "weatherproof": false,
+      "boldness": 1,
       "img": "img/suede-boots.jpg",
       "polyvore_id": "190299080_4",
       "polyvore_text": "men suede boots"
@@ -478,6 +791,14 @@
       "formality": 3,
       "warmth": 2,
       "colour": "black",
+      "style": [
+        "edgy",
+        "minimal"
+      ],
+      "material": "leather",
+      "pattern": "solid",
+      "weatherproof": true,
+      "boldness": 0,
       "img": "img/chelsea-boots.jpg",
       "polyvore_id": "190818551_2",
       "polyvore_text": "dr. martens chelsea boot black men's boots"
@@ -490,6 +811,14 @@
       "formality": 1,
       "warmth": 3,
       "colour": "black",
+      "style": [
+        "streetwear",
+        "minimal"
+      ],
+      "material": "knit",
+      "pattern": "solid",
+      "weatherproof": false,
+      "boldness": 0,
       "img": "img/black-beanie.jpg",
       "polyvore_id": "114223930_5",
       "polyvore_text": "slouchy beanie slouch skull hat hat hat ribbed beanie one size black amazon clothing store"
@@ -502,6 +831,14 @@
       "formality": 1,
       "warmth": 3,
       "colour": "green",
+      "style": [
+        "rugged",
+        "streetwear"
+      ],
+      "material": "knit",
+      "pattern": "solid",
+      "weatherproof": false,
+      "boldness": 1,
       "img": "img/olive-beanie.jpg",
       "polyvore_id": "117125554_7",
       "polyvore_text": "topman knit beanie green one size"
@@ -514,6 +851,14 @@
       "formality": 1,
       "warmth": 1,
       "colour": "white",
+      "style": [
+        "sporty",
+        "streetwear"
+      ],
+      "material": "cotton",
+      "pattern": "striped",
+      "weatherproof": false,
+      "boldness": 1,
       "img": "img/cap.jpg",
       "polyvore_id": "134693679_8",
       "polyvore_text": "snapback cap vans"
@@ -526,6 +871,14 @@
       "formality": 2,
       "warmth": 1,
       "colour": "black",
+      "style": [
+        "classic",
+        "retro"
+      ],
+      "material": "synthetic",
+      "pattern": "solid",
+      "weatherproof": false,
+      "boldness": 0,
       "img": "img/wayfarers.jpg",
       "polyvore_id": "104803013_7",
       "polyvore_text": "ray-ban men's original wayfarer black sunglasses polarized green lenses"
@@ -538,6 +891,14 @@
       "formality": 3,
       "warmth": 1,
       "colour": "brown",
+      "style": [
+        "retro",
+        "classic"
+      ],
+      "material": "synthetic",
+      "pattern": "print",
+      "weatherproof": false,
+      "boldness": 1,
       "img": "img/tortoise-shades.jpg",
       "polyvore_id": "117733260_3",
       "polyvore_text": "j.crew sunglasses brown lenses"
@@ -550,6 +911,14 @@
       "formality": 4,
       "warmth": 1,
       "colour": "red",
+      "style": [
+        "classic",
+        "tailored"
+      ],
+      "material": "leather",
+      "pattern": "solid",
+      "weatherproof": false,
+      "boldness": 1,
       "img": "img/burgundy-watch.jpg",
       "polyvore_id": "177212025_5",
       "polyvore_text": "marc marc jacobs strap 38mm"
@@ -562,6 +931,14 @@
       "formality": 4,
       "warmth": 1,
       "colour": "grey",
+      "style": [
+        "minimal",
+        "tailored"
+      ],
+      "material": "metal",
+      "pattern": "solid",
+      "weatherproof": false,
+      "boldness": 0,
       "img": "img/steel-watch.jpg",
       "polyvore_id": "190879810_5",
       "polyvore_text": "stainless steel watch"
@@ -574,6 +951,14 @@
       "formality": 3,
       "warmth": 3,
       "colour": "green",
+      "style": [
+        "preppy",
+        "classic"
+      ],
+      "material": "wool",
+      "pattern": "striped",
+      "weatherproof": false,
+      "boldness": 1,
       "img": "img/stripe-scarf.jpg",
       "polyvore_id": "191343581_7",
       "polyvore_text": "banana republic mens stripe scarf"
@@ -586,6 +971,14 @@
       "formality": 4,
       "warmth": 3,
       "colour": "black",
+      "style": [
+        "minimal",
+        "classic"
+      ],
+      "material": "knit",
+      "pattern": "solid",
+      "weatherproof": false,
+      "boldness": 0,
       "img": "img/black-scarf.jpg",
       "polyvore_id": "190879810_7",
       "polyvore_text": "boss men's ribbed fringed scarf black"
@@ -598,6 +991,14 @@
       "formality": 2,
       "warmth": 2,
       "colour": "navy",
+      "style": [
+        "streetwear",
+        "sporty"
+      ],
+      "material": "cotton",
+      "pattern": "solid",
+      "weatherproof": false,
+      "boldness": 0,
       "img": "img/bomber-jacket.jpg",
       "polyvore_id": "203697475_6",
       "polyvore_text": "men's made cotton bomber jacket navy"
@@ -610,6 +1011,14 @@
       "formality": 4,
       "warmth": 2,
       "colour": "brown",
+      "style": [
+        "classic",
+        "tailored"
+      ],
+      "material": "cotton",
+      "pattern": "solid",
+      "weatherproof": true,
+      "boldness": 0,
       "img": "img/trench-coat.jpg",
       "polyvore_id": "215713358_3",
       "polyvore_text": "banana republic men khaki trench coat"
@@ -622,6 +1031,14 @@
       "formality": 2,
       "warmth": 1,
       "colour": "white",
+      "style": [
+        "minimal",
+        "boho"
+      ],
+      "material": "linen",
+      "pattern": "solid",
+      "weatherproof": false,
+      "boldness": 0,
       "img": "img/white-linen-shirt.jpg",
       "polyvore_id": "216444481_1",
       "polyvore_text": "stone rose white pastel linen button shirt"
@@ -634,6 +1051,15 @@
       "formality": 3,
       "warmth": 3,
       "colour": "navy",
+      "style": [
+        "preppy",
+        "classic",
+        "retro"
+      ],
+      "material": "knit",
+      "pattern": "solid",
+      "weatherproof": false,
+      "boldness": 0,
       "img": "img/navy-cardigan.jpg",
       "polyvore_id": "207907486_1",
       "polyvore_text": "topman navy twist cardigan"
@@ -646,6 +1072,14 @@
       "formality": 2,
       "warmth": 1,
       "colour": "navy",
+      "style": [
+        "classic",
+        "minimal"
+      ],
+      "material": "linen",
+      "pattern": "solid",
+      "weatherproof": false,
+      "boldness": 0,
       "img": "img/navy-casual-shirt.jpg",
       "polyvore_id": "207572109_1",
       "polyvore_text": "casual linen solid color long sleeve dress shirt men"
@@ -658,6 +1092,14 @@
       "formality": 2,
       "warmth": 2,
       "colour": "black",
+      "style": [
+        "streetwear",
+        "rugged"
+      ],
+      "material": "cotton",
+      "pattern": "solid",
+      "weatherproof": false,
+      "boldness": 0,
       "img": "img/black-cargo.jpg",
       "polyvore_id": "216309272_1",
       "polyvore_text": "straight leg solid color zipper fly cargo pants men"
@@ -670,6 +1112,14 @@
       "formality": 3,
       "warmth": 2,
       "colour": "white",
+      "style": [
+        "preppy",
+        "minimal"
+      ],
+      "material": "cotton",
+      "pattern": "solid",
+      "weatherproof": false,
+      "boldness": 1,
       "img": "img/white-trousers.jpg",
       "polyvore_id": "214434916_2",
       "polyvore_text": "tommy hilfiger men's chino twill trousers"
@@ -682,6 +1132,14 @@
       "formality": 2,
       "warmth": 2,
       "colour": "brown",
+      "style": [
+        "classic",
+        "preppy"
+      ],
+      "material": "cotton",
+      "pattern": "solid",
+      "weatherproof": false,
+      "boldness": 0,
       "img": "img/khaki-chinos.jpg",
       "polyvore_id": "212278415_2",
       "polyvore_text": "pure cotton pleated front pure cotton chino khaki"
@@ -694,6 +1152,14 @@
       "formality": 3,
       "warmth": 1,
       "colour": "navy",
+      "style": [
+        "preppy",
+        "classic"
+      ],
+      "material": "suede",
+      "pattern": "solid",
+      "weatherproof": false,
+      "boldness": 1,
       "img": "img/navy-loafers.jpg",
       "polyvore_id": "212659251_7",
       "polyvore_text": "mango man suede penny loafers"
@@ -706,6 +1172,13 @@
       "formality": 1,
       "warmth": 1,
       "colour": "navy",
+      "style": [
+        "sporty"
+      ],
+      "material": "synthetic",
+      "pattern": "solid",
+      "weatherproof": false,
+      "boldness": 0,
       "img": "img/navy-running.jpg",
       "polyvore_id": "215623503_7",
       "polyvore_text": "nike men's running shoes"
@@ -718,6 +1191,14 @@
       "formality": 1,
       "warmth": 1,
       "colour": "black",
+      "style": [
+        "streetwear",
+        "minimal"
+      ],
+      "material": "canvas",
+      "pattern": "solid",
+      "weatherproof": false,
+      "boldness": 0,
       "img": "img/black-backpack.jpg",
       "polyvore_id": "215693517_5",
       "polyvore_text": "backpack black"
@@ -730,6 +1211,14 @@
       "formality": 1,
       "warmth": 1,
       "colour": "green",
+      "style": [
+        "streetwear",
+        "retro"
+      ],
+      "material": "cotton",
+      "pattern": "solid",
+      "weatherproof": false,
+      "boldness": 1,
       "img": "img/bucket-hat.jpg",
       "polyvore_id": "211472731_6",
       "polyvore_text": "khaki beige cotton wide bucket hat cord"
@@ -742,6 +1231,14 @@
       "formality": 4,
       "warmth": 2,
       "colour": "brown",
+      "style": [
+        "classic",
+        "tailored"
+      ],
+      "material": "cotton",
+      "pattern": "solid",
+      "weatherproof": true,
+      "boldness": 0,
       "img": "img/w-trench-coat.jpg",
       "polyvore_id": "136402713_2",
       "polyvore_text": "uniqlo women trench coat"
@@ -754,6 +1251,14 @@
       "formality": 4,
       "warmth": 3,
       "colour": "brown",
+      "style": [
+        "classic",
+        "minimal"
+      ],
+      "material": "wool",
+      "pattern": "solid",
+      "weatherproof": false,
+      "boldness": 0,
       "img": "img/w-camel-coat.jpg",
       "polyvore_id": "214914225_1",
       "polyvore_text": "lands end women's wool coat"
@@ -766,6 +1271,14 @@
       "formality": 5,
       "warmth": 3,
       "colour": "black",
+      "style": [
+        "tailored",
+        "minimal"
+      ],
+      "material": "wool",
+      "pattern": "solid",
+      "weatherproof": false,
+      "boldness": 0,
       "img": "img/w-black-coat.jpg",
       "polyvore_id": "136755449_2",
       "polyvore_text": "relaxed wool coat"
@@ -778,6 +1291,14 @@
       "formality": 1,
       "warmth": 2,
       "colour": "black",
+      "style": [
+        "sporty",
+        "rugged"
+      ],
+      "material": "synthetic",
+      "pattern": "solid",
+      "weatherproof": true,
+      "boldness": 0,
       "img": "img/w-rain-jacket.jpg",
       "polyvore_id": "205211881_2",
       "polyvore_text": "north face women's hooded rain jacket"
@@ -790,6 +1311,13 @@
       "formality": 3,
       "warmth": 2,
       "colour": "black",
+      "style": [
+        "edgy"
+      ],
+      "material": "leather",
+      "pattern": "solid",
+      "weatherproof": false,
+      "boldness": 1,
       "img": "img/w-leather-jacket.jpg",
       "polyvore_id": "213100564_2",
       "polyvore_text": "iro women's moto black leather jacket"
@@ -802,6 +1330,14 @@
       "formality": 2,
       "warmth": 2,
       "colour": "blue",
+      "style": [
+        "streetwear",
+        "retro"
+      ],
+      "material": "denim",
+      "pattern": "solid",
+      "weatherproof": false,
+      "boldness": 0,
       "img": "img/w-denim-jacket.jpg",
       "polyvore_id": "215621008_2",
       "polyvore_text": "gap women long denim jacket"
@@ -814,6 +1350,14 @@
       "formality": 4,
       "warmth": 1,
       "colour": "navy",
+      "style": [
+        "tailored",
+        "classic"
+      ],
+      "material": "cotton",
+      "pattern": "solid",
+      "weatherproof": false,
+      "boldness": 0,
       "img": "img/w-navy-blazer.jpg",
       "polyvore_id": "117098194_2",
       "polyvore_text": "women's plus size long sleeve tailored blazer"
@@ -826,6 +1370,14 @@
       "formality": 4,
       "warmth": 1,
       "colour": "black",
+      "style": [
+        "tailored",
+        "edgy"
+      ],
+      "material": "cotton",
+      "pattern": "solid",
+      "weatherproof": false,
+      "boldness": 1,
       "img": "img/w-black-blazer.jpg",
       "polyvore_id": "101752035_7",
       "polyvore_text": "casual collarless faux pocket embellished puff blazer women"
@@ -838,6 +1390,14 @@
       "formality": 2,
       "warmth": 2,
       "colour": "grey",
+      "style": [
+        "minimal",
+        "classic"
+      ],
+      "material": "knit",
+      "pattern": "solid",
+      "weatherproof": false,
+      "boldness": 0,
       "img": "img/w-grey-cardigan.jpg",
       "polyvore_id": "124682638_2",
       "polyvore_text": "women's cashmere blend cardigan sweater assorted colors"
@@ -850,6 +1410,15 @@
       "formality": 4,
       "warmth": 1,
       "colour": "white",
+      "style": [
+        "classic",
+        "minimal",
+        "romantic"
+      ],
+      "material": "cotton",
+      "pattern": "solid",
+      "weatherproof": false,
+      "boldness": 0,
       "img": "img/w-white-blouse.jpg",
       "polyvore_id": "177771653_1",
       "polyvore_text": "uniqlo women long sleeve blouse"
@@ -862,6 +1431,14 @@
       "formality": 3,
       "warmth": 1,
       "colour": "green",
+      "style": [
+        "romantic",
+        "boho"
+      ],
+      "material": "silk",
+      "pattern": "solid",
+      "weatherproof": false,
+      "boldness": 1,
       "img": "img/w-olive-blouse.jpg",
       "polyvore_id": "215867438_1",
       "polyvore_text": "women long sleeve blouse"
@@ -874,6 +1451,14 @@
       "formality": 1,
       "warmth": 1,
       "colour": "navy",
+      "style": [
+        "minimal",
+        "classic"
+      ],
+      "material": "cotton",
+      "pattern": "solid",
+      "weatherproof": false,
+      "boldness": 0,
       "img": "img/w-navy-tee.jpg",
       "polyvore_id": "214304564_1",
       "polyvore_text": "women's pocket t-shirt"
@@ -886,6 +1471,14 @@
       "formality": 2,
       "warmth": 1,
       "colour": "black",
+      "style": [
+        "classic",
+        "preppy"
+      ],
+      "material": "cotton",
+      "pattern": "striped",
+      "weatherproof": false,
+      "boldness": 1,
       "img": "img/w-striped-tee.jpg",
       "polyvore_id": "132790154_1",
       "polyvore_text": "proenza schouler striped tee"
@@ -898,6 +1491,14 @@
       "formality": 2,
       "warmth": 1,
       "colour": "blue",
+      "style": [
+        "rugged",
+        "classic"
+      ],
+      "material": "denim",
+      "pattern": "solid",
+      "weatherproof": false,
+      "boldness": 0,
       "img": "img/w-denim-shirt.jpg",
       "polyvore_id": "164393640_1",
       "polyvore_text": "new look denim shirt"
@@ -910,6 +1511,14 @@
       "formality": 4,
       "warmth": 2,
       "colour": "black",
+      "style": [
+        "minimal",
+        "tailored"
+      ],
+      "material": "knit",
+      "pattern": "solid",
+      "weatherproof": false,
+      "boldness": 0,
       "img": "img/w-black-turtleneck.jpg",
       "polyvore_id": "214835350_1",
       "polyvore_text": "women's j.crew turtleneck sweater"
@@ -922,6 +1531,14 @@
       "formality": 2,
       "warmth": 3,
       "colour": "grey",
+      "style": [
+        "classic",
+        "preppy"
+      ],
+      "material": "knit",
+      "pattern": "solid",
+      "weatherproof": false,
+      "boldness": 0,
       "img": "img/w-grey-cable-knit.jpg",
       "polyvore_id": "213450214_1",
       "polyvore_text": "women's j.crew cambridge cable turtleneck sweater"
@@ -934,6 +1551,14 @@
       "formality": 2,
       "warmth": 3,
       "colour": "red",
+      "style": [
+        "classic",
+        "retro"
+      ],
+      "material": "knit",
+      "pattern": "solid",
+      "weatherproof": false,
+      "boldness": 2,
       "img": "img/w-red-jumper.jpg",
       "polyvore_id": "212381804_1",
       "polyvore_text": "crewneck knit sweater"
@@ -946,6 +1571,14 @@
       "formality": 3,
       "warmth": 2,
       "colour": "brown",
+      "style": [
+        "minimal",
+        "classic"
+      ],
+      "material": "wool",
+      "pattern": "solid",
+      "weatherproof": false,
+      "boldness": 0,
       "img": "img/w-beige-turtleneck.jpg",
       "polyvore_id": "208717543_1",
       "polyvore_text": "cashmere turtleneck"
@@ -958,6 +1591,14 @@
       "formality": 2,
       "warmth": 2,
       "colour": "navy",
+      "style": [
+        "classic",
+        "minimal"
+      ],
+      "material": "denim",
+      "pattern": "solid",
+      "weatherproof": false,
+      "boldness": 0,
       "img": "img/w-dark-jeans.jpg",
       "polyvore_id": "183846808_3",
       "polyvore_text": "women's hudson jeans skinny jeans"
@@ -970,6 +1611,14 @@
       "formality": 1,
       "warmth": 2,
       "colour": "blue",
+      "style": [
+        "streetwear",
+        "retro"
+      ],
+      "material": "denim",
+      "pattern": "solid",
+      "weatherproof": false,
+      "boldness": 0,
       "img": "img/w-light-jeans.jpg",
       "polyvore_id": "208467199_3",
       "polyvore_text": "uniqlo women ultra stretch jeans"
@@ -982,6 +1631,14 @@
       "formality": 2,
       "warmth": 1,
       "colour": "white",
+      "style": [
+        "minimal",
+        "preppy"
+      ],
+      "material": "denim",
+      "pattern": "solid",
+      "weatherproof": false,
+      "boldness": 1,
       "img": "img/w-white-jeans.jpg",
       "polyvore_id": "216947464_2",
       "polyvore_text": "women's barbour essential cropped trousers white"
@@ -994,6 +1651,14 @@
       "formality": 4,
       "warmth": 2,
       "colour": "black",
+      "style": [
+        "tailored",
+        "minimal"
+      ],
+      "material": "wool",
+      "pattern": "solid",
+      "weatherproof": false,
+      "boldness": 0,
       "img": "img/w-black-trousers.jpg",
       "polyvore_id": "132367244_3",
       "polyvore_text": "tuxedo trousers"
@@ -1006,6 +1671,14 @@
       "formality": 3,
       "warmth": 2,
       "colour": "brown",
+      "style": [
+        "classic",
+        "minimal"
+      ],
+      "material": "cotton",
+      "pattern": "solid",
+      "weatherproof": false,
+      "boldness": 0,
       "img": "img/w-brown-pants.jpg",
       "polyvore_id": "174762890_2",
       "polyvore_text": "h&m trousers"
@@ -1018,6 +1691,15 @@
       "formality": 4,
       "warmth": 1,
       "colour": "navy",
+      "style": [
+        "preppy",
+        "classic",
+        "romantic"
+      ],
+      "material": "synthetic",
+      "pattern": "solid",
+      "weatherproof": false,
+      "boldness": 0,
       "img": "img/w-navy-pleated-skirt.jpg",
       "polyvore_id": "215626599_2",
       "polyvore_text": "pleated midi skirt"
@@ -1030,6 +1712,14 @@
       "formality": 3,
       "warmth": 1,
       "colour": "white",
+      "style": [
+        "romantic",
+        "boho"
+      ],
+      "material": "cotton",
+      "pattern": "solid",
+      "weatherproof": false,
+      "boldness": 1,
       "img": "img/w-white-skirt.jpg",
       "polyvore_id": "191821836_3",
       "polyvore_text": "pleated lace midi skirt g"
@@ -1042,6 +1732,14 @@
       "formality": 3,
       "warmth": 2,
       "colour": "red",
+      "style": [
+        "romantic",
+        "retro"
+      ],
+      "material": "synthetic",
+      "pattern": "solid",
+      "weatherproof": false,
+      "boldness": 2,
       "img": "img/w-burgundy-skirt.jpg",
       "polyvore_id": "212682022_2",
       "polyvore_text": "pink midi pleated skirt"
@@ -1054,6 +1752,14 @@
       "formality": 2,
       "warmth": 1,
       "colour": "navy",
+      "style": [
+        "preppy",
+        "classic"
+      ],
+      "material": "cotton",
+      "pattern": "solid",
+      "weatherproof": false,
+      "boldness": 0,
       "img": "img/w-navy-shorts.jpg",
       "polyvore_id": "214217327_4",
       "polyvore_text": "women’s barbour shorts navy"
@@ -1066,6 +1772,14 @@
       "formality": 1,
       "warmth": 1,
       "colour": "green",
+      "style": [
+        "rugged",
+        "streetwear"
+      ],
+      "material": "cotton",
+      "pattern": "solid",
+      "weatherproof": false,
+      "boldness": 0,
       "img": "img/w-olive-shorts.jpg",
       "polyvore_id": "215670482_3",
       "polyvore_text": "women's topshop utility shorts"
@@ -1078,6 +1792,15 @@
       "formality": 1,
       "warmth": 1,
       "colour": "white",
+      "style": [
+        "classic",
+        "retro",
+        "minimal"
+      ],
+      "material": "canvas",
+      "pattern": "solid",
+      "weatherproof": false,
+      "boldness": 0,
       "img": "img/w-white-canvas.jpg",
       "polyvore_id": "121252725_3",
       "polyvore_text": "converse women's star sneakers"
@@ -1090,6 +1813,14 @@
       "formality": 2,
       "warmth": 1,
       "colour": "white",
+      "style": [
+        "minimal",
+        "sporty"
+      ],
+      "material": "leather",
+      "pattern": "solid",
+      "weatherproof": false,
+      "boldness": 0,
       "img": "img/w-white-leather-sneakers.jpg",
       "polyvore_id": "215100267_4",
       "polyvore_text": "lacoste women's sneakers"
@@ -1102,6 +1833,15 @@
       "formality": 4,
       "warmth": 1,
       "colour": "black",
+      "style": [
+        "tailored",
+        "classic",
+        "romantic"
+      ],
+      "material": "suede",
+      "pattern": "solid",
+      "weatherproof": false,
+      "boldness": 1,
       "img": "img/w-black-pumps.jpg",
       "polyvore_id": "207546825_5",
       "polyvore_text": "women's women's high-heeled pumps"
@@ -1114,6 +1854,14 @@
       "formality": 3,
       "warmth": 1,
       "colour": "black",
+      "style": [
+        "classic",
+        "romantic"
+      ],
+      "material": "leather",
+      "pattern": "solid",
+      "weatherproof": false,
+      "boldness": 0,
       "img": "img/w-black-flats.jpg",
       "polyvore_id": "204074652_4",
       "polyvore_text": "gianvito ballet flats"
@@ -1126,6 +1874,14 @@
       "formality": 3,
       "warmth": 1,
       "colour": "red",
+      "style": [
+        "preppy",
+        "retro"
+      ],
+      "material": "suede",
+      "pattern": "solid",
+      "weatherproof": false,
+      "boldness": 2,
       "img": "img/w-red-loafers.jpg",
       "polyvore_id": "156326864_3",
       "polyvore_text": "tod's women suede loafers"
@@ -1138,6 +1894,14 @@
       "formality": 3,
       "warmth": 1,
       "colour": "black",
+      "style": [
+        "classic",
+        "minimal"
+      ],
+      "material": "leather",
+      "pattern": "solid",
+      "weatherproof": false,
+      "boldness": 0,
       "img": "img/w-black-sandals.jpg",
       "polyvore_id": "207039610_4",
       "polyvore_text": "sandals women's sandals choies"
@@ -1150,6 +1914,13 @@
       "formality": 1,
       "warmth": 1,
       "colour": "brown",
+      "style": [
+        "boho"
+      ],
+      "material": "leather",
+      "pattern": "solid",
+      "weatherproof": false,
+      "boldness": 0,
       "img": "img/w-tan-sandals.jpg",
       "polyvore_id": "195631903_3",
       "polyvore_text": "women's slide sandals"
@@ -1162,6 +1933,14 @@
       "formality": 3,
       "warmth": 2,
       "colour": "black",
+      "style": [
+        "edgy",
+        "classic"
+      ],
+      "material": "leather",
+      "pattern": "solid",
+      "weatherproof": false,
+      "boldness": 0,
       "img": "img/w-ankle-boots.jpg",
       "polyvore_id": "181645918_4",
       "polyvore_text": "chloé women's ankle boots"
@@ -1174,6 +1953,14 @@
       "formality": 3,
       "warmth": 3,
       "colour": "brown",
+      "style": [
+        "classic",
+        "boho"
+      ],
+      "material": "leather",
+      "pattern": "solid",
+      "weatherproof": false,
+      "boldness": 1,
       "img": "img/w-knee-boots.jpg",
       "polyvore_id": "183113460_3",
       "polyvore_text": "knee-high boots"
@@ -1186,6 +1973,14 @@
       "formality": 1,
       "warmth": 3,
       "colour": "green",
+      "style": [
+        "rugged",
+        "sporty"
+      ],
+      "material": "synthetic",
+      "pattern": "solid",
+      "weatherproof": true,
+      "boldness": 1,
       "img": "img/w-green-wellies.jpg",
       "polyvore_id": "210428633_4",
       "polyvore_text": "women's hunter original tall rain boot"
@@ -1198,6 +1993,14 @@
       "formality": 4,
       "warmth": 1,
       "colour": "navy",
+      "style": [
+        "classic",
+        "tailored"
+      ],
+      "material": "leather",
+      "pattern": "solid",
+      "weatherproof": false,
+      "boldness": 0,
       "img": "img/w-navy-handbag.jpg",
       "polyvore_id": "206440830_4",
       "polyvore_text": "women's satchel handbag"
@@ -1210,6 +2013,14 @@
       "formality": 2,
       "warmth": 1,
       "colour": "white",
+      "style": [
+        "minimal",
+        "sporty"
+      ],
+      "material": "canvas",
+      "pattern": "solid",
+      "weatherproof": false,
+      "boldness": 0,
       "img": "img/w-white-tote.jpg",
       "polyvore_id": "203955931_3",
       "polyvore_text": "lacoste women's vertical tote bag"
@@ -1222,6 +2033,14 @@
       "formality": 2,
       "warmth": 1,
       "colour": "brown",
+      "style": [
+        "boho",
+        "retro"
+      ],
+      "material": "leather",
+      "pattern": "solid",
+      "weatherproof": false,
+      "boldness": 0,
       "img": "img/w-brown-backpack.jpg",
       "polyvore_id": "153964785_5",
       "polyvore_text": "women's vertical buckles backpack handbag"
@@ -1234,6 +2053,14 @@
       "formality": 1,
       "warmth": 1,
       "colour": "brown",
+      "style": [
+        "boho",
+        "romantic"
+      ],
+      "material": "straw",
+      "pattern": "solid",
+      "weatherproof": false,
+      "boldness": 1,
       "img": "img/w-straw-hat.jpg",
       "polyvore_id": "164441992_8",
       "polyvore_text": "women's topshop floppy straw hat"
@@ -1246,6 +2073,14 @@
       "formality": 2,
       "warmth": 3,
       "colour": "brown",
+      "style": [
+        "classic",
+        "minimal"
+      ],
+      "material": "knit",
+      "pattern": "solid",
+      "weatherproof": false,
+      "boldness": 0,
       "img": "img/w-camel-scarf.jpg",
       "polyvore_id": "212762720_7",
       "polyvore_text": "women's knit scarf"
@@ -1258,6 +2093,14 @@
       "formality": 2,
       "warmth": 3,
       "colour": "navy",
+      "style": [
+        "classic",
+        "preppy"
+      ],
+      "material": "wool",
+      "pattern": "check",
+      "weatherproof": false,
+      "boldness": 0,
       "img": "img/w-navy-scarf.jpg",
       "polyvore_id": "214665750_6",
       "polyvore_text": "barneys new york women's scarf"
@@ -1270,6 +2113,14 @@
       "formality": 2,
       "warmth": 3,
       "colour": "red",
+      "style": [
+        "classic",
+        "romantic"
+      ],
+      "material": "knit",
+      "pattern": "solid",
+      "weatherproof": false,
+      "boldness": 1,
       "img": "img/w-burgundy-scarf.jpg",
       "polyvore_id": "216903226_7",
       "polyvore_text": "purple women's jersey scarf"
@@ -1282,6 +2133,14 @@
       "formality": 2,
       "warmth": 1,
       "colour": "black",
+      "style": [
+        "retro",
+        "edgy"
+      ],
+      "material": "synthetic",
+      "pattern": "solid",
+      "weatherproof": false,
+      "boldness": 1,
       "img": "img/w-sunglasses.jpg",
       "polyvore_id": "127708246_4",
       "polyvore_text": "women's sunglasses"
@@ -1294,6 +2153,14 @@
       "formality": 4,
       "warmth": 1,
       "colour": "brown",
+      "style": [
+        "classic",
+        "tailored"
+      ],
+      "material": "leather",
+      "pattern": "solid",
+      "weatherproof": false,
+      "boldness": 0,
       "img": "img/w-watch.jpg",
       "polyvore_id": "152952950_4",
       "polyvore_text": "women's watch"
@@ -1306,6 +2173,14 @@
       "formality": 3,
       "warmth": 1,
       "colour": "brown",
+      "style": [
+        "romantic",
+        "boho"
+      ],
+      "material": "metal",
+      "pattern": "solid",
+      "weatherproof": false,
+      "boldness": 1,
       "img": "img/w-gold-necklace.jpg",
       "polyvore_id": "207205898_6",
       "polyvore_text": "women's embellished necklace"
