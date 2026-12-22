@@ -72,6 +72,7 @@
   .wr-value { text-align: center; overflow-wrap: anywhere; font-size: 12px; }
   .wr-count { color: var(--subtle); font-size: 11px; text-align: center; }
   .picker .actions { margin-top: 12px; }
+  #wardrobe-search { width: 100%; margin: 8px 0 2px; }
   .outfits { padding: 25px; }
   .saved { display: flex; flex-wrap: wrap; gap: 12px; margin-top: 12px; }
   .saved button { width: 170px; background: var(--surface); display: grid; gap: 6px; }
@@ -158,6 +159,8 @@
 
       <section class="panel picker" aria-label="Wardrobe">
         <div class="head"><h2>Wardrobe</h2><button type="button" data-new-look>New look</button></div>
+        <label class="vh" for="wardrobe-search">Search wardrobe</label>
+        <input id="wardrobe-search" data-search type="search" maxlength="40" placeholder="Search navy, boots, leather…" autocomplete="off">
         <div data-rows></div>
         <div class="row-flex actions">
           <button type="button" data-undo disabled>Undo</button>
@@ -191,6 +194,16 @@
   const bySlot = Object.fromEntries(SLOTS.map(s => [s, items.filter(i => i.slot === s).map(i => i.key)]));
   SLOTS.forEach(s => { if (OPTIONAL.has(s)) bySlot[s].unshift(null); });
   const nameOf = k => (k ? byKey[k].name : 'nothing');
+  let wardrobeQuery = '';
+  function slotList(s) {
+    const q = wardrobeQuery.trim().toLowerCase();
+    if (!q) return bySlot[s];
+    return bySlot[s].filter(k => {
+      if (!k) return false;
+      const i = byKey[k];
+      return [i.name, i.colour, i.material, i.pattern, i.slot, ...(i.style || [])].join(' ').toLowerCase().includes(q);
+    });
+  }
 
   // Deterministic conversations. Each step offers two replies; `set` is the garment change,
   // `op` a rule-based operation, `say` the scripted stylist line (the LLM only rewrites it).
@@ -489,13 +502,15 @@
   function render() {
     $('[data-board]').innerHTML = boardHTML(state.look);
     $$('[data-row]').forEach(row => {
-      const s = row.dataset.row, list = bySlot[s], idx = list.indexOf(state.look[s]);
+      const s = row.dataset.row, list = slotList(s), idx = list.indexOf(state.look[s]);
       row.querySelector('.wr-value').textContent = state.look[s] ? byKey[state.look[s]].name : 'None';
-      row.querySelector('.wr-count').textContent = `${idx + 1} / ${list.length}`;
+      const filtered = Boolean(wardrobeQuery.trim());
+      const count = !list.length ? 'no match' : idx < 0 ? `${list.length} match${list.length === 1 ? '' : 'es'}` : `${idx + 1} / ${list.length}${filtered ? ' match' : ''}`;
+      row.querySelector('.wr-count').textContent = count;
       const lock = row.querySelector('[data-lock]');
       lock.textContent = state.locks[s] ? 'Locked' : 'Lock';
       lock.setAttribute('aria-pressed', String(Boolean(state.locks[s])));
-      row.querySelectorAll('[data-step]').forEach(b => { b.disabled = Boolean(state.locks[s]); });
+      row.querySelectorAll('[data-step]').forEach(b => { b.disabled = Boolean(state.locks[s]) || !list.length; });
     });
     const m = metrics(state.look), t = state.target;
     const bar = (v, max, tv) => `<div class="bar"><i style="width:${(v / max) * 100}%"></i><b style="left:calc(${(tv / max) * 100}% - 1px)" title="ideal"></b></div>`;
@@ -967,13 +982,21 @@
       if (b.hasAttribute('data-lock')) { state.locks[s] = !state.locks[s]; if (study && state.locks[s]) study.log.locks++; }
       else if (!state.locks[s]) {
         beginChange();
-        const list = bySlot[s], i = list.indexOf(state.look[s]);
-        state.look[s] = list[(i + Number(b.dataset.step) + list.length) % list.length];
+        const list = slotList(s);
+        if (!list.length) return;
+        const i = list.indexOf(state.look[s]);
+        const from = i < 0 ? (Number(b.dataset.step) > 0 ? -1 : 0) : i;
+        state.look[s] = list[(from + Number(b.dataset.step) + list.length) % list.length];
         endChange();
         if (study) study.log.manual++;
       }
       render();
     }
+  });
+
+  $('[data-search]').addEventListener('input', e => {
+    wardrobeQuery = e.target.value;
+    render();
   });
 
   if (study) {

@@ -1,6 +1,6 @@
 # StyleLoop: a creativity support tool for building outfits
 
-StyleLoop helps people who aren't fashion experts explore outfit ideas. You say where you're going, and a stylist chat suggests and explains changes. You can also name a look you like, lock the pieces you love, undo a change, shuffle, and save looks.
+StyleLoop helps people who aren't fashion experts explore outfit ideas. You say where you're going, and a stylist chat suggests and explains changes. You can also name a look you like, search the wardrobe, lock the pieces you love, undo a change, shuffle, and save looks.
 
 It combines three computational systems:
 
