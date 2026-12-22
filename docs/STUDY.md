@@ -29,7 +29,7 @@ Sub-questions:
 
 **Observed failure modes of the free model**, handled in code: it picks a suggested reply almost every time (now only accepted if the user's words overlap with it); it over-fills the JSON (contradictions removed); it answers "lose the watch" with a swap (rewritten to remove); and it reads "how do I look" as a style change (rating questions skip the LLM).
 
-**Study 2** (`?study=2`) keeps the same two tasks as study 1, and adds the later tools: LLM intent parsing, named garments, undo, wardrobe search, text inspiration, and photo upload with My clothes. Study 1 stays frozen.
+**Study 2** (`?study=2`) keeps the same two tasks as study 1, and adds the later tools: LLM intent parsing, named garments, undo, wardrobe search, text inspiration, and photo upload with My clothes. Text in "A look you like" always goes to the LLM; a garment named there is worn too, and the LLM steers the rest. In the chat, a named garment still skips the LLM and counts as `fb`. Study 1 stays frozen.
 
 ## Systems combined
 1. **Generative AI:** a free LLM via OpenRouter (Nemotron 3.5 Lightning, falling back to Gemma 4). In study 1 it only wrote the stylist's reaction, placed before the facts. A rule-based critic rejects any reaction that names garments, colours or scores; one retry, then the scripted line. (Report finding: when it rewrote whole replies, only 3/8 were faithful; with reaction + facts, 8/8.) After study 1 it also parses free text into validated constraints and writes a title and description for a saved look. It still never picks a garment.

@@ -45,7 +45,7 @@
   .studio { display: grid; grid-template-columns: minmax(240px, 1fr) minmax(0, 1.7fr) minmax(220px, 0.9fr); gap: 8px; padding: 8px; flex: 1; min-height: 0; }
   .studio.solo { grid-template-columns: minmax(0, 2fr) minmax(0, 1fr); }
   .studio.solo .chat { display: none; }
-  .panel { min-width: 0; min-height: 0; padding: 8px; border: 1px solid var(--line); }
+  .panel { position: relative; min-width: 0; min-height: 0; padding: 8px; border: 1px solid var(--line); }
   .chat, .board, .picker { display: flex; flex-direction: column; background: var(--surface); overflow: hidden; }
   .chat { overflow: hidden; }
   .head { display: flex; align-items: center; justify-content: space-between; flex-wrap: wrap; gap: 4px; }
@@ -335,7 +335,10 @@
         const canvas = document.createElement('canvas');
         canvas.width = Math.max(1, Math.round(img.width * scale));
         canvas.height = Math.max(1, Math.round(img.height * scale));
-        canvas.getContext('2d').drawImage(img, 0, 0, canvas.width, canvas.height);
+        const ctx = canvas.getContext('2d');
+        ctx.fillStyle = '#fff';  // JPEG has no transparency: without this it turns black
+        ctx.fillRect(0, 0, canvas.width, canvas.height);
+        ctx.drawImage(img, 0, 0, canvas.width, canvas.height);
         URL.revokeObjectURL(url);
         resolve(canvas.toDataURL('image/jpeg', 0.82));
       };
@@ -870,7 +873,8 @@
     const slots = (named ? intent.slots : SLOTS).filter(s => !state.locks[s]);
     // Greedy: take the single best change, update the trial look, then score the remaining slots against it.
     // A named slot must change ("swap the top", "add a scarf"); otherwise a change must improve the score.
-    const trial = { ...state.look }, moves = [];
+    const trial = { ...state.look }, moves = (intent.wear || []).map(k => [byKey[k].slot, k]);
+    moves.forEach(([s, k]) => { trial[s] = k; });
     while (moves.length < intent.max_changes) {
       const best = slots.filter(s => !moves.some(m => m[0] === s)).map(s => {
         const ok = (k, lenient) => k !== state.look[s] && !wrongWay(s, k, lenient) && !(named && k === null && !state.look[s]);
@@ -940,7 +944,8 @@
   }
 
   // Free text typed in the chat: AI intent first (not in study v1), keyword rules as the fallback.
-  async function handleFree(text) {
+  // An inspiration describes a whole look: the AI steers it, and a garment named in it is worn as well.
+  async function handleFree(text, inspiration = false) {
     const useAI = !LEGACY && aiOn !== false;
     bubble('you', text);
     state.history.push({ role: 'you', text });
@@ -951,7 +956,7 @@
     if (exact || /\b(rate|score)\b|how (do|does) (i|it|this|my outfit) look|what do you think/i.test(text)) return respond(exact || OP(text, 'rate'), text);
     // A named wardrobe item is resolved by the page, before the LLM. Study 1 stays on its original matcher.
     const named = LEGACY ? [] : namedItems(text);
-    if (named.length) {
+    if (named.length && !(inspiration && useAI)) {
       if (study) study.log.fb++;
       await respond({ label: text, intent: intentOf({ items: named }), free: true }, text);
       return;
@@ -962,6 +967,12 @@
       if (intent && intent.reply_index !== null && options()[intent.reply_index]) option = options()[intent.reply_index];
       else if (intent && intent.op !== 'none' && !(intent.op === 'steer' && emptyIntent(intent))) option = { label: text, intent, free: true };
       if (study) study.log[option ? 'ai' : 'fb']++;
+      if (!option && named.length) option = { label: text, intent: intentOf({ items: named }), free: true };
+      else if (option && option.free && option.intent) {
+        const wear = named.filter(k => !state.locks[byKey[k].slot]);
+        option.intent.wear = wear;
+        option.intent.slots = option.intent.slots.filter(s => !wear.some(k => byKey[k].slot === s));
+      }
     } else if (study && !LEGACY) {
       study.log.fb++;
     }
@@ -1025,6 +1036,7 @@
     state.look = scene.look ? { ...scene.look } : Object.fromEntries(SLOTS.map(s => [s, bySlot[s][Math.floor(Math.random() * bySlot[s].length)]]));
     document.querySelector('.studio').classList.toggle('solo', solo);
     $('.messages').replaceChildren();
+    $('[data-own-status]').textContent = '';
     $('[data-occasion-label]').textContent = scene.label;
     show('studio');
     render();
@@ -1077,7 +1089,7 @@
   async function startWithInspiration(scene, occasion) {
     const inspiration = $('#inspiration').value.trim();
     await startScene(scene, occasion);
-    if (inspiration) await handleFree(inspiration);
+    if (inspiration) await handleFree(inspiration, true);
   }
 
   $('.start-form').addEventListener('submit', e => {
@@ -1099,7 +1111,7 @@
     e.preventDefault();
     const text = $('[data-study-inspiration]').value.trim();
     if (!text) return;
-    handleFree(text);
+    handleFree(text, true);
   });
 
   document.addEventListener('click', e => {
@@ -1287,6 +1299,7 @@
     closeMine();
     renderMine();
     render();
+    $('[data-own-status]').textContent = '';
     status.textContent = `${name} is gone.`;
   });
   $('[data-mine-edit]').addEventListener('submit', e => {
@@ -1328,6 +1341,7 @@
     $('[data-study-inspire]').hidden = true;
   } else if (study) {
     document.querySelector('.studio').classList.add('study2');
+    $('[data-new-look]').hidden = true;
     $('.picker').insertBefore($('[data-own]'), $('[data-mine]'));
   }
 
