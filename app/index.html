@@ -35,7 +35,8 @@
   .center { display: grid; align-content: center; justify-items: center; gap: 16px; padding: clamp(35px, 7vw, 72px) 18px; text-align: center; }
   h1 { font-size: clamp(28px, 5vw, 48px); line-height: 1.05; letter-spacing: -.06em; text-transform: uppercase; text-wrap: balance; }
   .lede { max-width: 60ch; color: var(--subtle); font: 16px/1.5 system-ui, sans-serif; }
-  .start-form { display: grid; width: min(100%, 580px); gap: 9px; margin-top: 12px; text-align: start; }
+  .start-form, .own { width: min(100%, 580px); text-align: start; }
+  .start-form { display: grid; gap: 9px; margin-top: 12px; }
   .row-flex { display: flex; flex-wrap: wrap; gap: 6px; }
   .start-form .actions { justify-content: flex-end; }
   .examples button { background: transparent; border-style: dashed; }
@@ -77,7 +78,7 @@
   .picker [data-rows] { overflow: auto; min-height: 0; flex: 1 1 auto; }
   #wardrobe-search { width: 100%; margin: 6px 0 2px; }
   .own, .mine { display: grid; gap: 4px; margin-top: 8px; padding: 8px; border: 1px solid var(--accent); border-radius: 4px; background: #3a2c38; flex: 0 0 auto; }
-  .own { margin-top: 24px; }
+  .own { margin-top: 4px; }
   .own[hidden], .mine[hidden] { display: none; }
   .own b, .mine b { font: 650 13px/1.2 system-ui, sans-serif; color: var(--accent); }
   .own label, .mine label { font-size: 11px; }
@@ -86,9 +87,10 @@
   .own-preview, .mine img { width: 40px; height: 40px; object-fit: contain; background: #fff; }
   .own-grid, .mine-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 4px; }
   .own button, .mine button { min-height: 30px; }
-  .mine { max-height: 42%; overflow: auto; }
+  .mine { height: 132px; max-height: 132px; overflow: auto; }
+  .mine-list { max-height: none; }
   .mine-edit { display: grid; gap: 4px; }
-  .mine-list { display: grid; gap: 4px; max-height: 92px; overflow: auto; }
+  .mine-list { display: grid; gap: 4px; overflow: visible; }
   .mine-list button { display: grid; grid-template-columns: 40px 1fr; gap: 6px; align-items: center; text-align: left; min-height: 0; padding: 4px; }
   .mine-list small { display: block; color: var(--subtle); }
   .outfits { padding: 25px; }
@@ -103,8 +105,7 @@
     [data-screen="studio"]:not([hidden]) { height: auto; overflow: visible; }
     .studio, .studio.solo { grid-template-columns: minmax(0, 1fr); }
     .messages { max-height: 36dvh; min-height: 120px; }
-    .own { margin-top: 20px; }
-    .mine { max-height: none; }
+    .mine { height: 132px; max-height: 132px; }
     .board .look { min-height: 280px; }
   }
 </style>
@@ -152,6 +153,33 @@
       </div>
       <div class="row-flex examples" aria-label="Example occasions"></div>
     </form>
+    <form class="own" data-own>
+      <b>Add your own piece</b>
+      <label>Photo <input type="file" accept="image/*" capture="environment" data-own-file></label>
+      <img class="own-preview" data-own-preview alt="" hidden>
+      <label>Name <input type="text" data-own-name maxlength="40" placeholder="My navy jacket"></label>
+      <div class="own-grid">
+        <label>Slot
+          <select data-own-slot>
+            <option value="outer">Layer</option>
+            <option value="top">Top</option>
+            <option value="bottom">Bottom</option>
+            <option value="shoes">Shoes</option>
+            <option value="extra">Extra</option>
+          </select>
+        </label>
+        <label>Colour
+          <select data-own-colour>
+            <option>black</option><option>white</option><option>grey</option><option>navy</option>
+            <option>blue</option><option>brown</option><option>red</option><option>green</option>
+          </select>
+        </label>
+        <label>Formality <input type="number" data-own-formality min="1" max="5" value="2"></label>
+        <label>Warmth <input type="number" data-own-warmth min="1" max="3" value="2"></label>
+      </div>
+      <button type="submit" class="primary">Add to wardrobe</button>
+      <span class="note" data-own-status></span>
+    </form>
   </section>
 
   <section data-screen="studio" hidden>
@@ -170,33 +198,6 @@
             <input id="msg" maxlength="160" placeholder="Ask for a change…" autocomplete="off">
             <button type="submit" class="primary" aria-label="Send message">↑</button>
           </div>
-        </form>
-        <form class="own" data-own>
-          <b>Add your own piece</b>
-          <label>Photo <input type="file" accept="image/*" data-own-file></label>
-          <img class="own-preview" data-own-preview alt="" hidden>
-          <label>Name <input type="text" data-own-name maxlength="40" placeholder="My navy jacket"></label>
-          <div class="own-grid">
-            <label>Slot
-              <select data-own-slot>
-                <option value="outer">Layer</option>
-                <option value="top">Top</option>
-                <option value="bottom">Bottom</option>
-                <option value="shoes">Shoes</option>
-                <option value="extra">Extra</option>
-              </select>
-            </label>
-            <label>Colour
-              <select data-own-colour>
-                <option>black</option><option>white</option><option>grey</option><option>navy</option>
-                <option>blue</option><option>brown</option><option>red</option><option>green</option>
-              </select>
-            </label>
-            <label>Formality <input type="number" data-own-formality min="1" max="5" value="2"></label>
-            <label>Warmth <input type="number" data-own-warmth min="1" max="3" value="2"></label>
-          </div>
-          <button type="submit" class="primary">Add to wardrobe</button>
-          <span class="note" data-own-status></span>
         </form>
       </aside>
 
@@ -243,8 +244,10 @@
               <label>Warmth <input type="number" data-mine-warmth min="1" max="3"></label>
             </div>
             <button type="submit" class="primary">Save labels</button>
-            <span class="note" data-mine-status></span>
+            <button type="button" data-mine-close>Close</button>
+            <button type="button" data-mine-delete>Delete piece</button>
           </form>
+          <span class="note" data-mine-status></span>
         </section>
       </section>
     </div>
@@ -284,6 +287,29 @@
     items.push(item);
     byKey[item.key] = item;
     bySlot[item.slot].push(item.key);
+    rememberOwn();
+  }
+  function dropOwnKey(look, key) {
+    SLOTS.forEach(s => {
+      if (look[s] !== key) return;
+      look[s] = OPTIONAL.has(s) ? null : (bySlot[s].find(k => k && k !== key) || null);
+    });
+  }
+  function removeOwnItem(key) {
+    const item = byKey[key];
+    if (!item || !String(key).startsWith('own-')) return;
+    const at = items.findIndex(i => i.key === key);
+    if (at >= 0) items.splice(at, 1);
+    delete byKey[key];
+    bySlot[item.slot] = bySlot[item.slot].filter(k => k !== key);
+    dropOwnKey(state.look, key);
+    if (mark) {
+      const look = JSON.parse(mark.look);
+      dropOwnKey(look, key);
+      mark.look = JSON.stringify(look);
+    }
+    past.forEach(p => dropOwnKey(p.look, key));
+    saved.forEach(o => dropOwnKey(o.look, key));
     rememberOwn();
   }
   function readPhoto(file) {
@@ -1181,14 +1207,64 @@
     $('[data-mine-formality]').value = item.formality;
     $('[data-mine-warmth]').value = item.warmth;
     $('[data-mine-status]').textContent = '';
+    delete $('[data-mine-status]').dataset.confirm;
+  }
+  function closeMine() {
+    mineKey = '';
+    $('[data-mine-edit]').hidden = true;
+    $('[data-mine-status]').textContent = '';
+    delete $('[data-mine-status]').dataset.confirm;
   }
   $('[data-mine-search]').addEventListener('input', e => {
     mineQuery = e.target.value;
     renderMine();
   });
+  function wearMine(key) {
+    const item = byKey[key];
+    const status = $('[data-mine-status]');
+    if (!item || !String(key).startsWith('own-')) return;
+    if (mineKey === key && !$('[data-mine-edit]').hidden) {
+      closeMine();
+      return;
+    }
+    openMine(key);
+    if (!state.scene) return;
+    if (state.locks[item.slot]) {
+      status.textContent = `${SLOT_LABEL[item.slot]} is locked.`;
+      return;
+    }
+    if (state.look[item.slot] === key) {
+      status.textContent = `${item.name} is already on.`;
+      return;
+    }
+    beginChange();
+    state.look[item.slot] = key;
+    endChange();
+    render();
+    status.textContent = `${item.name} is on.`;
+  }
   $('[data-mine-list]').addEventListener('click', e => {
     const b = e.target.closest('[data-mine-pick]');
-    if (b) openMine(b.dataset.minePick);
+    if (b) wearMine(b.dataset.minePick);
+  });
+  $('[data-mine-close]').addEventListener('click', closeMine);
+  $('[data-mine-delete]').addEventListener('click', () => {
+    const item = byKey[mineKey];
+    const status = $('[data-mine-status]');
+    if (!item) return;
+    if (status.dataset.confirm !== mineKey) {
+      status.dataset.confirm = mineKey;
+      status.textContent = `Press Delete piece again to remove ${item.name}.`;
+      return;
+    }
+    const name = item.name;
+    beginChange();
+    removeOwnItem(mineKey);
+    endChange();
+    closeMine();
+    renderMine();
+    render();
+    status.textContent = `${name} is gone.`;
   });
   $('[data-mine-edit]').addEventListener('submit', e => {
     e.preventDefault();

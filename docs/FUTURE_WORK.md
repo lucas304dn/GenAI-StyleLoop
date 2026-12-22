@@ -2,7 +2,7 @@
 
 ## Upload your own clothes (AI tagging)
 
-**Today:** the wardrobe is a fixed set of 109 Polyvore garments, so every tester gets the same wardrobe. All of its tags were written **by hand**:
+**Today:** normal use can add a photo, but the user types the slot, colour, formality and warmth. Study mode still uses a fixed set of 109 Polyvore garments, so every tester gets the same wardrobe. All of the Polyvore tags were written **by hand**:
 - slot, formality (1–5), warmth (1–3) and colour family, from the start;
 - style, material, pattern, weatherproof and boldness, added in December for the AI intent parsing.
 
