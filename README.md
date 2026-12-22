@@ -1,6 +1,6 @@
 # StyleLoop: a creativity support tool for building outfits
 
-StyleLoop helps people who aren't fashion experts explore outfit ideas. You say where you're going, and a stylist chat suggests and explains changes. You lock the pieces you love, shuffle, and save looks.
+StyleLoop helps people who aren't fashion experts explore outfit ideas. You say where you're going, and a stylist chat suggests and explains changes. You can also name a look you like, lock the pieces you love, undo a change, shuffle, and save looks.
 
 It combines three computational systems:
 
@@ -8,7 +8,7 @@ It combines three computational systems:
 |---|---|
 | **Generative AI**: a free LLM on OpenRouter (NVIDIA Nemotron 3.5, falling back to Gemma 4) | 1. **Understands free text.** It turns "make it colder", "more 90s grunge" or "something for a rainy gig" into a small JSON of constraints (shift formality/warmth/boldness, preferred or avoided colours, styles, materials, patterns, which slots to touch). Python validates the JSON against the tag vocabulary. 2. **Gives the stylist a voice.** It writes a short reaction placed before the facts the rules decided. A critic rejects any reaction that names garments, colours or scores. 3. **Names saved looks.** It writes a title and description from the chat and the final outfit. A critic rejects any garment or colour that isn't in the outfit. The LLM never picks a garment, so it can never contradict the board. |
 | **Rule-based styling model** | Each garment has formality, warmth, colour, style, material, pattern, weatherproof and boldness tags. Outfits are scored against the occasion. This system executes the parsed constraints, the "more formal / casual / warmer / cooler / swap X / surprise me" operations, the shuffle, the 1–10 rating and the style meter. |
-| **Dialogue manager** | 5 occasions × 5 turns with 2 suggested replies each. Free text goes to the LLM intent parser; if the LLM is off or its answer is invalid, it is keyword-matched instead. |
+| **Dialogue manager** | 5 occasions × 5 turns with 2 suggested replies each. If the user names a garment that is in the current wardrobe, the rules put that piece on. Otherwise free text goes to the LLM intent parser; if the LLM is off or its answer is invalid, it is keyword-matched instead. |
 
 The wardrobe has 109 garments (61 men's, 48 women's; the user picks one at the start) from the [Polyvore Outfits dataset](https://huggingface.co/datasets/Marqo/polyvore) (Han et al. 2017; Vasileva et al. 2018), used for research.
 

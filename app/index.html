@@ -121,6 +121,8 @@
     <form class="start-form">
       <label for="occasion">What are you dressing for?</label>
       <textarea id="occasion" rows="2" maxlength="240" placeholder="Drinks with friends tonight, something casual."></textarea>
+      <label for="inspiration">A look you like <span class="note">(optional)</span></label>
+      <textarea id="inspiration" rows="2" maxlength="160" placeholder="90s grunge, mostly black, leather jacket."></textarea>
       <div class="row-flex actions">
         <button type="button" data-surprise>Surprise me</button>
         <button type="submit" class="primary">Send ↑</button>
@@ -158,6 +160,7 @@
         <div class="head"><h2>Wardrobe</h2><button type="button" data-new-look>New look</button></div>
         <div data-rows></div>
         <div class="row-flex actions">
+          <button type="button" data-undo disabled>Undo</button>
           <button type="button" data-shuffle>Shuffle</button>
           <button type="button" class="primary" data-save>Save look</button>
         </div>
@@ -447,6 +450,26 @@
   const $ = s => document.querySelector(s);
   const $$ = s => [...document.querySelectorAll(s)];
   const state = { scene: null, step: 0, look: {}, target: { f: 2, w: 2 }, locks: {}, occasion: '', solo: false, history: [] };
+  const past = [];
+  let mark = null;
+  function beginChange() {
+    mark = { look: JSON.stringify(state.look), target: { ...state.target } };
+  }
+  function endChange() {
+    if (!mark) return;
+    if (mark.look !== JSON.stringify(state.look) || mark.target.f !== state.target.f || mark.target.w !== state.target.w) {
+      past.push({ look: JSON.parse(mark.look), target: mark.target });
+      if (past.length > 30) past.shift();
+    }
+    mark = null;
+  }
+  function undoLook() {
+    const prev = past.pop();
+    if (!prev) return;
+    state.look = { ...prev.look };
+    state.target = { ...prev.target };
+    render();
+  }
   const saved = [];
   let aiOn = null;
 
@@ -482,6 +505,9 @@
     const isSaved = saved.some(o => SLOTS.every(s => o.look[s] === state.look[s]));
     $('[data-save]').textContent = isSaved ? 'Look saved' : 'Save look';
     $('[data-shuffle]').disabled = SLOTS.every(s => state.locks[s]);
+    const undo = $('[data-undo]');
+    undo.hidden = Boolean(study);
+    undo.disabled = !past.length;
   }
 
   // ---- chat ------------------------------------------------------------------
@@ -588,11 +614,46 @@
   // Fills in an intent with defaults, so the keyword fallback can build intents too (same shape as api/stylist.py's).
   function intentOf(p = {}) {
     return {
-      op: 'steer', reply_index: null, slots: [], max_changes: 2, why: '', ...p,
+      op: 'steer', reply_index: null, slots: [], items: [], max_changes: 2, why: '', ...p,
       shift: { formality: 0, warmth: 0, boldness: 0, ...p.shift },
       prefer: { colours: [], colour_temp: null, style: [], material: [], pattern: [], weatherproof: null, ...p.prefer },
       avoid: { colours: [], style: [], material: [], pattern: [], ...p.avoid },
     };
+  }
+
+  // "put on the navy blazer" names a real piece. Match it here so the rules can wear that item.
+  // A bare colour or a slot word is not enough: "navy" and "jacket" each fit several garments.
+  const NAME_STOP = new Set(['shirt', 'tee', 'jacket', 'coat', 'shoes', 'boots', 'trousers', 'jeans', 'shorts', 'watch', 'scarf', 'with', 'the']);
+  const NAME_COLOUR = new Set(['black', 'white', 'grey', 'gray', 'navy', 'blue', 'brown', 'red', 'green', 'camel', 'olive', 'khaki']);
+  function namedItems(text) {
+    const t = text.toLowerCase();
+    const hits = items.map(i => {
+      const name = i.name.toLowerCase();
+      if (t.includes(name)) return { key: i.key, slot: i.slot, score: 100 + name.length };
+      const words = name.split(/[^a-z0-9]+/).filter(w => w.length > 2 && !NAME_STOP.has(w));
+      // A leftover colour alone is not a name: "black leather jacket" must not also match "Black jeans".
+      if (words.length && words.some(w => !NAME_COLOUR.has(w)) && words.every(w => t.includes(w))) return { key: i.key, slot: i.slot, score: words.join('').length };
+      return null;
+    }).filter(Boolean).sort((a, b) => b.score - a.score);
+    const picked = [], used = new Set();
+    for (const hit of hits) {
+      if (used.has(hit.slot)) continue;
+      const rivals = hits.filter(o => o.slot === hit.slot && o.score === hit.score);
+      if (rivals.length > 1 && hit.score < 100) continue;
+      picked.push(hit.key);
+      used.add(hit.slot);
+    }
+    return picked;
+  }
+
+  function wearNamed(keys) {
+    const set = {};
+    keys.forEach(k => { if (byKey[k]) set[byKey[k].slot] = k; });
+    const already = keys.filter(k => byKey[k] && state.look[byKey[k].slot] === k);
+    const out = apply(set);
+    if (out) return out;
+    if (already.length) return `${already.map(k => byKey[k].name).join(' and ')} ${already.length > 1 ? 'are' : 'is'} already on.`;
+    return 'I could not put that on.';
   }
 
   async function parseIntent(text) {
@@ -683,6 +744,7 @@
     && ![i.prefer, i.avoid].some(g => Object.values(g).some(v => Array.isArray(v) && v.length));
 
   function runIntent(intent) {
+    if (intent.items && intent.items.length) return wearNamed(intent.items);
     if (intent.op === 'rate') return runOp('rate');
     if (intent.op === 'surprise') return runOp('surprise');
     if (intent.op === 'remove') return apply(Object.fromEntries(intent.slots.map(s => [s, null]))) || 'Nothing to take off there.';
@@ -722,12 +784,21 @@
     // Unambiguous commands skip the LLM: an exact suggested reply, or asking for a rating.
     const exact = options().find(o => o.label.toLowerCase() === text.toLowerCase().replace(/[.!?]+$/, ''));
     if (exact || /\b(rate|score)\b|how (do|does) (i|it|this|my outfit) look|what do you think/i.test(text)) return respond(exact || OP(text, 'rate'), text);
+    // A named wardrobe item is resolved by the page, before the LLM. Study 1 stays on its original matcher.
+    const named = LEGACY ? [] : namedItems(text);
+    if (named.length) {
+      if (study) study.log.fb++;
+      await respond({ label: text, intent: intentOf({ items: named }), free: true }, text);
+      return;
+    }
     if (useAI) {
       p = typingBubble();
       const intent = await parseIntent(text);
       if (intent && intent.reply_index !== null && options()[intent.reply_index]) option = options()[intent.reply_index];
       else if (intent && intent.op !== 'none' && !(intent.op === 'steer' && emptyIntent(intent))) option = { label: text, intent, free: true };
       if (study) study.log[option ? 'ai' : 'fb']++;
+    } else if (study && !LEGACY) {
+      study.log.fb++;
     }
     await respond(option || matchText(text), text, p);
   }
@@ -744,7 +815,9 @@
       await stylistSay('', `I didn't quite catch that. I can make it more formal or casual, warmer${LEGACY ? '' : ' or cooler'}, swap a single piece, or surprise you. Or pick one of the suggestions below.`, userText, p);
       return;
     }
+    beginChange();
     let hint = option.say || '', facts = option.intent ? runIntent(option.intent) : option.op ? runOp(option.op) : apply(option.set);
+    endChange();
     if (!facts) [hint, facts] = ['', hint];
     if (!option.free && state.scene.steps[state.step]) state.step++;
     render();
@@ -781,7 +854,8 @@
   }
 
   // ---- flow ------------------------------------------------------------------
-  function startScene(scene, occasion = '', { solo = false } = {}) {
+  async function startScene(scene, occasion = '', { solo = false } = {}) {
+    past.length = 0;
     state.scene = scene; state.step = 0; state.target = { ...scene.target }; state.locks = {}; state.occasion = occasion; state.solo = solo; state.history = [];
     state.look = scene.look ? { ...scene.look } : Object.fromEntries(SLOTS.map(s => [s, bySlot[s][Math.floor(Math.random() * bySlot[s].length)]]));
     document.querySelector('.studio').classList.toggle('solo', solo);
@@ -792,7 +866,7 @@
     if (!solo) {
       if (occasion) bubble('you', occasion);
       renderReplies();
-      stylistSay('', scene.intro, occasion);
+      await stylistSay('', scene.intro, occasion);
     }
   }
 
@@ -833,11 +907,17 @@
     <span class="wr-count"></span></div>`).join('');
   $('.examples').innerHTML = Object.entries(SCENES).filter(([, s]) => s.example).map(([k, s]) => `<button type="button" data-example="${k}">${s.label}</button>`).join('');
 
+  async function startWithInspiration(scene, occasion) {
+    const inspiration = $('#inspiration').value.trim();
+    await startScene(scene, occasion);
+    if (inspiration) await handleFree(inspiration);
+  }
+
   $('.start-form').addEventListener('submit', e => {
     e.preventDefault();
     const text = $('#occasion').value.trim();
     if (!text) return $('#occasion').focus();
-    startScene(sceneFor(text), text);
+    startWithInspiration(sceneFor(text), text);
   });
 
   $('.chat-form').addEventListener('submit', e => {
@@ -853,7 +933,8 @@
     if (!b || b.disabled) return;
     const row = b.closest('[data-row]');
     if (b.dataset.example) { $('#occasion').value = SCENES[b.dataset.example].example; $('#occasion').focus(); }
-    else if (b.hasAttribute('data-surprise')) startScene(SCENES.surprise, '');
+    else if (b.hasAttribute('data-surprise')) startWithInspiration(SCENES.surprise, '');
+    else if (b.hasAttribute('data-undo')) undoLook();
     else if (b.dataset.reply) { const o = options()[Number(b.dataset.reply)]; handle(o, o.label); }
     else if (b.hasAttribute('data-new-look')) { if (study) return; $('#occasion').value = ''; show('start'); }
     else if (b.dataset.page === 'outfits') {
@@ -873,7 +954,9 @@
       render();
     }
     else if (b.hasAttribute('data-shuffle')) {
+      beginChange();
       runOp('surprise');
+      endChange();
       if (study) study.log.shuffle++;
       render();
     }
@@ -883,8 +966,10 @@
       const s = row.dataset.row;
       if (b.hasAttribute('data-lock')) { state.locks[s] = !state.locks[s]; if (study && state.locks[s]) study.log.locks++; }
       else if (!state.locks[s]) {
+        beginChange();
         const list = bySlot[s], i = list.indexOf(state.look[s]);
         state.look[s] = list[(i + Number(b.dataset.step) + list.length) % list.length];
+        endChange();
         if (study) study.log.manual++;
       }
       render();
