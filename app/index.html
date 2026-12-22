@@ -25,7 +25,7 @@
   input::placeholder, textarea::placeholder { color: var(--subtle); }
   textarea { resize: vertical; }
   .primary, [aria-pressed="true"] { background: var(--accent); border-color: var(--accent); color: #20121b; font-weight: 600; }
-  header { display: flex; align-items: center; justify-content: space-between; flex-wrap: wrap; gap: 8px; padding: 13px 20px; border-bottom: 1px solid var(--line); }
+  header { display: flex; align-items: center; justify-content: space-between; flex-wrap: wrap; gap: 8px; padding: 8px 16px; border-bottom: 1px solid var(--line); }
   .logo { font: 700 28px/1.12 'DynaPuff', 'Arial Rounded MT Bold', system-ui, sans-serif; letter-spacing: -.07em; text-shadow: 2px 3px var(--accent); transform: rotate(-3deg); }
   nav { display: flex; gap: 4px 8px; font-size: 12px; text-transform: uppercase; }
   nav button { text-transform: inherit; border-color: transparent; }
@@ -40,13 +40,15 @@
   .start-form .actions { justify-content: flex-end; }
   .examples button { background: transparent; border-style: dashed; }
   .note { font-size: 12px; color: var(--subtle); }
-  .studio { display: grid; grid-template-columns: minmax(0, 1.1fr) minmax(0, 2fr) minmax(0, 1fr); gap: 10px; padding: 12px; }
+  [data-screen="studio"]:not([hidden]) { height: calc(100dvh - 52px); overflow: hidden; display: flex; flex-direction: column; }
+  .studio { display: grid; grid-template-columns: minmax(240px, 1fr) minmax(0, 1.7fr) minmax(220px, 0.9fr); gap: 8px; padding: 8px; flex: 1; min-height: 0; }
   .studio.solo { grid-template-columns: minmax(0, 2fr) minmax(0, 1fr); }
   .studio.solo .chat { display: none; }
-  .panel { min-width: 0; padding: 12px; border: 1px solid var(--line); }
-  .chat, .board { display: flex; flex-direction: column; background: var(--surface); }
+  .panel { min-width: 0; min-height: 0; padding: 8px; border: 1px solid var(--line); }
+  .chat, .board, .picker { display: flex; flex-direction: column; background: var(--surface); overflow: hidden; }
+  .chat { overflow: hidden; }
   .head { display: flex; align-items: center; justify-content: space-between; flex-wrap: wrap; gap: 4px; }
-  .messages { display: grid; align-content: start; gap: 9px; padding: 10px 0; overflow-y: auto; flex: 1 1 0; min-height: 260px; max-height: 62dvh; }
+  .messages { display: grid; align-content: start; gap: 7px; padding: 8px 0; overflow-y: auto; flex: 1 1 0; min-height: 0; }
   .bubble { width: fit-content; max-width: 100%; padding: 8px 10px; border-radius: 5px; background: var(--bg); font: 14px/1.4 system-ui, sans-serif; overflow-wrap: anywhere; animation: pop .18s ease-out; }
   .bubble[data-role="you"] { justify-self: end; border: 1px solid var(--line); }
   .bubble small { display: block; margin-bottom: 3px; color: var(--subtle); font: 11px/1.3 'IBM Plex Mono', monospace; text-transform: uppercase; }
@@ -54,25 +56,41 @@
   @keyframes pop { from { opacity: 0; transform: translateY(4px); } }
   .composer { display: grid; grid-template-columns: minmax(0, 1fr) auto; gap: 5px; }
   .chat form { display: grid; gap: 7px; }
-  .look { display: grid; grid-template-columns: 1fr 1.2fr 1fr; grid-template-areas: "outer top extra" "outer bottom shoes"; align-items: center; justify-items: center; gap: 6px; min-height: 380px; padding: 14px; background: #f7f5f2; border-radius: 3px; isolation: isolate; flex: 1; margin-top: 10px; }
+  .look { display: grid; grid-template-columns: 1fr 1.2fr 1fr; grid-template-areas: "outer top extra" "outer bottom shoes"; align-items: center; justify-items: center; gap: 4px; min-height: 0; padding: 8px; background: #f7f5f2; border-radius: 3px; isolation: isolate; flex: 1; margin-top: 6px; }
   .look .slot { display: grid; place-items: center; width: 100%; height: 100%; min-height: 0; }
   .look img { display: block; max-width: 100%; object-fit: contain; mix-blend-mode: multiply; transition: opacity .2s; }
-  .s-outer { grid-area: outer; } .s-outer img { max-height: 260px; }
-  .s-top { grid-area: top; } .s-top img { max-height: 190px; }
-  .s-bottom { grid-area: bottom; } .s-bottom img { max-height: 210px; }
-  .s-shoes { grid-area: shoes; } .s-shoes img { max-height: 110px; }
-  .s-extra { grid-area: extra; } .s-extra img { max-height: 100px; }
+  .s-outer { grid-area: outer; } .s-outer img { max-height: min(180px, 28dvh); }
+  .s-top { grid-area: top; } .s-top img { max-height: min(130px, 20dvh); }
+  .s-bottom { grid-area: bottom; } .s-bottom img { max-height: min(150px, 22dvh); }
+  .s-shoes { grid-area: shoes; } .s-shoes img { max-height: min(80px, 12dvh); }
+  .s-extra { grid-area: extra; } .s-extra img { max-height: min(72px, 11dvh); }
   .look .empty { color: #b6afa8; font-size: 11px; text-transform: uppercase; }
-  .meter { display: grid; grid-template-columns: auto 1fr auto; gap: 4px 10px; align-items: center; margin-top: 10px; font-size: 11px; color: var(--subtle); }
+  .meter { display: grid; grid-template-columns: auto 1fr auto; gap: 3px 8px; align-items: center; margin-top: 6px; font-size: 11px; color: var(--subtle); flex: 0 0 auto; }
   .bar { position: relative; height: 6px; background: var(--bg); border-radius: 3px; }
   .bar i { position: absolute; inset: 0 auto 0 0; background: var(--accent); border-radius: 3px; transition: width .3s; }
   .bar b { position: absolute; top: -3px; width: 2px; height: 12px; background: var(--ink); }
-  .wr { display: grid; gap: 5px; padding: 9px 0; border-bottom: 1px solid var(--line); }
+  .wr { display: grid; gap: 2px; padding: 5px 0; border-bottom: 1px solid var(--line); }
   .wr-actions { display: grid; grid-template-columns: auto minmax(0, 1fr) auto; align-items: center; gap: 4px; }
   .wr-value { text-align: center; overflow-wrap: anywhere; font-size: 12px; }
   .wr-count { color: var(--subtle); font-size: 11px; text-align: center; }
-  .picker .actions { margin-top: 12px; }
-  #wardrobe-search { width: 100%; margin: 8px 0 2px; }
+  .picker .actions { margin-top: 8px; }
+  .picker [data-rows] { overflow: auto; min-height: 0; flex: 1 1 auto; }
+  #wardrobe-search { width: 100%; margin: 6px 0 2px; }
+  .own, .mine { display: grid; gap: 4px; margin-top: 8px; padding: 8px; border: 1px solid var(--accent); border-radius: 4px; background: #3a2c38; flex: 0 0 auto; }
+  .own { margin-top: 24px; }
+  .own[hidden], .mine[hidden] { display: none; }
+  .own b, .mine b { font: 650 13px/1.2 system-ui, sans-serif; color: var(--accent); }
+  .own label, .mine label { font-size: 11px; }
+  .own select, .own input[type="text"], .own input[type="number"], .own input[type="file"],
+  .mine select, .mine input[type="text"], .mine input[type="number"], .mine input[type="search"] { width: 100%; padding: 4px 6px; }
+  .own-preview, .mine img { width: 40px; height: 40px; object-fit: contain; background: #fff; }
+  .own-grid, .mine-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 4px; }
+  .own button, .mine button { min-height: 30px; }
+  .mine { max-height: 42%; overflow: auto; }
+  .mine-edit { display: grid; gap: 4px; }
+  .mine-list { display: grid; gap: 4px; max-height: 92px; overflow: auto; }
+  .mine-list button { display: grid; grid-template-columns: 40px 1fr; gap: 6px; align-items: center; text-align: left; min-height: 0; padding: 4px; }
+  .mine-list small { display: block; color: var(--subtle); }
   .outfits { padding: 25px; }
   .saved { display: flex; flex-wrap: wrap; gap: 12px; margin-top: 12px; }
   .saved button { width: 170px; background: var(--surface); display: grid; gap: 6px; }
@@ -82,8 +100,12 @@
   .code { font-size: 15px; padding: 10px 14px; background: var(--surface); border: 1px solid var(--line); user-select: all; overflow-wrap: anywhere; max-width: 680px; }
   .vh { position: absolute; width: 1px; height: 1px; margin: -1px; overflow: hidden; clip-path: inset(50%); }
   @media (max-width: 860px) {
+    [data-screen="studio"]:not([hidden]) { height: auto; overflow: visible; }
     .studio, .studio.solo { grid-template-columns: minmax(0, 1fr); }
-    .messages { max-height: 40dvh; min-height: 160px; }
+    .messages { max-height: 36dvh; min-height: 120px; }
+    .own { margin-top: 20px; }
+    .mine { max-height: none; }
+    .board .look { min-height: 280px; }
   }
 </style>
 </head>
@@ -149,6 +171,33 @@
             <button type="submit" class="primary" aria-label="Send message">↑</button>
           </div>
         </form>
+        <form class="own" data-own>
+          <b>Add your own piece</b>
+          <label>Photo <input type="file" accept="image/*" data-own-file></label>
+          <img class="own-preview" data-own-preview alt="" hidden>
+          <label>Name <input type="text" data-own-name maxlength="40" placeholder="My navy jacket"></label>
+          <div class="own-grid">
+            <label>Slot
+              <select data-own-slot>
+                <option value="outer">Layer</option>
+                <option value="top">Top</option>
+                <option value="bottom">Bottom</option>
+                <option value="shoes">Shoes</option>
+                <option value="extra">Extra</option>
+              </select>
+            </label>
+            <label>Colour
+              <select data-own-colour>
+                <option>black</option><option>white</option><option>grey</option><option>navy</option>
+                <option>blue</option><option>brown</option><option>red</option><option>green</option>
+              </select>
+            </label>
+            <label>Formality <input type="number" data-own-formality min="1" max="5" value="2"></label>
+            <label>Warmth <input type="number" data-own-warmth min="1" max="3" value="2"></label>
+          </div>
+          <button type="submit" class="primary">Add to wardrobe</button>
+          <span class="note" data-own-status></span>
+        </form>
       </aside>
 
       <section class="panel board" aria-label="Outfit board">
@@ -167,6 +216,36 @@
           <button type="button" data-shuffle>Shuffle</button>
           <button type="button" class="primary" data-save>Save look</button>
         </div>
+        <section class="mine" data-mine>
+          <b>My clothes</b>
+          <label class="vh" for="mine-search">Search my clothes</label>
+          <input id="mine-search" data-mine-search type="search" maxlength="40" placeholder="Search what you uploaded…" autocomplete="off">
+          <div class="mine-list" data-mine-list></div>
+          <form class="mine-edit" data-mine-edit hidden>
+            <label>Name <input type="text" data-mine-name maxlength="40"></label>
+            <div class="mine-grid">
+              <label>Slot
+                <select data-mine-slot>
+                  <option value="outer">Layer</option>
+                  <option value="top">Top</option>
+                  <option value="bottom">Bottom</option>
+                  <option value="shoes">Shoes</option>
+                  <option value="extra">Extra</option>
+                </select>
+              </label>
+              <label>Colour
+                <select data-mine-colour>
+                  <option>black</option><option>white</option><option>grey</option><option>navy</option>
+                  <option>blue</option><option>brown</option><option>red</option><option>green</option>
+                </select>
+              </label>
+              <label>Formality <input type="number" data-mine-formality min="1" max="5"></label>
+              <label>Warmth <input type="number" data-mine-warmth min="1" max="3"></label>
+            </div>
+            <button type="submit" class="primary">Save labels</button>
+            <span class="note" data-mine-status></span>
+          </form>
+        </section>
       </section>
     </div>
   </section>
@@ -190,9 +269,40 @@
   const ACCENTS = new Set(['red', 'green']);
   const gender = await new Promise(res => document.querySelectorAll('[data-gender]').forEach(b => b.addEventListener('click', () => res(b.dataset.gender))));
   const items = (await (await fetch('wardrobe.json')).json()).items.filter(i => (i.gender || 'men') === gender);
+  const OWN_KEY = `styleloop-own-${gender}`;
+  try {
+    const savedOwn = JSON.parse(localStorage.getItem(OWN_KEY) || '[]');
+    if (Array.isArray(savedOwn)) savedOwn.forEach(i => { if (i && i.key && i.img && SLOTS.includes(i.slot)) items.push(i); });
+  } catch { /* ignore a broken saved wardrobe */ }
   const byKey = Object.fromEntries(items.map(i => [i.key, i]));
   const bySlot = Object.fromEntries(SLOTS.map(s => [s, items.filter(i => i.slot === s).map(i => i.key)]));
   SLOTS.forEach(s => { if (OPTIONAL.has(s)) bySlot[s].unshift(null); });
+  function rememberOwn() {
+    localStorage.setItem(OWN_KEY, JSON.stringify(items.filter(i => String(i.key).startsWith('own-'))));
+  }
+  function addOwnItem(item) {
+    items.push(item);
+    byKey[item.key] = item;
+    bySlot[item.slot].push(item.key);
+    rememberOwn();
+  }
+  function readPhoto(file) {
+    return new Promise((resolve, reject) => {
+      const img = new Image();
+      const url = URL.createObjectURL(file);
+      img.onload = () => {
+        const scale = Math.min(1, 600 / Math.max(img.width, img.height));
+        const canvas = document.createElement('canvas');
+        canvas.width = Math.max(1, Math.round(img.width * scale));
+        canvas.height = Math.max(1, Math.round(img.height * scale));
+        canvas.getContext('2d').drawImage(img, 0, 0, canvas.width, canvas.height);
+        URL.revokeObjectURL(url);
+        resolve(canvas.toDataURL('image/jpeg', 0.82));
+      };
+      img.onerror = () => { URL.revokeObjectURL(url); reject(new Error('bad image')); };
+      img.src = url;
+    });
+  }
   const nameOf = k => (k ? byKey[k].name : 'nothing');
   let wardrobeQuery = '';
   function slotList(s) {
@@ -998,6 +1108,125 @@
     wardrobeQuery = e.target.value;
     render();
   });
+
+  let ownPhoto = '';
+  $('[data-own-file]').addEventListener('change', async e => {
+    const file = e.target.files && e.target.files[0];
+    const status = $('[data-own-status]');
+    ownPhoto = '';
+    $('[data-own-preview]').hidden = true;
+    if (!file) return;
+    if (!file.type.startsWith('image/')) { status.textContent = 'Pick an image.'; return; }
+    try {
+      ownPhoto = await readPhoto(file);
+      $('[data-own-preview]').src = ownPhoto;
+      $('[data-own-preview]').hidden = false;
+      status.textContent = '';
+    } catch {
+      status.textContent = 'Could not read that photo.';
+    }
+  });
+
+  $('[data-own]').addEventListener('submit', e => {
+    e.preventDefault();
+    const status = $('[data-own-status]');
+    const name = $('[data-own-name]').value.trim();
+    const slot = $('[data-own-slot]').value;
+    const colour = $('[data-own-colour]').value;
+    const formality = Number($('[data-own-formality]').value);
+    const warmth = Number($('[data-own-warmth]').value);
+    if (!ownPhoto) { status.textContent = 'Add a photo first.'; return; }
+    if (!name) { status.textContent = 'Give it a name.'; return; }
+    if (!SLOTS.includes(slot) || formality < 1 || formality > 5 || warmth < 1 || warmth > 3) {
+      status.textContent = 'Check slot, formality and warmth.';
+      return;
+    }
+    const item = {
+      key: `own-${Date.now()}`, gender, slot, name, formality, warmth, colour,
+      style: [], material: 'cotton', pattern: 'solid', weatherproof: false, boldness: 0, img: ownPhoto, own: true,
+    };
+    addOwnItem(item);
+    if (state.scene && !state.locks[slot]) {
+      beginChange();
+      state.look[slot] = item.key;
+      endChange();
+      render();
+    }
+    status.textContent = `${name} is in the wardrobe.`;
+    e.target.reset();
+    ownPhoto = '';
+    $('[data-own-preview]').hidden = true;
+    renderMine();
+  });
+
+  let mineKey = '';
+  let mineQuery = '';
+  function ownItems() {
+    const q = mineQuery.trim().toLowerCase();
+    return items.filter(i => String(i.key).startsWith('own-') && (!q || [i.name, i.colour, i.slot, SLOT_LABEL[i.slot]].join(' ').toLowerCase().includes(q)));
+  }
+  function renderMine() {
+    const list = ownItems();
+    const empty = mineQuery.trim() ? 'Nothing matches.' : 'No uploaded clothes yet.';
+    $('[data-mine-list]').innerHTML = list.length ? list.map(i => `<button type="button" data-mine-pick="${esc(i.key)}"><img src="${i.img}" alt=""><span>${esc(i.name)}<small>${SLOT_LABEL[i.slot]} · ${esc(i.colour)}</small></span></button>`).join('') : `<span class="note">${empty}</span>`;
+  }
+  function openMine(key) {
+    const item = byKey[key];
+    if (!item || !String(key).startsWith('own-')) return;
+    mineKey = key;
+    $('[data-mine-edit]').hidden = false;
+    $('[data-mine-name]').value = item.name;
+    $('[data-mine-slot]').value = item.slot;
+    $('[data-mine-colour]').value = item.colour;
+    $('[data-mine-formality]').value = item.formality;
+    $('[data-mine-warmth]').value = item.warmth;
+    $('[data-mine-status]').textContent = '';
+  }
+  $('[data-mine-search]').addEventListener('input', e => {
+    mineQuery = e.target.value;
+    renderMine();
+  });
+  $('[data-mine-list]').addEventListener('click', e => {
+    const b = e.target.closest('[data-mine-pick]');
+    if (b) openMine(b.dataset.minePick);
+  });
+  $('[data-mine-edit]').addEventListener('submit', e => {
+    e.preventDefault();
+    const item = byKey[mineKey];
+    const status = $('[data-mine-status]');
+    if (!item) return;
+    const name = $('[data-mine-name]').value.trim();
+    const slot = $('[data-mine-slot]').value;
+    const colour = $('[data-mine-colour]').value;
+    const formality = Number($('[data-mine-formality]').value);
+    const warmth = Number($('[data-mine-warmth]').value);
+    if (!name || !SLOTS.includes(slot) || formality < 1 || formality > 5 || warmth < 1 || warmth > 3) {
+      status.textContent = 'Check the labels.';
+      return;
+    }
+    const oldSlot = item.slot;
+    if (oldSlot !== slot) {
+      bySlot[oldSlot] = bySlot[oldSlot].filter(k => k !== item.key);
+      if (!bySlot[slot].includes(item.key)) bySlot[slot].push(item.key);
+      if (state.look[oldSlot] === item.key) {
+        beginChange();
+        state.look[oldSlot] = OPTIONAL.has(oldSlot) ? null : (bySlot[oldSlot].find(k => k) || null);
+        if (!state.locks[slot]) state.look[slot] = item.key;
+        endChange();
+      }
+    }
+    Object.assign(item, { name, slot, colour, formality, warmth });
+    rememberOwn();
+    renderMine();
+    render();
+    status.textContent = `${name} is now ${SLOT_LABEL[slot].toLowerCase()}.`;
+  });
+  renderMine();
+
+  if (study) {
+    $('[data-own]').hidden = true;
+    $('[data-mine]').hidden = true;
+  }
 
   if (study) {
     const conds = Math.random() < 0.5 ? ['ai', 'solo'] : ['solo', 'ai'];
