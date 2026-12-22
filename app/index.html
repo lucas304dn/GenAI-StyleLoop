@@ -79,6 +79,11 @@
   #wardrobe-search { width: 100%; margin: 6px 0 2px; }
   .own, .mine { display: grid; gap: 4px; margin-top: 8px; padding: 8px; border: 1px solid var(--accent); border-radius: 4px; background: #3a2c38; flex: 0 0 auto; }
   .own { margin-top: 4px; }
+  .picker .own { width: 100%; margin-top: 8px; }
+  .studio.study2 .picker { overflow: auto; }
+  .studio.study2 .picker [data-rows] { flex: 0 0 auto; overflow: visible; }
+  .inspire { display: grid; gap: 4px; margin-top: 8px; }
+  .inspire[hidden] { display: none; }
   .own[hidden], .mine[hidden] { display: none; }
   .own b, .mine b { font: 650 13px/1.2 system-ui, sans-serif; color: var(--accent); }
   .own label, .mine label { font-size: 11px; }
@@ -199,6 +204,11 @@
             <button type="submit" class="primary" aria-label="Send message">↑</button>
           </div>
         </form>
+        <form class="inspire" data-study-inspire hidden>
+          <label for="study-inspiration">A look you like <span class="note">(optional)</span></label>
+          <textarea id="study-inspiration" data-study-inspiration rows="2" maxlength="160" placeholder="90s grunge, mostly black, leather jacket."></textarea>
+          <button type="submit">Use this look</button>
+        </form>
       </aside>
 
       <section class="panel board" aria-label="Outfit board">
@@ -273,10 +283,14 @@
   const gender = await new Promise(res => document.querySelectorAll('[data-gender]').forEach(b => b.addEventListener('click', () => res(b.dataset.gender))));
   const items = (await (await fetch('wardrobe.json')).json()).items.filter(i => (i.gender || 'men') === gender);
   const OWN_KEY = `styleloop-own-${gender}`;
-  try {
-    const savedOwn = JSON.parse(localStorage.getItem(OWN_KEY) || '[]');
-    if (Array.isArray(savedOwn)) savedOwn.forEach(i => { if (i && i.key && i.img && SLOTS.includes(i.slot)) items.push(i); });
-  } catch { /* ignore a broken saved wardrobe */ }
+  const earlyStudy = new URLSearchParams(location.search);
+  const legacyStudy = earlyStudy.has('study') && earlyStudy.get('study') !== '2';
+  if (!legacyStudy) {
+    try {
+      const savedOwn = JSON.parse(localStorage.getItem(OWN_KEY) || '[]');
+      if (Array.isArray(savedOwn)) savedOwn.forEach(i => { if (i && i.key && i.img && SLOTS.includes(i.slot)) items.push(i); });
+    } catch { /* ignore a broken saved wardrobe */ }
+  }
   const byKey = Object.fromEntries(items.map(i => [i.key, i]));
   const bySlot = Object.fromEntries(SLOTS.map(s => [s, items.filter(i => i.slot === s).map(i => i.key)]));
   SLOTS.forEach(s => { if (OPTIONAL.has(s)) bySlot[s].unshift(null); });
@@ -657,7 +671,7 @@
     $('[data-save]').textContent = isSaved ? 'Look saved' : 'Save look';
     $('[data-shuffle]').disabled = SLOTS.every(s => state.locks[s]);
     const undo = $('[data-undo]');
-    undo.hidden = Boolean(study);
+    undo.hidden = LEGACY;
     undo.disabled = !past.length;
   }
 
@@ -1014,6 +1028,8 @@
     $('[data-occasion-label]').textContent = scene.label;
     show('studio');
     render();
+    const inspire = $('[data-study-inspire]');
+    if (inspire) inspire.hidden = !(study && !LEGACY && !solo);
     if (!solo) {
       if (occasion) bubble('you', occasion);
       renderReplies();
@@ -1077,6 +1093,13 @@
     if (!text) return;
     $('#msg').value = '';
     if (LEGACY) handle(matchText(text), text); else handleFree(text);
+  });
+
+  $('[data-study-inspire]').addEventListener('submit', e => {
+    e.preventDefault();
+    const text = $('[data-study-inspiration]').value.trim();
+    if (!text) return;
+    handleFree(text);
   });
 
   document.addEventListener('click', e => {
@@ -1299,9 +1322,13 @@
   });
   renderMine();
 
-  if (study) {
+  if (LEGACY) {
     $('[data-own]').hidden = true;
     $('[data-mine]').hidden = true;
+    $('[data-study-inspire]').hidden = true;
+  } else if (study) {
+    document.querySelector('.studio').classList.add('study2');
+    $('.picker').insertBefore($('[data-own]'), $('[data-mine]'));
   }
 
   if (study) {

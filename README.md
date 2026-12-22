@@ -33,7 +33,7 @@ FashionCLIP validation of the hand labels (needs torch, transformers, scipy, pan
 ## User study mode
 Two versions with the same flow, tasks and suggested-reply buttons:
 - `/?study=1`: the original study (Dec 5–6), frozen. Free text is keyword-matched only. Results are in `analysis/`.
-- `/?study=2`: the same, but free text goes through the LLM intent parser. The session code starts with `v2 |` and adds `ai<n>:fb<n>` per task (turns parsed by the LLM / keyword fallbacks). `analysis/analyze_results.py` reads both formats.
+- `/?study=2`: the same two tasks, plus the later tools: LLM intent parsing, named garments, undo, wardrobe search, text inspiration, and photo upload with My clothes. The session code starts with `v2 |` and adds `ai<n>:fb<n>` per task (turns parsed by the LLM / keyword fallbacks). `analysis/analyze_results.py` reads both formats.
 
 Open `/?study=1` or `/?study=2`. The tester does two tasks, one with the AI stylist and one alone (the baseline). Condition order and occasion are randomised. At the end they get a session code to paste into the questionnaire. Protocol and questionnaire: [docs/STUDY.md](docs/STUDY.md).
 
