@@ -13,9 +13,9 @@ Sub-questions:
 ### Proposal vs. what was built (for slides and report)
 | Proposal | Built | Why |
 |---|---|---|
-| User's own wardrobe photos + inspiration uploads | Fixed 49-item wardrobe (Polyvore) | Same wardrobe for every tester, so results are comparable. Uploads are future work (`docs/FUTURE_WORK.md`) |
+| User's own wardrobe photos + inspiration uploads | Study 1 used a fixed Polyvore wardrobe. The current wardrobe is 109 items (61 men's, 48 women's). A text box, "A look you like", feeds the intent parser. Photo upload is still future work (`docs/FUTURE_WORK.md`) | Same wardrobe for every tester, so results are comparable |
 | FashionCLIP / VLM tags | Hand-labelled formality, warmth, colour | Labels have to be reliable for the study. **Validated:** FashionCLIP zero-shot agrees well with the hand labels: slot 98%, colour 76%, formality ρ=0.80, warmth ρ=0.76 (`analysis/fashionclip/summary.md`). So FashionCLIP could tag a user's own uploaded wardrobe automatically |
-| Qwen LLM generates + revises looks | Free OpenRouter LLM writes the stylist's reactions; rules choose garments | Free small models hallucinated garments and scores when generating whole replies (3/8 faithful). Reaction + facts + critic gave 8/8 |
+| Qwen LLM generates + revises looks | Free OpenRouter LLM writes the stylist's reaction, turns free text into constraints, and names a saved look. Rules still choose every garment. If the user names a piece that is in the wardrobe, the page puts that piece on | Free small models hallucinated garments and scores when generating whole replies (3/8 faithful). Reaction + facts + critic gave 8/8 |
 | Python rules + ranking, locks respected | Rule-based scoring/ranking (in the page) + Python critic on LLM output; locks respected | ✓ |
 | Interactive builder: swap, steer, compare, save | ✓ plus style meter and rating | ✓ |
 | (after the study, Dec) LLM understands free text | LLM → validated JSON intent → rules pick garments; study v2 (`?study=2`) | See "AI intent parsing" below |
@@ -32,10 +32,10 @@ Sub-questions:
 **Study 2** (`?study=2`) is a clone of study 1 with intent parsing on. It allows a before/after comparison of the AI condition.
 
 ## Systems combined
-1. **Generative AI:** a free LLM via OpenRouter (Nemotron 3.5 Lightning, falling back to Gemma 4) gives the stylist its voice. It writes a reaction to the user's message, followed by the facts from the rule system. A rule-based critic filters out hallucinated garments and scores; one retry, then the scripted line. (Report finding: when it rewrote whole replies, only 3/8 were faithful; with reaction + facts, 8/8.)
-2. **Rule-based styling system:** every garment has hand-labelled formality (1–5), warmth (1–3) and colour family. It scores outfits against the occasion's target, picks garments for "more formal / casual / warmer / swap X / surprise me", and rates outfits out of 10. The style meter under the board shows these scores.
-3. **Deterministic dialogue manager:** 5 scripted occasions, each with 5 turns of 2 suggested replies. In study 1, free text is keyword-matched to a reply or a rule operation, so conversations are reproducible and every tester gets the same garment logic. In study 2, free text goes through the LLM intent parser first (see above).
-4. **Dataset:** 49 garments curated from Polyvore Outfits (product photos on a white background).
+1. **Generative AI:** a free LLM via OpenRouter (Nemotron 3.5 Lightning, falling back to Gemma 4). In study 1 it only wrote the stylist's reaction, placed before the facts. A rule-based critic rejects any reaction that names garments, colours or scores; one retry, then the scripted line. (Report finding: when it rewrote whole replies, only 3/8 were faithful; with reaction + facts, 8/8.) After study 1 it also parses free text into validated constraints and writes a title and description for a saved look. It still never picks a garment.
+2. **Rule-based styling system:** every garment has hand-labelled formality (1–5), warmth (1–3), colour family, and, since the intent parser, style, material, pattern, weatherproof and boldness. It scores outfits against the occasion, executes the parsed constraints, picks garments for "more formal / casual / warmer / cooler / swap X / surprise me", wears a garment the user names, and rates outfits out of 10. The style meter shows formality, warmth and palette. The user can lock pieces, undo a change, and search the wardrobe.
+3. **Dialogue manager:** 5 scripted occasions, each with 5 turns of 2 suggested replies. In study 1, free text is keyword-matched, so conversations are reproducible. In study 2 and in normal use, free text goes through the LLM intent parser first, then the same keyword matcher if the model is off or invalid (see above).
+4. **Dataset:** 109 garments curated from Polyvore Outfits (61 men's, 48 women's; product photos on a white background). The user picks one wardrobe at the start. Study 1 began on the earlier men's set and, from 5 Dec, also offered the women's set. Session codes with no gender prefix are from before that picker; later codes start with `men` or `women`.
 
 ## Protocol (within-subjects, ~12 min per person)
 1. Send the tester the link `https://<deployment>/?study=1` (or `?study=2` for the intent-parsing version). Desktop or laptop is preferred.
@@ -84,4 +84,4 @@ Export the responses: Google Form → Responses → Sheets → File → Download
 - Log data: chat turns, manual changes and time per condition
 - Preference split
 - 3–4 quotes from the open questions
-- Limitations: small sample, menswear-only wardrobe of 49 items, scripted dialogue, the LLM only rewrites replies
+- Limitations of study 1 (n=9): small sample, fixed Polyvore wardrobe rather than the tester's own clothes, keyword-matched dialogue, and an LLM that only rewrote the stylist's line. Do not describe the current app with that last sentence: intent parsing, saved-look descriptions, named garments, text inspiration, undo and wardrobe search came after those tests. Photo upload is still not built. No study 2 responses are in `analysis/responses.csv`.
