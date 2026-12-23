@@ -62,8 +62,10 @@ clothes/, wardrobe-sample/, styleloop-*.html   early prototypes (Dec 1)
 | Date | Milestone | Who |
 |---|---|---|
 | 26–30 Oct | Proposal slides + presentation | all |
-| 1 Dec | UI prototype (HTML flow, layout preview, first garment photos) | Nicolás |
+| 29 Nov – 1 Dec | UI prototype (HTML flow, layout preview, first garment photos) | Lucas, Jaime |
 | 4 Dec | Rebuilt app: Polyvore wardrobe, 5 longer scripted occasions, rule-based styling model, OpenRouter LLM stylist, study mode, questionnaire + analysis | Nicolás |
 | 5–6 Dec | User testing | Nicolás |
 | 8 Dec | Demo/results slides | Nicolás |
+| 20–22 Dec | StyleLoop v2: LLM intent parsing, new garment tags (style, material, pattern, weatherproof, boldness), AI descriptions of saved looks, study v2 mode (`/?study=2`), undo, wardrobe search, "A look you like" inspiration box, photo upload with My clothes | Lucas, Jaime |
+| 20–23 Dec | User testing, study 2 (`/?study=2`) | Lucas, Jaime |
 | 23 Dec | Final report | _fill in_ |
